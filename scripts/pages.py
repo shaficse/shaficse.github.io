@@ -12,23 +12,20 @@ class Portfolio(Edition):
             "hero.html",
             identity=self.v(p["identity"]),
             intro=self.v(p["intro"]),
-            research=self.go("research", "explore", "btn", "book"),
-            cv=self.go("cv", cls="btn outline", symbol="doc"),
+            name=escape(p["name"]),
+            email=link("mailto:" + p["email"], icon("mail") + self.l("email")),
             profiles=social,
-            photo=self.img("portrait-campus", escape(p["name"]), priority=True),
+            photo=self.img("portrait-campus", escape(p["name"]), sizes="(max-width: 600px) 96px, 218px", priority=True),
             location=icon("pin") + self.v(p["location"]),
             role=self.v(self.current_role["title"]),
             employer=escape(self.current_role["org"]),
         )
-        vision = (
-            f'<section class="section vision-section" id="vision"><div class="wrap vision"><div>'
-            f'<p class="kicker">{self.l("vision")}</p><h2>{self.v(p["visionTitle"])}</h2></div>'
-            f"<p>{self.v(p['vision'])}</p></div></section>"
-        )
-        body = (
-            hero
-            + vision
-            + self.section("interests", self.l("research_area"), self.interests(), "interest-section")
+        body = hero + (
+            '<div class="research-summary"><div class="wrap research-columns">'
+            f'<section id="vision"><h2>{self.l("vision")}</h2>'
+            f'<p>{self.v(p["vision"])}</p>{self.go("research", "explore")}</section>'
+            f'<section id="interests"><h2>{self.l("research_area")}</h2>{self.interests()}</section>'
+            '</div></div>'
         )
         papers = "".join(self.paper_row(self.papers[key], thumb=True) for key in p["selectedPapers"])
         body += self.section(
@@ -207,9 +204,8 @@ class Portfolio(Edition):
         )
         contact = link("mailto:" + p["email"], p["email"])
         identity = self.v(self.current_role["title"]) + " · " + self.v(p["location"])
-        pdf_url = self.url(key).replace(".html", ".pdf")
         body += (
-            f'<div class="cv-tools">{link(pdf_url, icon("doc") + self.l("pdf"), "btn", "download")}{self.go(other, cls="btn outline")}</div>'
+            f'<div class="cv-tools">{self.go(other)}</div>'
             f'<div class="cv-identity"><strong>{escape(p["name"])}</strong><div>{identity}</div>'
             f"<div>{contact} · {link(p['baseUrl'], 'shaficse.github.io')}</div><div>{socials}</div></div>"
         )

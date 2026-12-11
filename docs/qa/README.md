@@ -34,15 +34,15 @@ Each Lighthouse observation is one local simulated navigation. The mobile preset
 
 Lighthouse 13.8.0 and Chrome 158 on macOS measured the baseline. A separate Chrome run with axe-core 4.13.0 reported zero automated WCAG A/AA violations on the original homepage at all five widths. The HTML validator identified invalid `aria-label` attributes on three generic elements in each homepage. Automated rules cover a subset of WCAG 2.2 AA. Human review is still needed for translation nuance, assistive-technology usability and the meaning of scientific image descriptions.
 
-## Redesigned site measurements
+## Professional layout measurements
 
 Measured on 11 December 2026 with Lighthouse 13.8.0 and the same Chrome 158 installation as the baseline. Use the optional `CHROME_PATH` environment variable to select an installed Chrome executable for comparison. Without it, the measurement script uses Playwright's installed Chromium.
 
 | Redesigned page | Preset | Performance | Accessibility | Best practices | SEO | Largest contentful paint | Layout shift | Blocking time |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| English homepage | Mobile | 100 | 100 | 100 | 100 | 1.7 s | 0 | 0 ms |
-| Japanese homepage | Mobile | 100 | 100 | 100 | 100 | 1.7 s | 0 | 0 ms |
-| Publications | Mobile | 100 | 100 | 100 | 100 | 0.9 s | 0 | 0 ms |
+| English homepage | Mobile | 100 | 100 | 100 | 100 | 1.1 s | 0 | 0 ms |
+| Japanese homepage | Mobile | 100 | 100 | 100 | 100 | 0.9 s | 0 | 0 ms |
+| Publications | Mobile | 100 | 100 | 100 | 100 | 0.8 s | 0 | 0 ms |
 | Projects | Mobile | 100 | 100 | 100 | 100 | 0.9 s | 0 | 0 ms |
 | English homepage | Desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | 0 ms |
 
@@ -53,7 +53,7 @@ Measured on 11 December 2026 with Lighthouse 13.8.0 and the same Chrome 158 inst
 - Axe-core 4.13.0 scanned each page at 390 and 1440 pixels. All 58 scans found zero violations under the WCAG 2.0, 2.1 and 2.2 A/AA rule tags.
 - The publication and project catalogues passed single and combined filter checks in both languages. The search test covered a matching query, no matches, visible empty-state feedback and recovery after clearing the input.
 - Keyboard checks covered the skip link, moving focus to main, opening the mobile menu with Space, tabbing into navigation, dismissing with Escape and restored focus. The language switch preserved a section fragment with JavaScript enabled. With JavaScript disabled, both catalogues exposed all entries, controls were hidden, the navigation was available, and language links opened the corresponding page.
-- Four CV links returned PDF data with the correct content type. Both academic CVs filled three A4 pages, with 28 document outline entries in each. Both engineering résumés filled two A4 pages, with 22 entries in each. Their technical skills sections begin on page two. Text extraction confirmed Japanese glyphs and populated final pages. Inspected PDF annotations use the public canonical website for internal destinations. The PDF checksum check passed.
+- All 29 HTML pages passed the check for links to CV PDFs. The four HTML CV pages passed the browser check for the absence of download controls. Existing direct PDF URLs returned the expected content type. Each academic CV has three pages and each engineering résumé has two. Text extraction found content on every page in both languages.
 - The two finished homepage screenshots were visually inspected alongside the baseline captures. Eight active source images have checked-in WebP width variants with original JPEG/PNG fallbacks. To rebuild these derivatives with Pillow installed, run `python3 scripts/build_images.py`.
 
 ## External links

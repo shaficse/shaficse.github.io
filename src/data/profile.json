@@ -14,10 +14,6 @@
     "en": "I build AI systems that connect perception, reasoning and decision-making. My work spans vision-language research and document intelligence in industry.",
     "ja": "視覚認識と推論を意思決定につなぐAIシステムを開発しています。視覚言語モデルの研究と、企業での文書理解システムの開発に取り組んでいます。"
   },
-  "visionTitle": {
-    "en": "From perception to decisions",
-    "ja": "認識から意思決定へ"
-  },
   "vision": {
     "en": "How can a model use what it sees and reads to make a decision someone can check? I study how images and language complement each other, from identifying debris in water to finding evidence in a document.",
     "ja": "モデルが画像や文章から導いた判断を、人が確かめられるようにするにはどうすればよいでしょうか。水面のごみの識別から文書の根拠箇所の検索まで、画像と言語が互いを補う仕組みを研究しています。"
@@ -31,8 +27,7 @@
       "summary": {
         "en": "Combining visual features with language to recognize objects and interpret their context.",
         "ja": "画像特徴と言語を組み合わせ、物体とその周囲の文脈を捉えます。"
-      },
-      "icon": "layers"
+      }
     },
     {
       "title": {
@@ -42,8 +37,7 @@
       "summary": {
         "en": "Retrieving passages that let a reader trace a generated answer back to its source.",
         "ja": "生成された回答の根拠となる箇所を検索し、読み手が原文を確認できるようにします。"
-      },
-      "icon": "network"
+      }
     },
     {
       "title": {
@@ -53,8 +47,7 @@
       "summary": {
         "en": "Studying model size, representation and the cost of running inference.",
         "ja": "モデルの規模や表現と、推論にかかる計算コストの関係を調べます。"
-      },
-      "icon": "chip"
+      }
     }
   ],
   "future": {

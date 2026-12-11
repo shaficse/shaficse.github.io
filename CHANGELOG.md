@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-11 · Professional profile layout
+
+- Updated both languages with a compact portrait and affiliation block, navy navigation, and consistent sans-serif headings across the portfolio.
+- Removed CV and résumé download controls. Visitors can read both CV tracks as HTML. Previously shared PDF addresses still work.
+
 ## 2026-12-11 · Research portfolio redesign
 
 - Reorganized the English and Japanese portfolios into a research overview, scholarly catalogue, six individual work records, public project catalogue, industry experience, teaching and two CV tracks.
