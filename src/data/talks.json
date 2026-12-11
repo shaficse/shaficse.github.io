@@ -13,7 +13,11 @@
       "en": "Guest lecture",
       "ja": "招待講演"
     },
-    "image": "brur-talk"
+    "image": "brur-talk",
+    "photoAlt": {
+      "en": "Shafi speaking between two projection screens at Begum Rokeya University.",
+      "ja": "ベグム・ロケヤ大学で、2枚のスクリーンの間に立って講演するShafi。"
+    }
   },
   {
     "date": "2025-08-22",
@@ -29,7 +33,11 @@
       "en": "Guest lecture",
       "ja": "招待講演"
     },
-    "image": "ait-talk"
+    "image": "ait-talk",
+    "photoAlt": {
+      "en": "Shafi and three participants outside the Computer Science and Information Management office at AIT.",
+      "ja": "アジア工科大学のコンピュータ科学・情報管理部門の前に立つShafiと参加者3人。"
+    }
   },
   {
     "date": "2025-07-06",
@@ -61,6 +69,10 @@
       "en": "Conference presentation",
       "ja": "学会発表"
     },
-    "image": "icatis-talk"
+    "image": "icatis-talk",
+    "photoAlt": {
+      "en": "Shafi at the lectern beside a projected slide at iCATIS.",
+      "ja": "iCATISでスライドを映し、演台に立つShafi。"
+    }
   }
 ]

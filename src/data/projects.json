@@ -24,7 +24,8 @@
       "GLUE"
     ],
     "fork": false,
-    "featured": true
+    "featured": true,
+    "logo": "logos/projects/model-distillation.svg"
   },
   {
     "id": "machine-translation-en-bn",
@@ -52,7 +53,8 @@
       "spaCy"
     ],
     "fork": false,
-    "featured": true
+    "featured": true,
+    "logo": "logos/projects/translation.svg"
   },
   {
     "id": "langgraph-ollama-contract-review",
@@ -80,7 +82,8 @@
       "Jupyter"
     ],
     "fork": false,
-    "featured": true
+    "featured": true,
+    "logo": "logos/projects/contract-review.svg"
   },
   {
     "id": "imagesimilaritysearch",
@@ -108,7 +111,8 @@
       "scikit-learn"
     ],
     "fork": false,
-    "featured": true
+    "featured": true,
+    "logo": "logos/projects/visual-search.svg"
   },
   {
     "id": "react-agent-langgraph",
@@ -165,7 +169,8 @@
       "Streamlit"
     ],
     "fork": false,
-    "featured": false
+    "featured": false,
+    "logo": "logos/projects/agentic-chat.svg"
   },
   {
     "id": "customized-gpt",
@@ -192,7 +197,8 @@
       "LangChain"
     ],
     "fork": false,
-    "featured": false
+    "featured": false,
+    "logo": "logos/projects/campus-assistant.svg"
   },
   {
     "id": "instruction-tuning",
@@ -219,7 +225,8 @@
       "Flask"
     ],
     "fork": false,
-    "featured": false
+    "featured": false,
+    "logo": "logos/projects/instruction-tuning.svg"
   },
   {
     "id": "medicalchatbot",
@@ -247,7 +254,8 @@
       "Flask"
     ],
     "fork": false,
-    "featured": false
+    "featured": false,
+    "logo": "logos/projects/medical-chat.svg"
   },
   {
     "id": "image-captioning-with-attention-mechanism",
@@ -274,7 +282,8 @@
       "Image captioning"
     ],
     "fork": false,
-    "featured": false
+    "featured": false,
+    "logo": "logos/projects/image-captioning.svg"
   },
   {
     "id": "langchain-rag-with-ollama",
@@ -302,7 +311,8 @@
       "LLaVA"
     ],
     "fork": false,
-    "featured": false
+    "featured": false,
+    "logo": "logos/projects/local-retrieval.svg"
   },
   {
     "id": "sentence-embedding-with-bert",
@@ -330,7 +340,8 @@
       "Sentence embeddings"
     ],
     "fork": false,
-    "featured": false
+    "featured": false,
+    "logo": "logos/projects/sentence-embedding.svg"
   },
   {
     "id": "language-model",
@@ -357,7 +368,8 @@
       "Flask"
     ],
     "fork": false,
-    "featured": false
+    "featured": false,
+    "logo": "logos/projects/sequence-model.svg"
   },
   {
     "id": "debiasing-variational-autoencoder",
@@ -383,7 +395,8 @@
       "Adaptive resampling"
     ],
     "fork": false,
-    "featured": false
+    "featured": false,
+    "logo": "logos/projects/fairness-model.svg"
   },
   {
     "id": "cloudplusnetwork",
@@ -411,7 +424,8 @@
       "Cognito"
     ],
     "fork": false,
-    "featured": false
+    "featured": false,
+    "logo": "logos/projects/cloud-network.svg"
   },
   {
     "id": "salaryprediction",
@@ -438,7 +452,8 @@
       "Docker"
     ],
     "fork": false,
-    "featured": false
+    "featured": false,
+    "logo": "logos/projects/salary-prediction.svg"
   },
   {
     "id": "heartdiseaseprediction",
@@ -465,7 +480,8 @@
       "Classification"
     ],
     "fork": false,
-    "featured": false
+    "featured": false,
+    "logo": "logos/projects/heart-prediction.svg"
   },
   {
     "id": "ml-car-pricing-classification",
@@ -492,7 +508,8 @@
       "Dash"
     ],
     "fork": false,
-    "featured": false
+    "featured": false,
+    "logo": "logos/projects/vehicle-pricing.svg"
   },
   {
     "id": "resume-parser",
@@ -519,7 +536,8 @@
       "PDF"
     ],
     "fork": false,
-    "featured": false
+    "featured": false,
+    "logo": "logos/projects/resume-search.svg"
   },
   {
     "id": "search-engine",

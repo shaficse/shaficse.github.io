@@ -54,6 +54,18 @@ nav a[aria-current] {text-decoration:underline;text-underline-offset:.4em}
 .hero h1 {font-size:clamp(2.3rem,4.1vw,3.65rem);font-weight:650;line-height:1.09;letter-spacing:-.046em}
 .identity {font-size:clamp(1.13rem,1.7vw,1.4rem);color:var(--blue);font-weight:500;margin:.38rem 0 .7rem}
 .affiliation,.location {font-size:.96rem;line-height:1.55;color:var(--muted)}
+.record-logo {display:inline-block;width:60px;height:40px;object-fit:contain;flex:none}
+.with-logo,.mark-group {display:flex;align-items:center;gap:10px}
+.affiliation .record-logo {width:40px;height:36px}
+.project-card .record-logo,.industry-grid .record-logo {width:34px;height:34px}
+.collaboration-marks,.talk-photos {display:grid;gap:24px;margin-top:20px}
+.collaboration-marks {grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.mark-group {flex-wrap:wrap;margin-bottom:8px}
+.talk-photos {grid-template-columns:repeat(3,minmax(0,1fr))}
+.talk-photos img {width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.talk-photos time {margin-block:12px 4px}
+.talk-photos h3 {font-size:1.1rem}
+.talk-photos p {margin-top:6px;color:var(--muted);font-size:.94rem}
 .location {display:flex;align-items:center;gap:5px;margin-top:2px}
 .location svg {width:15px;height:15px}
 .profile-body {grid-column:2}
@@ -161,7 +173,7 @@ details summary {cursor:pointer;color:var(--blue);font-weight:600;padding:9px 0}
 }
 @media(min-width:981px){.menu-toggle{display:none}}
 @media(max-width:720px) {
-  .research-columns,.interests,.industry-grid,.project-grid,.home .project-grid {grid-template-columns:1fr}
+  .talk-photos,.research-columns,.interests,.industry-grid,.project-grid,.home .project-grid {grid-template-columns:1fr}
   .interests {gap:10px}
   .interests article {padding-top:12px}
   .project-grid {gap:14px}
@@ -201,7 +213,7 @@ details summary {cursor:pointer;color:var(--blue);font-weight:600;padding:9px 0}
 @media print {
  @page {size:A4;margin:15mm 16mm}
  body {font-size:10pt;line-height:1.35;color:#142a32;background:white}
- .masthead,.sitefoot,.skip,.crumb,.cv-tools,form {display:none!important}
+ .record-logo,.masthead,.sitefoot,.skip,.crumb,.cv-tools,form {display:none!important}
  .wrap {width:100%;max-width:none}
  .page-top {background:white;padding:0 0 8pt}
  .page-top h1 {font-size:23pt}

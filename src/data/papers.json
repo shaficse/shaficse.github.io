@@ -117,6 +117,12 @@
     },
     "related": [
       "coatnet-deepmoe"
+    ],
+    "coauthorLogos": [
+      "logos/brur.jpeg",
+      "logos/kumamoto.svg",
+      "logos/txstate.png",
+      "logos/ait.jpeg"
     ]
   },
   {
@@ -228,7 +234,8 @@
     },
     "related": [
       "yolip"
-    ]
+    ],
+    "publisherLogo": "logos/spie.svg"
   },
   {
     "id": "mmf-gait",
@@ -299,7 +306,12 @@
       "volume": "17",
       "number": "7",
       "pages": "1155"
-    }
+    },
+    "publisherLogo": "logos/mdpi.png",
+    "coauthorLogos": [
+      "logos/utokyo.svg",
+      "logos/uel.svg"
+    ]
   },
   {
     "id": "pos-tagger",

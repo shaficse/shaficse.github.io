@@ -1,16 +1,16 @@
 {
-  "portrait-campus": {
-    "fallback": "profile-photo.jpg",
-    "width": 600,
-    "height": 600,
+  "portrait": {
+    "fallback": "IMG_3086.jpeg",
+    "width": 1398,
+    "height": 1594,
     "sources": [
       {
-        "src": "assets/images/portrait-campus-480.webp",
+        "src": "assets/images/portrait-480.webp",
         "width": 480
       },
       {
-        "src": "assets/images/portrait-campus-600.webp",
-        "width": 600
+        "src": "assets/images/portrait-960.webp",
+        "width": 960
       }
     ]
   },

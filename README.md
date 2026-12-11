@@ -63,9 +63,11 @@ The Python checks validate local paths and fragments, translation pairs, metadat
 
 The confirmed publishing repository is [shaficse/shaficse.github.io](https://github.com/shaficse/shaficse.github.io). GitHub Pages publishes **main at the repository root**. The checkout's configured `origin` points to **shafi-collab/shafi**. The two repositories shared baseline commit `656efea` at the time of the audit. The professional layout work branches from the published redesign at `b92a16a`. A merge to the publishing repository's main branch triggers its existing Pages build.
 
-1. Review the [content questions](CONTENT_REVIEW.md), four CVs, screenshots and the [proposed GitHub profile README](docs/github-profile-proposal.md). The profile proposal is a separate review artifact.
-2. After owner approval to submit the redesign, use a fresh checkout of the publishing repository, compare its current main with the baseline, transfer the reviewed local commits onto a feature branch and open a pull request targeting that repository. Preserve any independent upstream changes.
-3. Review the verification workflow and patch, including generated pages and public PDFs. Obtain production approval before merging. The repository's Pages build then serves the checked-in root. Verify the live homepages, a research record and each PDF.
+For owner-requested changes to this portfolio, the default delivery workflow includes pushing and merging. Follow any task-specific request to keep work local or stop at a pull request.
+
+1. Build and test the change on a feature branch based on the publishing repository's current main.
+2. Push the feature branch to the publishing repository and open or reuse its pull request into main. Review the patch and wait for verification checks to pass.
+3. Merge the tested revision, wait for GitHub Pages to deploy the merge commit, and verify the affected live pages and assets.
 4. For an approved rollback, revert the redesign merge in the publishing repository using a reviewed change. The original pages and assets remain recoverable at the baseline commit.
 
 The redesign adds a verification workflow. Publishing continues to use the existing Pages configuration. The remote review and API evidence are recorded in [GitHub evidence](docs/github-evidence.md).

@@ -110,6 +110,10 @@ class Edition:
             f'height="{record["height"]}" decoding="async" {loading}></picture>'
         )
 
+    def logo(self, path, alt=""):
+        return (f'<img class="record-logo" src="{escape(path)}" alt="{escape(alt)}" '
+                'width="60" height="40" loading="lazy" decoding="async">')
+
     def artwork(self, paper, **options):
         key = next(k for k, v in self.images.items() if v["fallback"] == paper["image"])
         return self.img(key, self.v(paper["alt"]), **options)
@@ -159,7 +163,7 @@ class Edition:
             home=self.url("home"),
             ogtype="profile" if key == "home" else "article" if key.startswith("paper-") else "website",
             locale="en_US" if self.lang == "en" else "ja_JP",
-            share_image=self.base + (share or "profile-photo.jpg"),
+            share_image=self.base + (share or self.images["portrait"]["fallback"]),
             image_alt=escape(profile["name"]) if not share else title,
             metadata=extra,
             pageclass=family,
@@ -217,10 +221,11 @@ class Edition:
     def project(self, p, heading="h3"):
         domain, kind = self.v(p["domain"]), self.v(p["kind"])
         name = link(p["url"], self.v(p["title"]))
+        mark = self.logo(p["logo"]) if p.get("logo") else icon("code")
         tech = " · ".join(escape(s) for s in p["technologies"])
         return (
             f'<article class="project-card" data-entry data-domain="{domain}" data-type="{kind}">'
-            f'<p class="meta">{icon("code")}{kind}</p><{heading}>{name}</{heading}><p>{self.v(p["summary"])}</p>'
+            f'<p class="meta">{mark}{kind}</p><{heading}>{name}</{heading}><p>{self.v(p["summary"])}</p>'
             f'<p class="tech">{tech}</p></article>'
         )
 
@@ -229,7 +234,7 @@ class Edition:
         source = " " + link(r["url"], self.l("lablink")) if "url" in r else ""
         return (
             f'<article class="timeline-row"><p class="meta">{when}</p><div><h3>{self.v(r["title"])}</h3>'
-            f'<p class="org" lang="en">{escape(r["org"])}</p><p>{self.v(r["summary"])}{source}</p></div></article>'
+            f'<p class="org with-logo" lang="en">{self.logo(r["logo"]) if r.get("logo") else ""}{escape(r["org"])}</p><p>{self.v(r["summary"])}{source}</p></div></article>'
         )
 
     def interests(self):
@@ -242,7 +247,7 @@ class Edition:
 
     def degrees(self):
         return "".join(
-            f'<article class="item"><h3>{self.v(d["degree"])}</h3><p class="org">{self.v(d["institution"])}</p>'
+            f'<article class="item"><h3>{self.v(d["degree"])}</h3><p class="org with-logo">{self.logo(d["logo"]) if d.get("logo") else ""}{self.v(d["institution"])}</p>'
             f'<p>{self.l("thesis")} · <em lang="en">{escape(d["thesis"])}</em></p></article>'
             for d in self.data["education"]
         )
@@ -274,7 +279,7 @@ class Edition:
         )
 
     def talk(self, t, photo=False):
-        pic = self.img(t["image"], self.v(t["audience"])) if photo and t.get("image") else ""
+        pic = self.img(t["image"], self.v(t["photoAlt"])) if photo and t.get("image") else ""
         return (
             f'<article class="talk-row"><div><time class="meta" datetime="{t["date"]}">{self.day(t["date"])}</time>'
             f"<p>{self.v(t['kind'])}</p></div><div><h3>{self.v(t['title'])}</h3><p>{self.v(t['audience'])}</p></div>{pic}</article>"
