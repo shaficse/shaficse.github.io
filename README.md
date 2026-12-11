@@ -26,19 +26,19 @@ Open [the local portfolio](http://127.0.0.1:8000/). The Japanese homepage is `jp
 | `style.css`, `script.js` | Screen and print presentation, progressive filtering, mobile navigation and language switching |
 | `assets/images/index.json`, `scripts/build_images.py` | Image sources, intrinsic dimensions and WebP variants generated from the original photos and figures |
 
-Projects with a `preview` in `projects.json` appear in the selected group. The preview links to the saved notebook output or results table used for its example. Other projects appear as compact rows. Both groups share the catalogue filters. Employers with an `employerGroup` in `experience.json` share a timeline heading, and each expanded role gives its recorded organization name.
+Projects with a `preview` in `projects.json` appear in the selected group. The preview links to the saved notebook output or results table used for its example. A project with a bilingual `caseStudy` and a `preview` also generates an engineering case study linked from Experience. Its result figure uses the same data as the catalogue. Other projects appear as compact rows. Both groups share the catalogue filters. Employers with an `employerGroup` in `experience.json` share a timeline heading, and each expanded role gives its recorded organization name.
 
 Use paired `en` and `ja` values for descriptive content. Keep stable IDs, author order and original paper titles. Record provenance and any uncertainty in the [evidence notes](docs/publication-evidence.md) and [content review](CONTENT_REVIEW.md). Missing locale values fail the build. `python3 scripts/build_japanese.py` is a compatibility entry point that regenerates both editions.
 
 New publications generate both detail pages, citation metadata and sitemap entries. The catalogue groups by the recorded type. Add a new status label to both locales and the explicit type list when introducing a new type, with approval for any nonpublic editorial status. All papers and projects appear in their respective catalogues. Research news appears on the Research page, and event photographs appear on the Teaching page. Future research and doctoral updates can be added to profile, roles or news once confirmed. A general news entry accepts a bilingual `title`, ISO `date` and internal `page` key. Keep original photographs and diagrams with their license or attribution information.
 
-The build uses the Python standard library. A small static generator provides shared records and repeatable HTML across both languages. Prebuilt pages also work with the existing root-based GitHub Pages configuration. Browser tooling is development-only. Pillow is optional for rebuilding image derivatives. System fonts keep rendering independent of external font services. The visual system has one light palette and print styles.
+The build uses the Python standard library. A small static generator provides shared records and repeatable HTML across both languages. Prebuilt pages also work with the existing root-based GitHub Pages configuration. Browser tooling is development-only. Pillow is optional for rebuilding image derivatives. Headings use a self-hosted STIX Two Text Latin subset from Fontsource Variable 5.3.1 with system Japanese serif fallbacks. The distribution license is in [assets/fonts/STIX-OFL.txt](assets/fonts/STIX-OFL.txt). The visual system has one light palette and print styles.
 
 ## Legacy CV addresses
 
 The portfolio navigation and sitemap omit CV and résumé options. Existing HTML and PDF addresses continue to serve earlier bookmarks. The HTML editions carry a noindex directive.
 
-After updating data, templates or print styles, build both editions, run `npm run pdf` and inspect the four exports. Commit the resulting PDFs and the checksum manifest together. A stale HTML, CSS, exporter or PDF fails `npm run pdf:check`. The Git ignore exceptions cover the four named public exports.
+After updating data, templates or print styles, build both editions, run `npm run pdf` and inspect the four exports. Commit the resulting PDFs and the checksum manifest together. A stale HTML, CSS, heading font, exporter or PDF fails `npm run pdf:check`. The Git ignore exceptions cover the four named public exports.
 
 ## Verification
 

@@ -12,12 +12,13 @@ const digest = data => createHash('sha256').update(data).digest('hex');
 
 async function fingerprints(staging = root) {
   const css = await readFile(join(root, 'style.css'));
+  const headingFont = await readFile(join(root, 'assets/fonts/stix-two-text-latin.woff2'));
   const exporter = await readFile(new URL(import.meta.url));
   const hashes = {};
   for (const stem of stems) {
     const html = await readFile(join(root, stem + '.html'));
     hashes[stem] = {
-      source: digest(Buffer.concat([html, css, exporter])),
+      source: digest(Buffer.concat([html, css, headingFont, exporter])),
       pdf: digest(await readFile(join(staging, stem + '.pdf'))),
     };
   }

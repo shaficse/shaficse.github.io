@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- Generated with scripts/build.py -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which BERT layers should a student inherit? | Md Shafi Ud Doula</title>
+<meta name="description" content="Four six-layer students inherit different parts of the same teacher. The test is whether they can recognize entailment, contradiction and neutrality in sentence pairs from unfamiliar genres.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="canonical" href="https://shaficse.github.io/case-distilbert-student-layers-initialization.html">
+<link rel="alternate" hreflang="en" href="https://shaficse.github.io/case-distilbert-student-layers-initialization.html">
+<link rel="alternate" hreflang="ja" href="https://shaficse.github.io/case-distilbert-student-layers-initialization-ja.html">
+<link rel="alternate" hreflang="x-default" href="https://shaficse.github.io/case-distilbert-student-layers-initialization.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Which BERT layers should a student inherit? | Md Shafi Ud Doula">
+<meta property="og:description" content="Four six-layer students inherit different parts of the same teacher. The test is whether they can recognize entailment, contradiction and neutrality in sentence pairs from unfamiliar genres.">
+<meta property="og:url" content="https://shaficse.github.io/case-distilbert-student-layers-initialization.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://shaficse.github.io/IMG_3086.jpeg">
+<meta property="og:image:alt" content="Md Shafi Ud Doula">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Which BERT layers should a student inherit? | Md Shafi Ud Doula">
+<meta name="twitter:description" content="Four six-layer students inherit different parts of the same teacher. The test is whether they can recognize entailment, contradiction and neutrality in sentence pairs from unfamiliar genres.">
+<meta name="twitter:image" content="https://shaficse.github.io/IMG_3086.jpeg">
+
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body class="experience">
+<a class="skip" href="#main-content">Skip to content</a>
+<header class="masthead"><div class="wrap mast">
+<a href="index.html" class="brand">Md Shafi Ud Doula</a>
+<button class="menu-toggle" hidden aria-controls="primary-nav" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menu</button>
+<nav id="primary-nav" aria-label="Main navigation"><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="experience.html" aria-current="page">Experience</a><a href="teaching.html">Teaching</a></nav>
+<div class="mast-tools"><a href="case-distilbert-student-layers-initialization-ja.html" class="lang-link" hreflang="ja" lang="ja"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>日本語</a></div>
+</div></header>
+<main id="main-content" tabindex="-1"><div class="page-top"><div class="wrap"><div class="crumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="experience.html">Experience</a></div><h1>Which BERT layers should a student inherit?</h1><p class="lede">Four six-layer students inherit different parts of the same teacher. The test is whether they can recognize entailment, contradiction and neutrality in sentence pairs from unfamiliar genres.</p></div></div><div class="wrap engineering-case">
+  <section class="case-method" id="implementation"><h2>Implementation</h2><p>Four students start from different sets of teacher layers. Each uses 1,000 MNLI training examples. The notebook evaluates them on the same 100 examples drawn from the mismatched validation split, which contains different genres from training.</p><p class="tech">BERT · Knowledge distillation · GLUE</p></section>
+  <div class="case-evidence"><figure class="project-preview"><figcaption>MNLI validation accuracy</figcaption><p class="sample-size">100 examples · mismatched split</p><table><thead><tr><th scope="col">Teacher layers</th><th scope="col">Accuracy</th></tr></thead><tbody><tr><th scope="row">1–6</th><td><span class="score-track" aria-hidden="true"><i style="width:58%"></i></span>58%</td></tr><tr><th scope="row">7–12</th><td><span class="score-track" aria-hidden="true"><i style="width:38%"></i></span>38%</td></tr><tr><th scope="row">Odd</th><td><span class="score-track" aria-hidden="true"><i style="width:47%"></i></span>47%</td></tr><tr><th scope="row">Even</th><td><span class="score-track" aria-hidden="true"><i style="width:51%"></i></span>51%</td></tr></tbody></table></figure><p class="case-sources"><a href="https://github.com/shaficse/distilBERT-Student-Layers-Initialization/blob/93c87d296fd31ab57e9d91c50b05376c61230958/README.md#evaluation-and-analysis">Results table</a> <a href="https://github.com/shaficse/distilBERT-Student-Layers-Initialization">GitHub repository</a></p></div>
+  <div class="case-discussion">
+    <section id="finding"><h2>What the result shows</h2><p>The student initialized from layers 1–6 classified 58 of the 100 examples correctly. The student initialized from layers 7–12 classified 38 correctly. Both alternating-layer selections fell between those scores.</p></section>
+    <section id="scope"><h2>Scope of the evidence</h2><p>With 100 validation examples, a single prediction moves accuracy by one percentage point. The comparison describes this sample and training run.</p></section>
+  </div>
+  <p class="case-back"><a href="experience.html#engineering-cases">Open-source engineering case studies</a></p>
+</div>
+</main>
+<footer class="sitefoot"><div class="wrap foot"><strong>Md Shafi Ud Doula</strong><div class="footlinks"><a href="mailto:mdshafiud.doula@alumni.ait.asia">mdshafiud.doula@alumni.ait.asia</a></div></div></footer>
+</body>
+</html>

@@ -37,6 +37,15 @@
     <loc>https://shaficse.github.io/paper-pos-tagger.html</loc>
   </url>
   <url>
+    <loc>https://shaficse.github.io/case-langgraph-ollama-contract-review.html</loc>
+  </url>
+  <url>
+    <loc>https://shaficse.github.io/case-distilbert-student-layers-initialization.html</loc>
+  </url>
+  <url>
+    <loc>https://shaficse.github.io/case-machine-translation-en-bn.html</loc>
+  </url>
+  <url>
     <loc>https://shaficse.github.io/jp.html</loc>
   </url>
   <url>
@@ -71,5 +80,14 @@
   </url>
   <url>
     <loc>https://shaficse.github.io/paper-pos-tagger-ja.html</loc>
+  </url>
+  <url>
+    <loc>https://shaficse.github.io/case-langgraph-ollama-contract-review-ja.html</loc>
+  </url>
+  <url>
+    <loc>https://shaficse.github.io/case-distilbert-student-layers-initialization-ja.html</loc>
+  </url>
+  <url>
+    <loc>https://shaficse.github.io/case-machine-translation-en-bn-ja.html</loc>
   </url>
 </urlset>

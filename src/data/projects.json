@@ -38,6 +38,24 @@
         "ja": "四半期ごとの支払期限が明記されていない。"
       },
       "source": "https://github.com/shaficse/langgraph-ollama-contract-review/blob/98ca4f22cca2222d8396f55e6676faeeb6b8f133/langgraph-ollama-contract-review.ipynb"
+    },
+    "caseStudy": {
+      "intro": {
+        "en": "What does “quarterly” tell a reviewer about when payment is due?",
+        "ja": "「四半期ごと」という条項から、支払期日をどこまで読み取れるか。"
+      },
+      "method": {
+        "en": "Four LangGraph steps pass a plain-text contract through clause extraction, intent classification, risk review and summarization. The notebook runs Llama 3 locally through Ollama.",
+        "ja": "LangGraphの4段階の処理で、契約書のテキストから条項を抽出し、趣旨を分類して、リスクの確認と要約を行う。ノートブックではOllamaを介してLlama 3をローカルで実行する。"
+      },
+      "finding": {
+        "en": "The saved run classifies the clause as a payment term. It identifies the missing due date within each quarter and retains the wording that prompted the finding. A reviewer can check both together.",
+        "ja": "保存された実行例では、この条項を支払条件に分類した上で、支払頻度は定められていても四半期内の期日が指定されていない点を指摘している。レビュー担当者は原文と指摘を照合できる。"
+      },
+      "scope": {
+        "en": "This example demonstrates how to inspect one finding. It provides no estimate of how often the model overlooks an obligation across contracts.",
+        "ja": "この例では一つの指摘を原文と突き合わせられる。複数の契約書で義務の見落としがどの程度起きるかは、この結果だけでは分からない。"
+      }
     }
   },
   {
@@ -115,6 +133,24 @@
         }
       ],
       "source": "https://github.com/shaficse/distilBERT-Student-Layers-Initialization/blob/93c87d296fd31ab57e9d91c50b05376c61230958/README.md#evaluation-and-analysis"
+    },
+    "caseStudy": {
+      "intro": {
+        "en": "Four six-layer students inherit different parts of the same teacher. The test is whether they can recognize entailment, contradiction and neutrality in sentence pairs from unfamiliar genres.",
+        "ja": "6層の生徒モデルに、同じ教師モデルの異なる層を引き継がせた。学習時に扱わなかったジャンルの文のペアで、含意・矛盾・中立の関係を判別できるかを比較する。"
+      },
+      "method": {
+        "en": "Four students start from different sets of teacher layers. Each uses 1,000 MNLI training examples. The notebook evaluates them on the same 100 examples drawn from the mismatched validation split, which contains different genres from training.",
+        "ja": "教師モデルの層の選び方を変えた4種類の生徒モデルを、MNLIの訓練例1,000件で学習する。評価には、訓練時と異なるジャンルを含む検証データから抽出した同じ100件を用いる。"
+      },
+      "finding": {
+        "en": "The student initialized from layers 1–6 classified 58 of the 100 examples correctly. The student initialized from layers 7–12 classified 38 correctly. Both alternating-layer selections fell between those scores.",
+        "ja": "第1〜6層を引き継いだモデルは100件中58件に正解し、第7〜12層を使ったモデルは38件に正解した。奇数層と偶数層を使った2条件の成績はその間に収まった。"
+      },
+      "scope": {
+        "en": "With 100 validation examples, a single prediction moves accuracy by one percentage point. The comparison describes this sample and training run.",
+        "ja": "検証例は100件のため、正誤が1件変わると正解率は1ポイント変わる。ここでの比較は、この標本と学習条件に限られる。"
+      }
     }
   },
   {
@@ -185,6 +221,24 @@
         }
       ],
       "source": "https://github.com/shaficse/Machine-Translation-En-Bn/blob/0c182bbb2cac93ce7770d8ba8bf9057262e2ceaf/README.md#test-performance-selected-by-lowest-validation-loss"
+    },
+    "caseStudy": {
+      "intro": {
+        "en": "How does the attention mechanism affect an English–Bangla translation model on the same test set?",
+        "ja": "英語・ベンガル語翻訳で、注意機構を変えると同じテストセットでの性能はどう変わるか。"
+      },
+      "method": {
+        "en": "The experiment compares additive, multiplicative and general attention on 3,000 OPUS-100 sentence pairs. It reserves 2,100 pairs for training, 450 for validation and 450 for testing. Each model is evaluated at its lowest-validation-loss checkpoint.",
+        "ja": "OPUS-100の対訳3,000組を、訓練2,100組、検証450組、テスト450組に分け、加法型・乗法型・一般型の注意機構を比較した。各モデルの検証損失が最小になった時点でテスト性能を測定した。"
+      },
+      "finding": {
+        "en": "Additive attention had the lowest test perplexity in this run. The metric measures how much probability the model assigns to the reference translation, so all three values are compared on the same held-out sentence pairs.",
+        "ja": "この実験では加法型のテストパープレキシティが最も低かった。この指標は参照訳に対するモデルの予測確率に基づくため、3条件を同じテスト対訳で比較している。"
+      },
+      "scope": {
+        "en": "Perplexity measures token prediction. Assessing whether a translation preserves meaning or sounds natural would also require examining the generated sentences.",
+        "ja": "パープレキシティが示すのはトークンの予測性能である。訳が意味を保っているか、自然に読めるかを確かめるには、生成された文の評価も必要になる。"
+      }
     }
   },
   {

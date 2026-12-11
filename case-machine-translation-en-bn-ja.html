@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- Generated with scripts/build.py -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英語・ベンガル語翻訳における注意機構 | Md Shafi Ud Doula</title>
+<meta name="description" content="英語・ベンガル語翻訳で、注意機構を変えると同じテストセットでの性能はどう変わるか。">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="canonical" href="https://shaficse.github.io/case-machine-translation-en-bn-ja.html">
+<link rel="alternate" hreflang="en" href="https://shaficse.github.io/case-machine-translation-en-bn.html">
+<link rel="alternate" hreflang="ja" href="https://shaficse.github.io/case-machine-translation-en-bn-ja.html">
+<link rel="alternate" hreflang="x-default" href="https://shaficse.github.io/case-machine-translation-en-bn.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="英語・ベンガル語翻訳における注意機構 | Md Shafi Ud Doula">
+<meta property="og:description" content="英語・ベンガル語翻訳で、注意機構を変えると同じテストセットでの性能はどう変わるか。">
+<meta property="og:url" content="https://shaficse.github.io/case-machine-translation-en-bn-ja.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://shaficse.github.io/IMG_3086.jpeg">
+<meta property="og:image:alt" content="Md Shafi Ud Doula">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="英語・ベンガル語翻訳における注意機構 | Md Shafi Ud Doula">
+<meta name="twitter:description" content="英語・ベンガル語翻訳で、注意機構を変えると同じテストセットでの性能はどう変わるか。">
+<meta name="twitter:image" content="https://shaficse.github.io/IMG_3086.jpeg">
+
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body class="experience">
+<a class="skip" href="#main-content">本文へ移動</a>
+<header class="masthead"><div class="wrap mast">
+<a href="jp.html" class="brand">Md Shafi Ud Doula</a>
+<button class="menu-toggle" hidden aria-controls="primary-nav" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>メニュー</button>
+<nav id="primary-nav" aria-label="メインナビゲーション"><a href="research-ja.html">研究</a><a href="publications-ja.html">論文</a><a href="experience-ja.html" aria-current="page">経歴</a><a href="teaching-ja.html">教育</a></nav>
+<div class="mast-tools"><a href="case-machine-translation-en-bn.html" class="lang-link" hreflang="en" lang="en"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>English</a></div>
+</div></header>
+<main id="main-content" tabindex="-1"><div class="page-top"><div class="wrap"><div class="crumb"><a href="jp.html">ホーム</a><span aria-hidden="true">/</span><a href="experience-ja.html">経歴</a></div><h1>英語・ベンガル語翻訳における注意機構</h1><p class="lede">英語・ベンガル語翻訳で、注意機構を変えると同じテストセットでの性能はどう変わるか。</p></div></div><div class="wrap engineering-case">
+  <section class="case-method" id="implementation"><h2>実装</h2><p>OPUS-100の対訳3,000組を、訓練2,100組、検証450組、テスト450組に分け、加法型・乗法型・一般型の注意機構を比較した。各モデルの検証損失が最小になった時点でテスト性能を測定した。</p><p class="tech">PyTorch · OPUS-100 · Transformer · spaCy</p></section>
+  <div class="case-evidence"><figure class="project-preview"><figcaption>英語・ベンガル語翻訳のパープレキシティ</figcaption><p class="sample-size">テスト対訳450組 · 低いほど良好</p><table><thead><tr><th scope="col">注意機構</th><th scope="col">パープレキシティ</th></tr></thead><tbody><tr><th scope="row">加法型</th><td>63.846</td></tr><tr><th scope="row">乗法型</th><td>64.807</td></tr><tr><th scope="row">一般型</th><td>67.662</td></tr></tbody></table></figure><p class="case-sources"><a href="https://github.com/shaficse/Machine-Translation-En-Bn/blob/0c182bbb2cac93ce7770d8ba8bf9057262e2ceaf/README.md#test-performance-selected-by-lowest-validation-loss">実験結果の表</a> <a href="https://github.com/shaficse/Machine-Translation-En-Bn">GitHubリポジトリ</a></p></div>
+  <div class="case-discussion">
+    <section id="finding"><h2>結果の読み方</h2><p>この実験では加法型のテストパープレキシティが最も低かった。この指標は参照訳に対するモデルの予測確率に基づくため、3条件を同じテスト対訳で比較している。</p></section>
+    <section id="scope"><h2>評価の範囲</h2><p>パープレキシティが示すのはトークンの予測性能である。訳が意味を保っているか、自然に読めるかを確かめるには、生成された文の評価も必要になる。</p></section>
+  </div>
+  <p class="case-back"><a href="experience-ja.html#engineering-cases">公開実装の技術事例</a></p>
+</div>
+</main>
+<footer class="sitefoot"><div class="wrap foot"><strong>Md Shafi Ud Doula</strong><div class="footlinks"><a href="mailto:mdshafiud.doula@alumni.ait.asia">mdshafiud.doula@alumni.ait.asia</a></div></div></footer>
+</body>
+</html>

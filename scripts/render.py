@@ -127,11 +127,11 @@ class Edition:
             f'<div class="section-head"><h2>{title}</h2>{more}</div>{body}</div></section>'
         )
 
-    def top(self, title, desc, parent=None):
+    def top(self, title, desc, parent=None, more=""):
         crumbs = self.go("home", cls="")
         if parent:
             crumbs += '<span aria-hidden="true">/</span>' + self.go(parent, cls="")
-        return f'<div class="page-top"><div class="wrap"><div class="crumb">{crumbs}</div><h1>{title}</h1><p class="lede">{desc}</p></div></div>'
+        return f'<div class="page-top"><div class="wrap"><div class="crumb">{crumbs}</div><h1>{title}</h1><p class="lede">{desc}</p>{more}</div></div>'
 
     def canonical(self, key, lang):
         return urljoin(self.base, "" if key == "home" and lang == "en" else route(key, lang))
@@ -140,6 +140,8 @@ class Edition:
         profile = self.profile
         name = escape(profile["name"])
         family = "publications" if key.startswith("paper-") else key
+        if key.startswith("case-"):
+            family = "experience"
         nav = "".join(
             link(self.url(k), self.l(k), attrs='aria-current="page"' if k == family else "") for k in NAV
         )
@@ -168,7 +170,7 @@ class Edition:
             english=self.canonical(key, "en"),
             japanese=self.canonical(key, "ja"),
             home=self.url("home"),
-            ogtype="profile" if key == "home" else "article" if key.startswith("paper-") else "website",
+            ogtype="profile" if key == "home" else "article" if key.startswith(("paper-", "case-")) else "website",
             locale="en_US" if self.lang == "en" else "ja_JP",
             share_image=self.base + (share or self.images["portrait"]["fallback"]),
             image_alt=escape(profile["name"]) if not share else title,
@@ -279,10 +281,11 @@ class Edition:
             preview = p["preview"]
             header = self.entry_header(mark, f'<h3>{link(p["url"], name)}</h3>')
             source = link(preview["source"], self.l("savedoutput" if "clause" in preview else "experiment"))
+            case_link = self.go("case-" + p["id"], "case_detail") if "caseStudy" in p else ""
             return (
                 f'<article class="project-card" {attrs}>{header}<p class="tech">{tech}</p>{self.project_preview(preview)}'
                 f'<div class="preview-links"><details><summary>{self.l("projectdetails")}</summary>'
-                f'<p>{self.v(p["summary"])}</p>{link(p["url"], self.l("repo"))}</details>{source}</div></article>'
+                f'<p>{self.v(p["summary"])}</p>{link(p["url"], self.l("repo"))} {case_link}</details>{source}</div></article>'
             )
         return (
             f'<details class="project-item" {attrs}><summary class="disclosure-row">'

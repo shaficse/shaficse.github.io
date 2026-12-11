@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-11 · Academic layout and engineering studies
+
+- Introduced serif headings, white page backgrounds and burgundy links in both editions.
+- Paired a new floating-debris model diagram with its conference source and made three other research figures accessible at original size.
+- Added three bilingual engineering case studies under Experience, each with its implementation, observed output, evaluation limits and source.
+
 ## 2026-12-11 · Portfolio navigation
 
 - Removed Projects from the English and Japanese headers. Direct catalogue URLs and earlier homepage bookmarks still work.
