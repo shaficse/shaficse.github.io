@@ -11,7 +11,7 @@ python3 scripts/build.py
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [the local portfolio](http://127.0.0.1:8000/). The Japanese homepage is `jp.html`. Stop the preview with Ctrl+C. The published site loads its core content, navigation, research figures and CV links with JavaScript disabled.
+Open [the local portfolio](http://127.0.0.1:8000/). The Japanese homepage is `jp.html`. Stop the preview with Ctrl+C. The published site loads its core content, navigation, research figures and contact links with JavaScript disabled.
 
 ## Content and templates
 
@@ -32,14 +32,11 @@ New publications generate both detail pages, citation metadata and sitemap entri
 
 The build uses the Python standard library. A small static generator provides shared records and repeatable HTML across both languages. Prebuilt pages also work with the existing root-based GitHub Pages configuration. Browser tooling is development-only. Pillow is optional for rebuilding image derivatives. System fonts keep rendering independent of external font services. The visual system has one light palette and print styles.
 
-## CVs
+## Legacy CV addresses
 
-| Document | English | Japanese |
-| --- | --- | --- |
-| Academic CV | [HTML](cv.html) | [HTML](cv-ja.html) |
-| Engineering résumé | [HTML](resume.html) | [HTML](resume-ja.html) |
+The portfolio navigation and sitemap omit CV and résumé options. Existing HTML and PDF addresses continue to serve earlier bookmarks. The HTML editions carry a noindex directive.
 
-Visitors can read both CVs in the browser. The existing direct PDF addresses are retained for earlier bookmarks. After updating data, templates or print styles, build both editions, run `npm run pdf` and inspect the four exports. Commit the resulting PDFs and the checksum manifest together. A stale HTML, CSS, exporter or PDF fails `npm run pdf:check`. The Git ignore exceptions cover the four named public exports.
+After updating data, templates or print styles, build both editions, run `npm run pdf` and inspect the four exports. Commit the resulting PDFs and the checksum manifest together. A stale HTML, CSS, exporter or PDF fails `npm run pdf:check`. The Git ignore exceptions cover the four named public exports.
 
 ## Verification
 

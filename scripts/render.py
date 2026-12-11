@@ -114,6 +114,9 @@ class Edition:
         return (f'<img class="record-logo" src="{escape(path)}" alt="{escape(alt)}" '
                 'width="60" height="40" loading="lazy" decoding="async">')
 
+    def entry_header(self, logo, heading, detail=""):
+        return f'<div class="entry-header"><div class="entry-mark">{logo}</div><div>{heading}{detail}</div></div>'
+
     def artwork(self, paper, **options):
         key = next(k for k, v in self.images.items() if v["fallback"] == paper["image"])
         return self.img(key, self.v(paper["alt"]), **options)
@@ -140,7 +143,6 @@ class Edition:
         nav = "".join(
             link(self.url(k), self.l(k), attrs='aria-current="page"' if k == family else "") for k in NAV
         )
-        nav += link(self.url("cv"), self.l("cv_short"), attrs='aria-current="page"' if key == "cv" else "")
         other = "ja" if self.lang == "en" else "en"
         langlink = link(
             route(key, other),
@@ -148,7 +150,8 @@ class Edition:
             "lang-link",
             f'hreflang="{other}" lang="{other}"',
         )
-        footlinks = [self.go("cv"), self.go("resume"), link("mailto:" + profile["email"], self.l("email"))]
+        if key in ("cv", "resume"):
+            extra += '<meta name="robots" content="noindex">'
         if structured:
             json_text = json.dumps(structured, ensure_ascii=False).replace("<", r"\u003c")
             extra += f'<script type="application/ld+json">{json_text}</script>'
@@ -168,14 +171,13 @@ class Edition:
             metadata=extra,
             pageclass=family,
             name=name,
-            identity=self.v(profile["identity"]),
             skip=self.l("skip"),
             menu=icon("menu") + self.l("menu"),
             navlabel=self.l("nav"),
             nav=nav,
             langlink=langlink,
             content=content,
-            footerlinks="".join(footlinks),
+            footerlink=link("mailto:" + profile["email"], profile["email"]),
         )
 
     def filters(self, fields, search=False):
@@ -223,18 +225,24 @@ class Edition:
         name = link(p["url"], self.v(p["title"]))
         mark = self.logo(p["logo"]) if p.get("logo") else icon("code")
         tech = " · ".join(escape(s) for s in p["technologies"])
+        header = self.entry_header(mark, f'<{heading}>{name}</{heading}>', f'<p class="meta">{kind}</p>')
         return (
             f'<article class="project-card" data-entry data-domain="{domain}" data-type="{kind}">'
-            f'<p class="meta">{mark}{kind}</p><{heading}>{name}</{heading}><p>{self.v(p["summary"])}</p>'
+            f'{header}<p>{self.v(p["summary"])}</p>'
             f'<p class="tech">{tech}</p></article>'
         )
 
     def role(self, r):
         when = self.v(r["dates"]) if "dates" in r else ""
         source = " " + link(r["url"], self.l("lablink")) if "url" in r else ""
+        mark = self.logo(r["logo"]) if r.get("logo") else ""
+        title = f'<h3>{self.v(r["title"])}</h3>'
+        organization = f'<p class="org" lang="en">{escape(r["org"])}</p>'
+        date = f'<p class="meta">{when}</p>' if when else ""
         return (
-            f'<article class="timeline-row"><p class="meta">{when}</p><div><h3>{self.v(r["title"])}</h3>'
-            f'<p class="org with-logo" lang="en">{self.logo(r["logo"]) if r.get("logo") else ""}{escape(r["org"])}</p><p>{self.v(r["summary"])}{source}</p></div></article>'
+            f'<article class="item role-entry"><div class="role-line">'
+            f'{self.entry_header(mark, title, organization)}{date}</div>'
+            f'<p>{self.v(r["summary"])}{source}</p></article>'
         )
 
     def interests(self):
@@ -246,11 +254,16 @@ class Edition:
         return '<div class="interests">' + "".join(cards) + "</div>"
 
     def degrees(self):
-        return "".join(
-            f'<article class="item"><h3>{self.v(d["degree"])}</h3><p class="org with-logo">{self.logo(d["logo"]) if d.get("logo") else ""}{self.v(d["institution"])}</p>'
-            f'<p>{self.l("thesis")} · <em lang="en">{escape(d["thesis"])}</em></p></article>'
-            for d in self.data["education"]
-        )
+        rows = []
+        for degree in self.data["education"]:
+            mark = self.logo(degree["logo"]) if degree.get("logo") else ""
+            title = f'<h3>{self.v(degree["degree"])}</h3>'
+            institution = f'<p class="org">{self.v(degree["institution"])}</p>'
+            rows.append(
+                f'<article class="item degree-entry">{self.entry_header(mark, title, institution)}'
+                f'<p>{self.l("thesis")} · <em lang="en">{escape(degree["thesis"])}</em></p></article>'
+            )
+        return "".join(rows)
 
     def awards(self):
         items = [

@@ -41,7 +41,8 @@ def build(check=False):
         pages.update({"paper-" + p["id"]: view.paper(p) for p in data["papers"]})
         for key, html in pages.items():
             outputs[route(key, lang)] = html
-            urls.append(view.canonical(key, lang))
+            if key not in ("cv", "resume"):
+                urls.append(view.canonical(key, lang))
     sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     for url in urls:
         ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = url
@@ -65,7 +66,7 @@ def build(check=False):
     ]
     if stale or orphans:
         raise SystemExit("Stale or obsolete generated files: " + ", ".join(stale + orphans))
-    print(f"{'Checked' if check else 'Built'} {len(urls)} pages and crawl metadata.")
+    print(f"{'Checked' if check else 'Built'} {len(outputs) - 2} pages and crawl metadata.")
 
 
 if __name__ == "__main__":

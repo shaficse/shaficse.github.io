@@ -48,7 +48,7 @@ async function checkPortfolioImages(page, name) {
   await page.goto(site.url + name);
   assert.equal(await page.locator('.profile-photo img').getAttribute('src'), 'IMG_3086.jpeg');
   assert.equal(await page.locator('#talks img[src^="photos/"]').count(), 3);
-  assert(await page.locator('.affiliation img[src="logos/dl.png"]').isVisible());
+  assert(await page.locator('#experience .entry-mark img[src="logos/dl.png"]').isVisible());
   for (const image of await page.locator('main img').all()) {
     await image.scrollIntoViewIfNeeded();
     assert(await image.isVisible(), name + ' image visibility');

@@ -118,11 +118,35 @@
     "related": [
       "coatnet-deepmoe"
     ],
-    "coauthorLogos": [
-      "logos/brur.jpeg",
-      "logos/kumamoto.svg",
-      "logos/txstate.png",
-      "logos/ait.jpeg"
+    "collaborators": [
+      {
+        "logo": "logos/brur.jpeg",
+        "name": {
+          "en": "Begum Rokeya University",
+          "ja": "ベグム・ロケヤ大学"
+        }
+      },
+      {
+        "logo": "logos/kumamoto.svg",
+        "name": {
+          "en": "Kumamoto University",
+          "ja": "熊本大学"
+        }
+      },
+      {
+        "logo": "logos/txstate.png",
+        "name": {
+          "en": "Texas State University",
+          "ja": "テキサス州立大学"
+        }
+      },
+      {
+        "logo": "logos/ait.jpeg",
+        "name": {
+          "en": "Asian Institute of Technology",
+          "ja": "アジア工科大学"
+        }
+      }
     ]
   },
   {
@@ -308,9 +332,21 @@
       "pages": "1155"
     },
     "publisherLogo": "logos/mdpi.png",
-    "coauthorLogos": [
-      "logos/utokyo.svg",
-      "logos/uel.svg"
+    "collaborators": [
+      {
+        "logo": "logos/utokyo.svg",
+        "name": {
+          "en": "University of Tokyo Hospital",
+          "ja": "東京大学医学部附属病院"
+        }
+      },
+      {
+        "logo": "logos/uel.svg",
+        "name": {
+          "en": "University of East London",
+          "ja": "イースト・ロンドン大学"
+        }
+      }
     ]
   },
   {

@@ -19,7 +19,6 @@ class Portfolio(Edition):
             location=icon("pin") + self.v(p["location"]),
             role=self.v(self.current_role["title"]),
             employer=escape(self.current_role["org"]),
-            employer_logo=self.logo(self.current_role["logo"]) if self.current_role.get("logo") else "",
         )
         body = hero + (
             '<div class="research-summary"><div class="wrap research-columns">'
@@ -123,16 +122,17 @@ class Portfolio(Edition):
         body += self.section("studies", self.l("case"), rows, "tinted", self.go("publications", "allpapers"))
         plant = link("https://github.com/shaficse/MMFN", self.l("repo_note"))
         body += self.section("plant-research", self.l("plant"), f"<p>{self.l('plantdesc')}</p><p>{plant}</p>")
-        body += self.section(
-            "collaborations",
-            self.l("collab"),
-            f'<p>{self.l("coauth")}</p><div class="collaboration-marks">'
-            + "".join(
-                '<div><div class="mark-group">' + "".join(self.logo(src) for src in self.papers[k]["coauthorLogos"])
-                + "</div>" + link(self.url("paper-" + k), lbl) + "</div>"
-                for k, lbl in [("mmf-gait", "MMF-Gait"), ("mam-app", "Mam-App")]
+        collaborations = []
+        for key, title in (("mmf-gait", "MMF-Gait"), ("mam-app", "Mam-App")):
+            institutions = "".join(
+                f'<li>{self.logo(org["logo"])}<span>{self.v(org["name"])}</span></li>'
+                for org in self.papers[key]["collaborators"]
             )
-            + "</div>",
+            paper = link(self.url("paper-" + key), title)
+            collaborations.append(f'<article><h3>{paper}</h3><ul>{institutions}</ul></article>')
+        body += self.section(
+            "collaborations", self.l("collab"),
+            f'<p>{self.l("coauth")}</p><div class="collaboration-marks">{"".join(collaborations)}</div>',
             "tinted",
         )
         body += self.section("future", self.l("future"), f"<p>{self.v(p['future'])}</p>")
@@ -179,11 +179,15 @@ class Portfolio(Edition):
         return "".join(self.role(r) for r in self.data["experience"] if r["group"] == group)
 
     def industries(self):
-        articles = "".join(
-            f'<article class="item"><h3 class="with-logo">{self.logo(i["logo"]) if i.get("logo") else ""}{self.v(i["title"])}</h3><p>{self.v(i["summary"])}</p><p class="tech">{escape(i["tech"])}</p></article>'
-            for i in self.data["industry"]
-        )
-        return '<div class="industry-grid">' + articles + "</div>"
+        articles = []
+        for record in self.data["industry"]:
+            mark = self.logo(record["logo"]) if record.get("logo") else ""
+            title = f'<h3>{self.v(record["title"])}</h3>'
+            articles.append(
+                f'<article class="item">{self.entry_header(mark, title)}'
+                f'<p>{self.v(record["summary"])}</p><p class="tech">{escape(record["tech"])}</p></article>'
+            )
+        return '<div class="industry-grid">' + "".join(articles) + '</div>'
 
     def experience(self):
         body = self.top(self.l("experience"), self.l("experiencedesc"))
@@ -208,7 +212,6 @@ class Portfolio(Edition):
     def cv(self, key):
         academic = key == "cv"
         desc = "cvsdesc" if academic else "resumedesc"
-        other = "resume" if academic else "cv"
         p = self.profile
         body = self.top(self.l(key), self.l(desc)) + '<div class="wrap cv-body">'
         socials = " · ".join(
@@ -217,7 +220,6 @@ class Portfolio(Edition):
         contact = link("mailto:" + p["email"], p["email"])
         identity = self.v(self.current_role["title"]) + " · " + self.v(p["location"])
         body += (
-            f'<div class="cv-tools">{self.go(other)}</div>'
             f'<div class="cv-identity"><strong>{escape(p["name"])}</strong><div>{identity}</div>'
             f"<div>{contact} · {link(p['baseUrl'], 'shaficse.github.io')}</div><div>{socials}</div></div>"
         )
