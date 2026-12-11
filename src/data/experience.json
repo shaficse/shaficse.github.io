@@ -18,7 +18,8 @@
     "award": {
       "en": "Best Employee Award 2024 (Culture & Inclusion)",
       "ja": "Best Employee Award 2024（Culture & Inclusion部門）"
-    }
+    },
+    "logo": "logos/dl.png"
   },
   {
     "id": "engineer",
@@ -35,7 +36,8 @@
     "summary": {
       "en": "Developed payment automation, legal document processing and low-code AI applications.",
       "ja": "決済業務の自動化、法務文書処理、ローコードAIアプリケーションを開発しました。"
-    }
+    },
+    "logo": "logos/dl.png"
   },
   {
     "id": "junior",
@@ -52,7 +54,8 @@
     "summary": {
       "en": "Developed intelligent character recognition for Japanese and English documents.",
       "ja": "日本語・英語文書向けの文字認識システムを開発しました。"
-    }
+    },
+    "logo": "logos/dl.png"
   },
   {
     "id": "smart-data",
@@ -66,7 +69,8 @@
       "en": "Worked on machine learning, image processing and deep learning in the course of graduate study. The lab lists Shafi in its master’s student directory.",
       "ja": "大学院で機械学習、画像処理、深層学習を研究しました。研究室の修士課程学生一覧に掲載されています。"
     },
-    "url": "https://smartdatalab.cs.ait.ac.th/people-2/"
+    "url": "https://smartdatalab.cs.ait.ac.th/people-2/",
+    "logo": "logos/smartdatalab.jpeg"
   },
   {
     "id": "semantics",
@@ -83,7 +87,8 @@
     "summary": {
       "en": "Worked on Bangla OCR and spelling correction, facial and emotion analysis, and a driving assistance application.",
       "ja": "ベンガル語の文字認識・スペル訂正、顔・表情の解析、運転支援アプリケーションの研究開発に携わりました。"
-    }
+    },
+    "logo": "logos/sl.png"
   },
   {
     "id": "lecturer",
@@ -96,6 +101,7 @@
     "summary": {
       "en": "Taught the course “Soft Skill and Academic Writing” in Rangpur, Bangladesh.",
       "ja": "バングラデシュのロングプールで「Soft Skill and Academic Writing」を担当しました。"
-    }
+    },
+    "logo": "logos/brur.jpeg"
   }
 ]

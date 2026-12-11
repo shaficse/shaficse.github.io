@@ -12,7 +12,8 @@
     "award": {
       "en": "Best Thesis Award",
       "ja": "最優秀学位論文賞"
-    }
+    },
+    "logo": "logos/ait.jpeg"
   },
   {
     "degree": {
@@ -23,6 +24,7 @@
       "en": "Begum Rokeya University, Bangladesh",
       "ja": "ベグム・ロケヤ大学（バングラデシュ）"
     },
-    "thesis": "A Language-Independent Deep Parts-of-Speech Tagger"
+    "thesis": "A Language-Independent Deep Parts-of-Speech Tagger",
+    "logo": "logos/brur.jpeg"
   }
 ]

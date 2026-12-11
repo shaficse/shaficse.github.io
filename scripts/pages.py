@@ -15,10 +15,11 @@ class Portfolio(Edition):
             name=escape(p["name"]),
             email=link("mailto:" + p["email"], icon("mail") + self.l("email")),
             profiles=social,
-            photo=self.img("portrait-campus", escape(p["name"]), sizes="(max-width: 600px) 96px, 218px", priority=True),
+            photo=self.img("portrait", escape(p["name"]), sizes="(max-width: 600px) 96px, 218px", priority=True),
             location=icon("pin") + self.v(p["location"]),
             role=self.v(self.current_role["title"]),
             employer=escape(self.current_role["org"]),
+            employer_logo=self.logo(self.current_role["logo"]) if self.current_role.get("logo") else "",
         )
         body = hero + (
             '<div class="research-summary"><div class="wrap research-columns">'
@@ -65,10 +66,20 @@ class Portfolio(Edition):
                 f'<li><time class="meta" datetime="{when}">{self.day(when)}</time>{link(url, self.v(item["title"]))}</li>'
             )
         body += self.section("news", self.l("news"), '<ul class="news-list">' + "".join(news) + "</ul>")
+        photos = []
+        for talk in self.data["talks"]:
+            if not talk.get("image"):
+                continue
+            photo = self.img(talk["image"], self.v(talk["photoAlt"]))
+            detail = link(self.url("teaching") + "#talk-" + talk["date"], self.v(talk["title"]))
+            photos.append(
+                f'<article>{photo}<time class="meta" datetime="{talk["date"]}">{self.day(talk["date"])}</time>'
+                f'<h3>{detail}</h3><p>{self.v(talk["audience"])}</p></article>'
+            )
         body += self.section(
             "talks",
             self.l("talks"),
-            self.talk(self.data["talks"][0]),
+            '<div class="talk-photos">' + "".join(photos) + "</div>",
             "tinted",
             self.go("teaching", "alltalks"),
         )
@@ -93,7 +104,7 @@ class Portfolio(Edition):
                 "name": p["name"],
                 "url": self.base,
                 "jobTitle": self.current_role["title"][self.lang],
-                "image": self.base + "profile-photo.jpg",
+                "image": self.base + self.images["portrait"]["fallback"],
                 "sameAs": list(p["links"].values()),
                 "knowsAbout": [i["title"][self.lang] for i in p["interests"]],
             },
@@ -115,9 +126,10 @@ class Portfolio(Edition):
         body += self.section(
             "collaborations",
             self.l("collab"),
-            f'<p>{self.l("coauth")}</p><div class="contact-links">'
+            f'<p>{self.l("coauth")}</p><div class="collaboration-marks">'
             + "".join(
-                link(self.url("paper-" + k), lbl)
+                '<div><div class="mark-group">' + "".join(self.logo(src) for src in self.papers[k]["coauthorLogos"])
+                + "</div>" + link(self.url("paper-" + k), lbl) + "</div>"
                 for k, lbl in [("mmf-gait", "MMF-Gait"), ("mam-app", "Mam-App")]
             )
             + "</div>",
@@ -140,7 +152,7 @@ class Portfolio(Edition):
         )
         groups = []
         for kind in types:
-            rows = "".join(self.paper_row(p) for p in allpapers if p["type"] == kind)
+            rows = "".join(self.paper_row(p, thumb=True) for p in allpapers if p["type"] == kind)
             groups.append(f'<section data-group id="{kind}"><h2>{self.l(kind)}</h2>{rows}</section>')
         body = (
             self.top(self.l("publications"), self.l("pubdesc"))
@@ -168,7 +180,7 @@ class Portfolio(Edition):
 
     def industries(self):
         articles = "".join(
-            f'<article class="item"><h3>{self.v(i["title"])}</h3><p>{self.v(i["summary"])}</p><p class="tech">{escape(i["tech"])}</p></article>'
+            f'<article class="item"><h3 class="with-logo">{self.logo(i["logo"]) if i.get("logo") else ""}{self.v(i["title"])}</h3><p>{self.v(i["summary"])}</p><p class="tech">{escape(i["tech"])}</p></article>'
             for i in self.data["industry"]
         )
         return '<div class="industry-grid">' + articles + "</div>"
@@ -253,9 +265,10 @@ class Portfolio(Edition):
             links.append(link(paper["repository"], self.l("repo_note"), "text-link"))
         if "code" in paper:
             links.append(link(paper["code"], self.l("code"), "text-link"))
+        publisher = self.logo(paper["publisherLogo"], paper["citation"].get("publisher", "")) if paper.get("publisherLogo") else ""
         body += (
             f'<div class="wrap reading"><p class="byline" lang="en">{self.authors(paper)}</p>'
-            f'<p class="org" lang="en">{escape(paper["venue"])}</p><p class="lede">{summary}</p>'
+            f'<p class="org with-logo" lang="en">{publisher}{escape(paper["venue"])}</p><p class="lede">{summary}</p>'
             f'<div class="contact-links">{"".join(links)}</div>'
         )
         if "image" in paper:

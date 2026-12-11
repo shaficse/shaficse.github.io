@@ -7,7 +7,7 @@ from PIL import Image, ImageOps
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets" / "images"
 ORIGINALS = {
-    "portrait-campus": "profile-photo.jpg",
+    "portrait": "IMG_3086.jpeg",
     "mmf-gait": "Research-and-Collaboration/MMF-Gait.png",
     "mam-app": "Research-and-Collaboration/Mam-App.png",
     "yolip": "Research-and-Collaboration/YOLIP.png",

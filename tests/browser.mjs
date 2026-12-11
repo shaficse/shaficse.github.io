@@ -44,6 +44,19 @@ async function axeScan(page, name, width) {
   if (violations.length) errors.add(name + ' @ ' + width + ': ' + violations.join(' / '));
 }
 
+async function checkPortfolioImages(page, name) {
+  await page.goto(site.url + name);
+  assert.equal(await page.locator('.profile-photo img').getAttribute('src'), 'IMG_3086.jpeg');
+  assert.equal(await page.locator('#talks img[src^="photos/"]').count(), 3);
+  assert(await page.locator('.affiliation img[src="logos/dl.png"]').isVisible());
+  for (const image of await page.locator('main img').all()) {
+    await image.scrollIntoViewIfNeeded();
+    assert(await image.isVisible(), name + ' image visibility');
+    await image.evaluate(img => img.decode());
+    assert(await image.evaluate(img => img.naturalWidth > 0), name + ' image decoding');
+  }
+}
+
 async function checkCatalog(page, name) {
   await page.goto(site.url + name);
   const form = page.locator('form[data-filters]');
@@ -174,6 +187,7 @@ try {
     assert.equal(response.headers()['content-type'], 'application/pdf');
     assert.equal((await response.body()).subarray(0, 5).toString(), '%PDF-');
   }
+  for (const name of ['index.html', 'jp.html']) await checkPortfolioImages(page, name);
   await checkKeyboard(page);
   await checkNoScript(browser);
   assert.deepEqual([...errors], [], 'Console, response or automated accessibility failures');
