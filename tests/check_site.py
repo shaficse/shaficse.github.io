@@ -63,12 +63,16 @@ def local_checks():
     docs = {p.name: Document(p) for p in ROOT.glob("*.html")}
     papers = json.loads((ROOT / "src/data/papers.json").read_text())
     public_exports = {stem + ".pdf" for stem in ("cv", "cv-ja", "resume", "resume-ja")}
+    legacy_pages = {Path(pdf).with_suffix(".html").name for pdf in public_exports}
     urls = set()
     for name, doc in docs.items():
         for anchor in doc.anchors:
             path = urlsplit(urljoin(BASE + name, anchor))
             if path.netloc == urlsplit(BASE).netloc:
-                assert unquote(path.path).lstrip("/") not in public_exports, f"{name} offers a CV download"
+                target = unquote(path.path).lstrip("/")
+                assert target not in public_exports, f"{name} offers a CV download"
+                if target in legacy_pages:
+                    assert name in legacy_pages and name.replace("-ja", "") == target.replace("-ja", ""), f"{name} offers a CV link"
         for url in doc.urls:
             resolved = urlsplit(urljoin(BASE + name, url))
             if resolved.scheme == "mailto" or resolved.netloc != urlsplit(BASE).netloc:
@@ -83,7 +87,10 @@ def local_checks():
         assert len(doc.meta["description"]) == 1
         (canonical,) = [l["href"] for l in doc.links if l["rel"] == "canonical"]
         assert canonical == BASE + ("" if name == "index.html" else name)
-        urls.add(canonical)
+        if name in legacy_pages:
+            assert doc.meta["robots"] == ["noindex"]
+        else:
+            urls.add(canonical)
         alternates = {l["hreflang"]: l["href"] for l in doc.links if l["rel"] == "alternate"}
         assert set(alternates) == {"en", "ja", "x-default"}
         assert alternates["x-default"] == alternates["en"] and alternates[doc.lang] == canonical

@@ -130,8 +130,8 @@ LABELS = {
         "アジア工科大学での修士研究では、葉の画像とテキスト情報を使い、病害を分類して病変領域を抽出する手法を検討しました。MMFNのリポジトリに研究概要を掲載しています。",
     ),
     "coauth": (
-        "On MMF-Gait, my coauthors included researchers affiliated with the University of Tokyo Hospital and the University of East London. Mam-App brought together authors affiliated with Begum Rokeya University, Kumamoto University, Texas State University and the Asian Institute of Technology.",
-        "MMF-Gaitでは東京大学医学部附属病院とイースト・ロンドン大学に所属する研究者らと共著しました。Mam-Appにはベグム・ロケヤ大学、熊本大学、テキサス州立大学、アジア工科大学に所属する著者が参加しています。",
+        "Institutions represented by the authors of each paper.",
+        "各論文の著者が所属する機関を紹介します。",
     ),
     "awarded": ("Recognition", "受賞"),
     "sourcecode": ("View repository", "リポジトリを見る"),

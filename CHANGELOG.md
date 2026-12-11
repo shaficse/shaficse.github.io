@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-11 · Navigation and logo alignment
+
+- Simplified the header and footer in both languages and removed CV and résumé links from portfolio navigation and the sitemap. Earlier document addresses still work.
+- Aligned organization and project logos with entry headings and paired each research collaboration logo with its institution name.
+
 ## 2026-12-11 · Professional profile layout
 
 - Updated both languages with a compact portrait and affiliation block, navy navigation, and consistent sans-serif headings across the portfolio.
