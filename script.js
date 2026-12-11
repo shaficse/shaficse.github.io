@@ -69,7 +69,7 @@ if (form) {
     const words = String(query.get('q') || '').trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
     let matches = 0;
     for (const entry of entries) {
-      const text = entry.textContent.toLocaleLowerCase();
+      const text = [entry.textContent, entry.dataset.domain, entry.dataset.type].join(' ').toLocaleLowerCase();
       const matchesFields = Array.from(form.querySelectorAll('select')).every(select =>
         !select.value || entry.dataset[select.name] === select.value);
       entry.hidden = !(matchesFields && words.every(word => text.includes(word)));

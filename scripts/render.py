@@ -200,18 +200,34 @@ class Edition:
             f"<p data-empty hidden>{self.l('zero')}</p>"
         )
 
+    def is_profile_author(self, name):
+        return name in (self.profile["name"], "Md. Shafi-Ud-Doula")
+
     def authors(self, paper):
         return ", ".join(
             f"<strong>{escape(n)}</strong>"
-            if n in (self.profile["name"], "Md. Shafi-Ud-Doula")
+            if self.is_profile_author(n)
             else escape(n)
             for n in paper["authors"]
         )
 
-    def paper_row(self, p, thumb=False):
+    def paper_row(self, p, thumb=False, compact=False):
         target = self.url("paper-" + p["id"])
         title = link(target, '<span lang="en">' + escape(p["title"]) + "</span>")
         meta = f'{self.l(p["type"])} <span aria-hidden="true">/</span> {p["year"]}'
+        byline = f'<p class="authors">{self.authors(p)}</p>'
+        takeaway = ""
+        if compact:
+            meta = str(p["year"])
+            byline = ""
+            for position, author in enumerate(p["authors"], start=1):
+                if self.is_profile_author(author):
+                    label = self.l("firstauthor") if position == 1 else self.l("authorposition").format(position=position, count=len(p["authors"]))
+                    cls = "first-author" if position == 1 else "author-position"
+                    meta += f' · <span class="{cls}">{label}</span>'
+                    break
+            if "takeaway" in p:
+                takeaway = f'<p class="paper-takeaway">{self.v(p["takeaway"])}</p>'
         fig = (
             f'<div class="paper-thumb">{self.artwork(p, sizes="180px")}</div>'
             if thumb and "image" in p
@@ -220,20 +236,59 @@ class Edition:
         domain = self.v(p["domain"])
         return (
             f'<article class="paper-row" data-entry data-type="{p["type"]}" data-year="{p["year"]}" data-domain="{domain}">{fig}'
-            f'<div><p class="meta">{meta}</p><h3>{title}</h3><p class="authors">{self.authors(p)}</p>'
-            f'<p class="venue" lang="en">{escape(p["venue"])}</p></div></article>'
+            f'<div><p class="meta">{meta}</p><h3>{title}</h3>{byline}'
+            f'<p class="venue" lang="en">{escape(p["venue"])}</p>{takeaway}</div></article>'
         )
 
-    def project(self, p, heading="h3"):
-        domain, kind = self.v(p["domain"]), self.v(p["kind"])
-        name = link(p["url"], self.v(p["title"]))
-        mark = self.logo(p["logo"]) if p.get("logo") else icon("code")
-        tech = " · ".join(escape(s) for s in p["technologies"])
-        header = self.entry_header(mark, f'<{heading}>{name}</{heading}>', f'<p class="meta">{kind}</p>')
+    def project_preview(self, preview):
+        if "clause" in preview:
+            before, phrase, after = preview["clause"].partition(preview["highlight"])
+            clause = f'{escape(before)}<mark>{escape(phrase)}</mark>{escape(after)}'
+            output = (
+                f'<dl class="clause-review"><dt>{self.l("clause")}</dt><dd lang="en">{clause}</dd>'
+                f'<dt>{self.l("flagged")}</dt><dd>{self.v(preview["finding"])}</dd></dl>'
+            )
+        else:
+            unit = preview.get("unit", "")
+            rows = []
+            for row in preview["rows"]:
+                value = row["value"]
+                bar = f'<span class="score-track" aria-hidden="true"><i style="width:{value}%"></i></span>' if unit == "%" else ""
+                rows.append(
+                    f'<tr><th scope="row">{self.v(row["label"])}</th>'
+                    f'<td>{bar}{value}{unit}</td></tr>'
+                )
+            output = (
+                f'<p class="sample-size">{self.v(preview["sample"])}</p>'
+                f'<table><thead><tr><th scope="col">{self.v(preview["column"])}</th>'
+                f'<th scope="col">{self.v(preview["metric"])}</th></tr></thead>'
+                f'<tbody>{"".join(rows)}</tbody></table>'
+            )
         return (
-            f'<article class="project-card" data-entry data-domain="{domain}" data-type="{kind}">'
-            f'{header}<p>{self.v(p["summary"])}</p>'
-            f'<p class="tech">{tech}</p></article>'
+            f'<figure class="project-preview"><figcaption>{self.v(preview["caption"])}</figcaption>'
+            f'{output}</figure>'
+        )
+
+    def project(self, p):
+        domain, kind = self.v(p["domain"]), self.v(p["kind"])
+        name = self.v(p["title"])
+        mark = self.logo(p["logo"]) if p.get("logo") else ""
+        tech = " · ".join(escape(s) for s in p["technologies"])
+        attrs = f'data-entry data-domain="{domain}" data-type="{kind}"'
+        if "preview" in p:
+            preview = p["preview"]
+            header = self.entry_header(mark, f'<h3>{link(p["url"], name)}</h3>')
+            source = link(preview["source"], self.l("savedoutput" if "clause" in preview else "experiment"))
+            return (
+                f'<article class="project-card" {attrs}>{header}<p class="tech">{tech}</p>{self.project_preview(preview)}'
+                f'<div class="preview-links"><details><summary>{self.l("projectdetails")}</summary>'
+                f'<p>{self.v(p["summary"])}</p>{link(p["url"], self.l("repo"))}</details>{source}</div></article>'
+            )
+        return (
+            f'<details class="project-item" {attrs}><summary class="disclosure-row">'
+            f'<span class="project-name">{mark}{name}</span><span class="row-meta">{domain}</span></summary>'
+            f'<div class="item-detail"><p>{self.v(p["summary"])}</p><p class="tech">{tech}</p>'
+            f'{link(p["url"], self.l("repo"))}</div></details>'
         )
 
     def role(self, r):
@@ -257,15 +312,24 @@ class Edition:
             )
         return '<div class="interests">' + "".join(cards) + "</div>"
 
-    def degrees(self):
+    def degrees(self, compact=False):
         rows = []
         for degree in self.data["education"]:
             mark = self.logo(degree["logo"]) if degree.get("logo") else ""
+            thesis = f'{self.l("thesis")} · <em lang="en">{escape(degree["thesis"])}</em>'
+            if compact:
+                award = f' · {self.v(degree["award"])}' if "award" in degree else ""
+                rows.append(
+                    f'<details class="degree-compact"><summary class="disclosure-row">{mark}'
+                    f'<span><strong>{self.v(degree["degree"])}</strong> · {self.v(degree["institution"])}{award}</span></summary>'
+                    f'<p class="item-detail">{thesis}</p></details>'
+                )
+                continue
             title = f'<h3>{self.v(degree["degree"])}</h3>'
             institution = f'<p class="org">{self.v(degree["institution"])}</p>'
             rows.append(
                 f'<article class="item degree-entry">{self.entry_header(mark, title, institution)}'
-                f'<p>{self.l("thesis")} · <em lang="en">{escape(degree["thesis"])}</em></p></article>'
+                f'<p>{thesis}</p></article>'
             )
         return "".join(rows)
 

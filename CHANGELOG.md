@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-11 · Compact portfolio sections
+
+- Reduced the homepage biography to one sentence in each language.
+- Featured three projects with sourced output previews and kept the remaining repositories in searchable, expandable rows.
+- Added author position to publication listings and a short takeaway for the first-author floating-debris paper. The detail pages provide full authorship and citations.
+- Grouped the three Deloitte roles into one timeline and moved Education directly below it. Each role and degree opens to its full details.
+
 ## 2026-12-11 · Profile-only landing pages
 
 - Limited both homepages to navigation, the original linked portrait, a third-person introduction and five contact and profile links. The section links are visible on mobile.

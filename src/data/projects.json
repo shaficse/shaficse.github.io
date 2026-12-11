@@ -1,5 +1,46 @@
 [
   {
+    "id": "langgraph-ollama-contract-review",
+    "url": "https://github.com/shaficse/langgraph-ollama-contract-review",
+    "title": {
+      "en": "A graph for contract review",
+      "ja": "契約書レビューのためのグラフ"
+    },
+    "summary": {
+      "en": "A notebook passes plain-text contracts through four steps to extract clauses, classify intent, flag potential risks and produce a summary.",
+      "ja": "契約書のテキストから条項を抽出し、趣旨を分類してリスクの候補を示し、要約を生成する4段階の処理をノートブックに実装した。"
+    },
+    "kind": {
+      "en": "Prototype",
+      "ja": "プロトタイプ"
+    },
+    "domain": {
+      "en": "Generative AI",
+      "ja": "生成AI"
+    },
+    "technologies": [
+      "LangGraph",
+      "Ollama",
+      "Llama 3",
+      "Jupyter"
+    ],
+    "fork": false,
+    "logo": "logos/projects/contract-review.svg",
+    "preview": {
+      "caption": {
+        "en": "Sample contract review",
+        "ja": "契約レビューの例"
+      },
+      "clause": "Payment shall be made quarterly.",
+      "highlight": "quarterly",
+      "finding": {
+        "en": "The clause gives no due date within the quarter.",
+        "ja": "四半期ごとの支払期限が明記されていない。"
+      },
+      "source": "https://github.com/shaficse/langgraph-ollama-contract-review/blob/98ca4f22cca2222d8396f55e6676faeeb6b8f133/langgraph-ollama-contract-review.ipynb"
+    }
+  },
+  {
     "id": "distilbert-student-layers-initialization",
     "url": "https://github.com/shaficse/distilBERT-Student-Layers-Initialization",
     "title": {
@@ -24,8 +65,57 @@
       "GLUE"
     ],
     "fork": false,
-    "featured": true,
-    "logo": "logos/projects/model-distillation.svg"
+    "logo": "logos/projects/model-distillation.svg",
+    "preview": {
+      "caption": {
+        "en": "MNLI validation accuracy",
+        "ja": "MNLIの検証正解率"
+      },
+      "sample": {
+        "en": "100 examples · mismatched split",
+        "ja": "異なる分野の検証例100件"
+      },
+      "column": {
+        "en": "Teacher layers",
+        "ja": "教師モデルの層"
+      },
+      "metric": {
+        "en": "Accuracy",
+        "ja": "正解率"
+      },
+      "unit": "%",
+      "rows": [
+        {
+          "label": {
+            "en": "1–6",
+            "ja": "第1–6層"
+          },
+          "value": 58
+        },
+        {
+          "label": {
+            "en": "7–12",
+            "ja": "第7–12層"
+          },
+          "value": 38
+        },
+        {
+          "label": {
+            "en": "Odd",
+            "ja": "奇数層"
+          },
+          "value": 47
+        },
+        {
+          "label": {
+            "en": "Even",
+            "ja": "偶数層"
+          },
+          "value": 51
+        }
+      ],
+      "source": "https://github.com/shaficse/distilBERT-Student-Layers-Initialization/blob/93c87d296fd31ab57e9d91c50b05376c61230958/README.md#evaluation-and-analysis"
+    }
   },
   {
     "id": "machine-translation-en-bn",
@@ -53,37 +143,49 @@
       "spaCy"
     ],
     "fork": false,
-    "featured": true,
-    "logo": "logos/projects/translation.svg"
-  },
-  {
-    "id": "langgraph-ollama-contract-review",
-    "url": "https://github.com/shaficse/langgraph-ollama-contract-review",
-    "title": {
-      "en": "A graph for contract review",
-      "ja": "契約書レビューのためのグラフ"
-    },
-    "summary": {
-      "en": "A notebook passes plain-text contracts through four steps to extract clauses, classify intent, flag potential risks and produce a summary.",
-      "ja": "契約書のテキストから条項を抽出し、趣旨を分類してリスクの候補を示し、要約を生成する4段階の処理をノートブックに実装した。"
-    },
-    "kind": {
-      "en": "Prototype",
-      "ja": "プロトタイプ"
-    },
-    "domain": {
-      "en": "Generative AI",
-      "ja": "生成AI"
-    },
-    "technologies": [
-      "LangGraph",
-      "Ollama",
-      "Llama 3",
-      "Jupyter"
-    ],
-    "fork": false,
-    "featured": true,
-    "logo": "logos/projects/contract-review.svg"
+    "logo": "logos/projects/translation.svg",
+    "preview": {
+      "caption": {
+        "en": "English–Bangla test perplexity",
+        "ja": "英語・ベンガル語翻訳のパープレキシティ"
+      },
+      "sample": {
+        "en": "450 test pairs · lower is better",
+        "ja": "テスト対訳450組 · 低いほど良好"
+      },
+      "column": {
+        "en": "Attention",
+        "ja": "注意機構"
+      },
+      "metric": {
+        "en": "Perplexity",
+        "ja": "パープレキシティ"
+      },
+      "rows": [
+        {
+          "label": {
+            "en": "Additive",
+            "ja": "加法型"
+          },
+          "value": 63.846
+        },
+        {
+          "label": {
+            "en": "Multiplicative",
+            "ja": "乗法型"
+          },
+          "value": 64.807
+        },
+        {
+          "label": {
+            "en": "General",
+            "ja": "一般型"
+          },
+          "value": 67.662
+        }
+      ],
+      "source": "https://github.com/shaficse/Machine-Translation-En-Bn/blob/0c182bbb2cac93ce7770d8ba8bf9057262e2ceaf/README.md#test-performance-selected-by-lowest-validation-loss"
+    }
   },
   {
     "id": "imagesimilaritysearch",
@@ -111,7 +213,6 @@
       "scikit-learn"
     ],
     "fork": false,
-    "featured": true,
     "logo": "logos/projects/visual-search.svg"
   },
   {
@@ -139,8 +240,7 @@
       "Ollama",
       "Tavily"
     ],
-    "fork": false,
-    "featured": false
+    "fork": false
   },
   {
     "id": "rag-ollama-langchain-chat",
@@ -169,7 +269,6 @@
       "Streamlit"
     ],
     "fork": false,
-    "featured": false,
     "logo": "logos/projects/agentic-chat.svg"
   },
   {
@@ -197,7 +296,6 @@
       "LangChain"
     ],
     "fork": false,
-    "featured": false,
     "logo": "logos/projects/campus-assistant.svg"
   },
   {
@@ -225,7 +323,6 @@
       "Flask"
     ],
     "fork": false,
-    "featured": false,
     "logo": "logos/projects/instruction-tuning.svg"
   },
   {
@@ -254,7 +351,6 @@
       "Flask"
     ],
     "fork": false,
-    "featured": false,
     "logo": "logos/projects/medical-chat.svg"
   },
   {
@@ -282,7 +378,6 @@
       "Image captioning"
     ],
     "fork": false,
-    "featured": false,
     "logo": "logos/projects/image-captioning.svg"
   },
   {
@@ -311,7 +406,6 @@
       "LLaVA"
     ],
     "fork": false,
-    "featured": false,
     "logo": "logos/projects/local-retrieval.svg"
   },
   {
@@ -340,7 +434,6 @@
       "Sentence embeddings"
     ],
     "fork": false,
-    "featured": false,
     "logo": "logos/projects/sentence-embedding.svg"
   },
   {
@@ -368,7 +461,6 @@
       "Flask"
     ],
     "fork": false,
-    "featured": false,
     "logo": "logos/projects/sequence-model.svg"
   },
   {
@@ -395,7 +487,6 @@
       "Adaptive resampling"
     ],
     "fork": false,
-    "featured": false,
     "logo": "logos/projects/fairness-model.svg"
   },
   {
@@ -424,7 +515,6 @@
       "Cognito"
     ],
     "fork": false,
-    "featured": false,
     "logo": "logos/projects/cloud-network.svg"
   },
   {
@@ -452,7 +542,6 @@
       "Docker"
     ],
     "fork": false,
-    "featured": false,
     "logo": "logos/projects/salary-prediction.svg"
   },
   {
@@ -480,7 +569,6 @@
       "Classification"
     ],
     "fork": false,
-    "featured": false,
     "logo": "logos/projects/heart-prediction.svg"
   },
   {
@@ -508,7 +596,6 @@
       "Dash"
     ],
     "fork": false,
-    "featured": false,
     "logo": "logos/projects/vehicle-pricing.svg"
   },
   {
@@ -536,7 +623,6 @@
       "PDF"
     ],
     "fork": false,
-    "featured": false,
     "logo": "logos/projects/resume-search.svg"
   },
   {
@@ -564,8 +650,7 @@
       "NLTK",
       "Reuters-21578"
     ],
-    "fork": false,
-    "featured": false
+    "fork": false
   },
   {
     "id": "meme-analysis",
@@ -591,8 +676,7 @@
       "Image captioning",
       "Multimodal classification"
     ],
-    "fork": false,
-    "featured": false
+    "fork": false
   },
   {
     "id": "langgraph-course",
@@ -617,7 +701,6 @@
       "LangGraph",
       "Course materials"
     ],
-    "fork": true,
-    "featured": false
+    "fork": true
   }
 ]

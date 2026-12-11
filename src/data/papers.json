@@ -259,7 +259,11 @@
     "related": [
       "yolip"
     ],
-    "publisherLogo": "logos/spie.svg"
+    "publisherLogo": "logos/spie.svg",
+    "takeaway": {
+      "en": "The study combines object detection with text prompts to recognize unfamiliar debris on water.",
+      "ja": "物体検出とテキストプロンプトを組み合わせ、水面に浮かぶ未知のごみを識別する手法を検討した。"
+    }
   },
   {
     "id": "mmf-gait",

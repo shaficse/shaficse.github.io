@@ -98,7 +98,7 @@ class Portfolio(Edition):
         )
         groups = []
         for kind in types:
-            rows = "".join(self.paper_row(p, thumb=True) for p in allpapers if p["type"] == kind)
+            rows = "".join(self.paper_row(p, compact=True) for p in allpapers if p["type"] == kind)
             groups.append(f'<section data-group id="{kind}"><h2>{self.l(kind)}</h2>{rows}</section>')
         body = (
             self.top(self.l("publications"), self.l("pubdesc"))
@@ -116,13 +116,38 @@ class Portfolio(Edition):
             values = sorted({p[data_key][self.lang] for p in entries})
             options[field] = [(v, escape(v)) for v in values]
         controls = self.filters(options, search=True)
-        cards = "".join(self.project(p, "h2") for p in entries)
+        selected = "".join(self.project(p) for p in entries if "preview" in p)
+        remaining = "".join(self.project(p) for p in entries if "preview" not in p)
         body = self.top(self.l("projects"), self.l("projectdesc"))
-        body += f'<div class="wrap catalogue">{controls}<div class="project-grid">{cards}</div></div>'
+        body += (
+            f'<div class="wrap catalogue">{controls}'
+            f'<section data-group id="selected"><h2>{self.l("selected")}</h2><div class="project-grid">{selected}</div></section>'
+            f'<section data-group id="more-projects"><h2>{self.l("moreprojects")}</h2>{remaining}</section></div>'
+        )
         return self.standard("projects", "projectdesc", body)
 
     def roles(self, group):
         return "".join(self.role(r) for r in self.data["experience"] if r["group"] == group)
+
+    def employment_timeline(self):
+        companies = {}
+        for role in self.data["experience"]:
+            if role["group"] == "industry":
+                companies.setdefault(role.get("employerGroup", role["org"]), []).append(role)
+        timelines = []
+        for company, roles in companies.items():
+            mark = self.logo(roles[0]["logo"]) if roles[0].get("logo") else ""
+            heading = self.entry_header(mark, f'<h3 lang="en">{escape(company)}</h3>')
+            rows = []
+            for r in roles:
+                rows.append(
+                    f'<li><details><summary class="disclosure-row"><strong>{self.v(r["title"])}</strong>'
+                    f'<span class="row-meta">{self.v(r["dates"])}</span></summary>'
+                    f'<div class="item-detail"><p class="org" lang="en">{escape(r["org"])}</p>'
+                    f'<p>{self.v(r["summary"])}</p></div></details></li>'
+                )
+            timelines.append(f'{heading}<ol class="timeline">{"".join(rows)}</ol>')
+        return "".join(timelines)
 
     def industries(self):
         articles = []
@@ -137,9 +162,9 @@ class Portfolio(Edition):
 
     def experience(self):
         body = self.top(self.l("experience"), self.l("experiencedesc"))
-        body += self.section("employment", self.l("work"), self.roles("industry"))
+        body += self.section("employment", self.l("work"), self.employment_timeline())
+        body += self.section("education", self.l("edu"), self.degrees(compact=True))
         body += self.section("industry", self.l("industry"), self.industries(), "tinted")
-        body += self.section("education", self.l("edu"), self.degrees())
         body += self.section("research-roles", self.l("lab"), self.roles("academic"), "tinted")
         body += self.section("service", self.l("service"), self.service())
         body += self.section("awards", self.l("awards"), self.awards())
