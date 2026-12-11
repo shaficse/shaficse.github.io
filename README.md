@@ -11,7 +11,7 @@ python3 scripts/build.py
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [the local portfolio](http://127.0.0.1:8000/). The Japanese homepage is `jp.html`. Stop the preview with Ctrl+C. The published site loads its core content, navigation, research figures and contact links with JavaScript disabled.
+Open [the local portfolio](http://127.0.0.1:8000/). The Japanese homepage is `jp.html`. Both landing pages show the linked portrait, third-person biography and contact links. The five navigation links open the detailed sections. Stop the preview with Ctrl+C. The published site loads its core content, navigation, research figures and contact links with JavaScript disabled.
 
 ## Content and templates
 
@@ -28,7 +28,7 @@ Open [the local portfolio](http://127.0.0.1:8000/). The Japanese homepage is `jp
 
 Use paired `en` and `ja` values for descriptive content. Keep stable IDs, author order and original paper titles. Record provenance and any uncertainty in the [evidence notes](docs/publication-evidence.md) and [content review](CONTENT_REVIEW.md). Missing locale values fail the build. `python3 scripts/build_japanese.py` is a compatibility entry point that regenerates both editions.
 
-New publications generate both detail pages, citation metadata and sitemap entries. The catalogue groups by the recorded type. Add a new status label to both locales and the explicit type list when introducing a new type, with approval for any nonpublic editorial status. Set the ordered homepage selection in `profile.json` under `selectedPapers`. Mark individual public projects with `featured` for the homepage. Future research and doctoral updates can be added to profile, roles or news once confirmed. A general news entry accepts a bilingual `title`, ISO `date` and internal `page` key. Keep original photographs and diagrams with their license or attribution information.
+New publications generate both detail pages, citation metadata and sitemap entries. The catalogue groups by the recorded type. Add a new status label to both locales and the explicit type list when introducing a new type, with approval for any nonpublic editorial status. All papers and projects appear in their respective catalogues. Research news appears on the Research page, and event photographs appear on the Teaching page. Future research and doctoral updates can be added to profile, roles or news once confirmed. A general news entry accepts a bilingual `title`, ISO `date` and internal `page` key. Keep original photographs and diagrams with their license or attribution information.
 
 The build uses the Python standard library. A small static generator provides shared records and repeatable HTML across both languages. Prebuilt pages also work with the existing root-based GitHub Pages configuration. Browser tooling is development-only. Pillow is optional for rebuilding image derivatives. System fonts keep rendering independent of external font services. The visual system has one light palette and print styles.
 

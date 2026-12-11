@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-11 · Profile-only landing pages
+
+- Limited both homepages to navigation, the original linked portrait, a third-person introduction and five contact and profile links. The section links are visible on mobile.
+- Moved research updates to Research and routed former homepage section bookmarks to their dedicated pages. Updated biographical copy across both editions.
+
 ## 2026-12-11 · Navigation and logo alignment
 
 - Simplified the header and footer in both languages and removed CV and résumé links from portfolio navigation and the sitemap. Earlier document addresses still work.
