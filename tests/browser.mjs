@@ -56,7 +56,7 @@ async function checkImages(page, name) {
 async function checkLanding(page, name) {
   const japanese = name === 'jp.html';
   const suffix = japanese ? '-ja.html' : '.html';
-  const sections = ['research', 'publications', 'projects', 'experience', 'teaching'];
+  const sections = ['research', 'publications', 'experience', 'teaching'];
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(site.url + name);
   assert.deepEqual(await page.locator('main > *').evaluateAll(els => els.map(el => el.id)), ['hero']);
@@ -100,6 +100,9 @@ async function checkLanding(page, name) {
     await page.locator('.brand').click();
     assert.equal(new URL(page.url()).pathname, '/' + name);
   }
+  await page.goto(site.url + name + '#projects');
+  await page.waitForURL(site.url + 'projects' + suffix);
+  assert(await page.locator('#selected h2').isVisible());
   await page.goto(site.url + name + '#education');
   await page.waitForURL(site.url + 'experience' + suffix + '#education');
   assert(await page.locator('#education h2').isVisible());

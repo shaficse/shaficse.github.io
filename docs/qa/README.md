@@ -56,7 +56,7 @@ Measured on 11 December 2026 with Lighthouse 13.8.0 and the same Chrome 158 inst
 - All 29 HTML pages passed the check for links to CV PDFs. The four HTML CV pages passed the browser check for the absence of download controls. Existing direct PDF URLs returned the expected content type. Each academic CV has three pages and each engineering résumé has two. Text extraction found content on every page in both languages.
 - The two finished homepage screenshots were visually inspected alongside the baseline captures. Eight active source images have checked-in WebP width variants with original JPEG/PNG fallbacks. To rebuild these derivatives with Pillow installed, run `python3 scripts/build_images.py`.
 
-The landing-page check follows all five section links from each language at mobile width. It checks the linked original portrait and the five contact and profile destinations on Home, the employer logo on Experience, and three event photographs on Teaching. Chromium decodes the images on each of those pages. The [earlier talk gallery](talk-photos.png) documents the previous homepage.
+The landing-page check follows all four section links from each language at mobile width and checks that old Projects bookmarks reach the matching catalogue. It checks the linked original portrait and the five contact and profile destinations on Home, the employer logo on Experience, and three event photographs on Teaching. Chromium decodes the images on each of those pages. The [earlier talk gallery](talk-photos.png) documents the previous homepage.
 
 ## External links
 

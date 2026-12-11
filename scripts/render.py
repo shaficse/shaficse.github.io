@@ -12,7 +12,7 @@ from ui import LABELS
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "src/data"
 TEMPLATES = ROOT / "src/templates"
-NAV = ("research", "publications", "projects", "experience", "teaching")
+NAV = ("research", "publications", "experience", "teaching")
 TYPES = ("journal", "conference", "preprint", "conference-manuscript", "abstract", "project")
 
 
