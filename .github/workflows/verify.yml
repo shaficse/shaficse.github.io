@@ -1,0 +1,33 @@
+name: Verify portfolio
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static-site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: python3 scripts/build.py --check
+      - run: python3 -m unittest discover -s tests
+      - run: python3 tests/check_site.py
+      - run: npm ci
+      - run: npm run test:html
+      - run: npm run pdf:check
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - name: Probe external destinations
+        run: python3 tests/check_site.py --external
