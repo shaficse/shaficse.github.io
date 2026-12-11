@@ -39,6 +39,10 @@ def build(check=False):
         }
         pages.update({key: view.cv(key) for key in ("cv", "resume")})
         pages.update({"paper-" + p["id"]: view.paper(p) for p in data["papers"]})
+        pages.update({
+            "case-" + p["id"]: view.engineering_case(p)
+            for p in data["projects"] if "caseStudy" in p
+        })
         for key, html in pages.items():
             outputs[route(key, lang)] = html
             if key not in ("cv", "resume"):

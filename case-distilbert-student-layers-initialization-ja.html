@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- Generated with scripts/build.py -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生徒モデルにはBERTのどの層を引き継ぐべきか | Md Shafi Ud Doula</title>
+<meta name="description" content="6層の生徒モデルに、同じ教師モデルの異なる層を引き継がせた。学習時に扱わなかったジャンルの文のペアで、含意・矛盾・中立の関係を判別できるかを比較する。">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="canonical" href="https://shaficse.github.io/case-distilbert-student-layers-initialization-ja.html">
+<link rel="alternate" hreflang="en" href="https://shaficse.github.io/case-distilbert-student-layers-initialization.html">
+<link rel="alternate" hreflang="ja" href="https://shaficse.github.io/case-distilbert-student-layers-initialization-ja.html">
+<link rel="alternate" hreflang="x-default" href="https://shaficse.github.io/case-distilbert-student-layers-initialization.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="生徒モデルにはBERTのどの層を引き継ぐべきか | Md Shafi Ud Doula">
+<meta property="og:description" content="6層の生徒モデルに、同じ教師モデルの異なる層を引き継がせた。学習時に扱わなかったジャンルの文のペアで、含意・矛盾・中立の関係を判別できるかを比較する。">
+<meta property="og:url" content="https://shaficse.github.io/case-distilbert-student-layers-initialization-ja.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://shaficse.github.io/IMG_3086.jpeg">
+<meta property="og:image:alt" content="Md Shafi Ud Doula">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="生徒モデルにはBERTのどの層を引き継ぐべきか | Md Shafi Ud Doula">
+<meta name="twitter:description" content="6層の生徒モデルに、同じ教師モデルの異なる層を引き継がせた。学習時に扱わなかったジャンルの文のペアで、含意・矛盾・中立の関係を判別できるかを比較する。">
+<meta name="twitter:image" content="https://shaficse.github.io/IMG_3086.jpeg">
+
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body class="experience">
+<a class="skip" href="#main-content">本文へ移動</a>
+<header class="masthead"><div class="wrap mast">
+<a href="jp.html" class="brand">Md Shafi Ud Doula</a>
+<button class="menu-toggle" hidden aria-controls="primary-nav" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>メニュー</button>
+<nav id="primary-nav" aria-label="メインナビゲーション"><a href="research-ja.html">研究</a><a href="publications-ja.html">論文</a><a href="experience-ja.html" aria-current="page">経歴</a><a href="teaching-ja.html">教育</a></nav>
+<div class="mast-tools"><a href="case-distilbert-student-layers-initialization.html" class="lang-link" hreflang="en" lang="en"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>English</a></div>
+</div></header>
+<main id="main-content" tabindex="-1"><div class="page-top"><div class="wrap"><div class="crumb"><a href="jp.html">ホーム</a><span aria-hidden="true">/</span><a href="experience-ja.html">経歴</a></div><h1>生徒モデルにはBERTのどの層を引き継ぐべきか</h1><p class="lede">6層の生徒モデルに、同じ教師モデルの異なる層を引き継がせた。学習時に扱わなかったジャンルの文のペアで、含意・矛盾・中立の関係を判別できるかを比較する。</p></div></div><div class="wrap engineering-case">
+  <section class="case-method" id="implementation"><h2>実装</h2><p>教師モデルの層の選び方を変えた4種類の生徒モデルを、MNLIの訓練例1,000件で学習する。評価には、訓練時と異なるジャンルを含む検証データから抽出した同じ100件を用いる。</p><p class="tech">BERT · Knowledge distillation · GLUE</p></section>
+  <div class="case-evidence"><figure class="project-preview"><figcaption>MNLIの検証正解率</figcaption><p class="sample-size">異なる分野の検証例100件</p><table><thead><tr><th scope="col">教師モデルの層</th><th scope="col">正解率</th></tr></thead><tbody><tr><th scope="row">第1–6層</th><td><span class="score-track" aria-hidden="true"><i style="width:58%"></i></span>58%</td></tr><tr><th scope="row">第7–12層</th><td><span class="score-track" aria-hidden="true"><i style="width:38%"></i></span>38%</td></tr><tr><th scope="row">奇数層</th><td><span class="score-track" aria-hidden="true"><i style="width:47%"></i></span>47%</td></tr><tr><th scope="row">偶数層</th><td><span class="score-track" aria-hidden="true"><i style="width:51%"></i></span>51%</td></tr></tbody></table></figure><p class="case-sources"><a href="https://github.com/shaficse/distilBERT-Student-Layers-Initialization/blob/93c87d296fd31ab57e9d91c50b05376c61230958/README.md#evaluation-and-analysis">実験結果の表</a> <a href="https://github.com/shaficse/distilBERT-Student-Layers-Initialization">GitHubリポジトリ</a></p></div>
+  <div class="case-discussion">
+    <section id="finding"><h2>結果の読み方</h2><p>第1〜6層を引き継いだモデルは100件中58件に正解し、第7〜12層を使ったモデルは38件に正解した。奇数層と偶数層を使った2条件の成績はその間に収まった。</p></section>
+    <section id="scope"><h2>評価の範囲</h2><p>検証例は100件のため、正誤が1件変わると正解率は1ポイント変わる。ここでの比較は、この標本と学習条件に限られる。</p></section>
+  </div>
+  <p class="case-back"><a href="experience-ja.html#engineering-cases">公開実装の技術事例</a></p>
+</div>
+</main>
+<footer class="sitefoot"><div class="wrap foot"><strong>Md Shafi Ud Doula</strong><div class="footlinks"><a href="mailto:mdshafiud.doula@alumni.ait.asia">mdshafiud.doula@alumni.ait.asia</a></div></div></footer>
+</body>
+</html>

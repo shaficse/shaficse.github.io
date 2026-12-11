@@ -147,7 +147,11 @@
           "ja": "アジア工科大学"
         }
       }
-    ]
+    ],
+    "studyTitle": {
+      "en": "Classifying disease from leaf texture and shape",
+      "ja": "葉の質感と形から病害を分類する"
+    }
   },
   {
     "id": "yolip",
@@ -199,7 +203,11 @@
     },
     "related": [
       "floating-debris"
-    ]
+    ],
+    "studyTitle": {
+      "en": "Prioritizing flood imagery for review",
+      "ja": "洪水画像の確認に優先順位を付ける"
+    }
   },
   {
     "id": "floating-debris",
@@ -263,6 +271,10 @@
     "takeaway": {
       "en": "The study combines object detection with text prompts to recognize unfamiliar debris on water.",
       "ja": "物体検出とテキストプロンプトを組み合わせ、水面に浮かぶ未知のごみを識別する手法を検討した。"
+    },
+    "studyTitle": {
+      "en": "Recognizing unfamiliar debris on water",
+      "ja": "水面に浮かぶ未知のごみを識別する"
     }
   },
   {
@@ -351,7 +363,11 @@
           "ja": "イースト・ロンドン大学"
         }
       }
-    ]
+    ],
+    "studyTitle": {
+      "en": "Recognizing people from walking silhouettes",
+      "ja": "歩行シルエットによる人物認識"
+    }
   },
   {
     "id": "pos-tagger",

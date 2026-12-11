@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- Generated with scripts/build.py -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A graph for contract review | Md Shafi Ud Doula</title>
+<meta name="description" content="What does “quarterly” tell a reviewer about when payment is due?">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="canonical" href="https://shaficse.github.io/case-langgraph-ollama-contract-review.html">
+<link rel="alternate" hreflang="en" href="https://shaficse.github.io/case-langgraph-ollama-contract-review.html">
+<link rel="alternate" hreflang="ja" href="https://shaficse.github.io/case-langgraph-ollama-contract-review-ja.html">
+<link rel="alternate" hreflang="x-default" href="https://shaficse.github.io/case-langgraph-ollama-contract-review.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A graph for contract review | Md Shafi Ud Doula">
+<meta property="og:description" content="What does “quarterly” tell a reviewer about when payment is due?">
+<meta property="og:url" content="https://shaficse.github.io/case-langgraph-ollama-contract-review.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://shaficse.github.io/IMG_3086.jpeg">
+<meta property="og:image:alt" content="Md Shafi Ud Doula">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A graph for contract review | Md Shafi Ud Doula">
+<meta name="twitter:description" content="What does “quarterly” tell a reviewer about when payment is due?">
+<meta name="twitter:image" content="https://shaficse.github.io/IMG_3086.jpeg">
+
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body class="experience">
+<a class="skip" href="#main-content">Skip to content</a>
+<header class="masthead"><div class="wrap mast">
+<a href="index.html" class="brand">Md Shafi Ud Doula</a>
+<button class="menu-toggle" hidden aria-controls="primary-nav" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menu</button>
+<nav id="primary-nav" aria-label="Main navigation"><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="experience.html" aria-current="page">Experience</a><a href="teaching.html">Teaching</a></nav>
+<div class="mast-tools"><a href="case-langgraph-ollama-contract-review-ja.html" class="lang-link" hreflang="ja" lang="ja"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>日本語</a></div>
+</div></header>
+<main id="main-content" tabindex="-1"><div class="page-top"><div class="wrap"><div class="crumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="experience.html">Experience</a></div><h1>A graph for contract review</h1><p class="lede">What does “quarterly” tell a reviewer about when payment is due?</p></div></div><div class="wrap engineering-case">
+  <section class="case-method" id="implementation"><h2>Implementation</h2><p>Four LangGraph steps pass a plain-text contract through clause extraction, intent classification, risk review and summarization. The notebook runs Llama 3 locally through Ollama.</p><p class="tech">LangGraph · Ollama · Llama 3 · Jupyter</p></section>
+  <div class="case-evidence"><figure class="project-preview"><figcaption>Sample contract review</figcaption><dl class="clause-review"><dt>Contract clause</dt><dd lang="en">Payment shall be made <mark>quarterly</mark>.</dd><dt>Flagged ambiguity</dt><dd>The clause gives no due date within the quarter.</dd></dl></figure><p class="case-sources"><a href="https://github.com/shaficse/langgraph-ollama-contract-review/blob/98ca4f22cca2222d8396f55e6676faeeb6b8f133/langgraph-ollama-contract-review.ipynb">Notebook output</a> <a href="https://github.com/shaficse/langgraph-ollama-contract-review">GitHub repository</a></p></div>
+  <div class="case-discussion">
+    <section id="finding"><h2>What the result shows</h2><p>The saved run classifies the clause as a payment term. It identifies the missing due date within each quarter and retains the wording that prompted the finding. A reviewer can check both together.</p></section>
+    <section id="scope"><h2>Scope of the evidence</h2><p>This example demonstrates how to inspect one finding. It provides no estimate of how often the model overlooks an obligation across contracts.</p></section>
+  </div>
+  <p class="case-back"><a href="experience.html#engineering-cases">Open-source engineering case studies</a></p>
+</div>
+</main>
+<footer class="sitefoot"><div class="wrap foot"><strong>Md Shafi Ud Doula</strong><div class="footlinks"><a href="mailto:mdshafiud.doula@alumni.ait.asia">mdshafiud.doula@alumni.ait.asia</a></div></div></footer>
+</body>
+</html>

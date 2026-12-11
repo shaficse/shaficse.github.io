@@ -15,7 +15,7 @@ class Portfolio(Edition):
             name=escape(p["name"]),
             email=link("mailto:" + p["email"], self.l("email")),
             profiles=social,
-            photo=self.img("portrait", escape(p["name"]), sizes="(max-width: 600px) 132px, 218px", priority=True),
+            photo=self.img("portrait", escape(p["name"]), sizes="(max-width: 600px) 132px, (max-width: 900px) 24vw, 272px", priority=True),
             portrait_url=escape(self.images["portrait"]["fallback"]),
             location=icon("pin") + self.v(p["location"]),
             role=self.v(self.current_role["title"]),
@@ -41,14 +41,38 @@ class Portfolio(Edition):
             "home", escape(p["name"]) + " | " + self.l("home_title"), self.v(p["intro"]), hero, entity
         )
 
+    def research_studies(self):
+        lead = self.papers["floating-debris"]
+        title = link(self.url("paper-" + lead["id"]), self.v(lead["studyTitle"]))
+        source = link(lead["image"], self.l("illustration"))
+        graphic = template("debris-figure.html", caption=self.l("vision_fusion"), detector=self.l("detector_branch"),
+                           language=self.l("language_branch"), fusion=self.l("combine_scores"),
+                           result=self.l("fusion_result"), source=source)
+        articles = [
+            f'<article class="lead-study"><div><p class="meta">{self.l(lead["type"])} · {lead["year"]}</p>'
+            f'<h3>{title}</h3><p>{self.v(lead["sections"]["approach"])}</p>'
+            f'{self.go("paper-" + lead["id"], "fullrecord")}</div>{graphic}</article>'
+        ]
+        supporting = []
+        for paper in self.papers.values():
+            if paper is lead or "image" not in paper:
+                continue
+            art = self.artwork(paper, sizes="(max-width: 720px) 90vw, 335px")
+            image_link = link(paper["image"], art, "study-art")
+            label = self.v(paper["studyTitle"]) if "studyTitle" in paper else escape(paper["title"])
+            record = link(self.url("paper-" + paper["id"]), label)
+            supporting.append(
+                f'<article>{image_link}<p class="meta">{self.l(paper["type"])} · {paper["year"]}</p>'
+                f'<h3>{record}</h3><p>{self.v(paper["summary"])}</p></article>'
+            )
+        articles.append('<div class="study-grid">' + "".join(supporting) + '</div>')
+        return self.section("studies", self.l("case"), "".join(articles), more=self.go("publications", "allpapers"))
+
     def research(self):
         p = self.profile
         body = self.top(self.l("research"), self.v(p["vision"]))
+        body += self.research_studies()
         body += self.section("interests", self.l("research_area"), self.interests())
-        rows = "".join(
-            self.paper_row(paper, thumb=True) for paper in self.papers.values() if "image" in paper
-        )
-        body += self.section("studies", self.l("case"), rows, "tinted", self.go("publications", "allpapers"))
         plant = link("https://github.com/shaficse/MMFN", self.l("repo_note"))
         body += self.section("plant-research", self.l("plant"), f"<p>{self.l('plantdesc')}</p><p>{plant}</p>")
         collaborations = []
@@ -161,15 +185,43 @@ class Portfolio(Edition):
         return '<div class="industry-grid">' + "".join(articles) + '</div>'
 
     def experience(self):
-        body = self.top(self.l("experience"), self.l("experiencedesc"))
+        jump = link("#engineering-cases", self.l("engineering_cases"), "section-jump")
+        body = self.top(self.l("experience"), self.l("experiencedesc"), more=jump)
         body += self.section("employment", self.l("work"), self.employment_timeline())
         body += self.section("education", self.l("edu"), self.degrees(compact=True))
+        cases = []
+        for project in self.data["projects"]:
+            if "caseStudy" in project:
+                title = link(self.url("case-" + project["id"]), self.v(project["title"]))
+                cases.append(
+                    f'<li><p class="meta">{self.v(project["kind"])}</p><h3>{title}</h3>'
+                    f'<p class="tech">{escape(" · ".join(project["technologies"]))}</p></li>'
+                )
+        body += self.section("engineering-cases", self.l("engineering_cases"),
+                             '<ul class="case-index">' + "".join(cases) + '</ul>')
         body += self.section("industry", self.l("industry"), self.industries(), "tinted")
         body += self.section("research-roles", self.l("lab"), self.roles("academic"), "tinted")
         body += self.section("service", self.l("service"), self.service())
         body += self.section("awards", self.l("awards"), self.awards())
         body += self.section("skills", self.l("expertise"), self.skills(), "tinted")
         return self.standard("experience", "experiencedesc", body)
+
+    def engineering_case(self, project):
+        study = project["caseStudy"]
+        preview = project["preview"]
+        title = self.v(project["title"])
+        intro = self.v(study["intro"])
+        body = self.top(title, intro, "experience")
+        result_link = link(preview["source"], self.l("savedoutput" if "clause" in preview else "experiment"))
+        source = link(project["url"], self.l("repo"))
+        body += template(
+            "engineering-case.html", method_heading=self.l("implementation"), method=self.v(study["method"]),
+            finding_heading=self.l("finding"), finding=self.v(study["finding"]), scope_heading=self.l("scope"),
+            scope=self.v(study["scope"]), tools=escape(" · ".join(project["technologies"])),
+            evidence=self.project_preview(preview), source=source, result_link=result_link,
+            back=link(self.url("experience") + "#engineering-cases", self.l("engineering_cases")),
+        )
+        return self.page("case-" + project["id"], title + " | " + escape(self.profile["name"]), intro, body)
 
     def teaching(self):
         body = self.top(self.l("talks"), self.l("teachingdesc"))

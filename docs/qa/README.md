@@ -21,7 +21,7 @@ npm run lighthouse
 npm run lighthouse -- --desktop index.html
 ```
 
-On a Linux CI runner, use `npx playwright install --with-deps chromium`. Refresh the after screenshots with `npm run test:browser -- --screenshots`. To export both CVs in both languages after a reviewed source change, run `python3 scripts/build.py`, then `npm run pdf`. The generator uses Chromium's tagged A4 PDF export and retains internal document outlines. Review the page breaks and Japanese glyphs after changing fonts. The checksum manifest records the public HTML, stylesheet, export script and binary PDF for each edition.
+On a Linux CI runner, use `npx playwright install --with-deps chromium`. Refresh the after screenshots with `npm run test:browser -- --screenshots`. To export both CVs in both languages after a reviewed source change, run `python3 scripts/build.py`, then `npm run pdf`. The generator uses Chromium's tagged A4 PDF export and retains internal document outlines. Review the page breaks and Japanese glyphs after changing fonts. The checksum manifest records the public HTML, stylesheet, heading font, export script and binary PDF for each edition.
 
 ## Baseline measurements
 
@@ -48,12 +48,12 @@ Measured on 11 December 2026 with Lighthouse 13.8.0 and the same Chrome 158 inst
 
 ## Functional results
 
-- All 29 HTML pages passed html-validate 11.28.0 using its HTML standard preset.
-- Playwright 1.63.0 and Chromium 153.0.8010.12 tested 29 pages across five widths, including the 404 and both CV tracks. All 145 reflow checks passed. The browser reported zero script or console errors.
-- Axe-core 4.13.0 scanned each page at 390 and 1440 pixels. All 58 scans found zero violations under the WCAG 2.0, 2.1 and 2.2 A/AA rule tags.
+- All 35 HTML pages passed html-validate 11.28.0 using its HTML standard preset.
+- Playwright 1.63.0 and Chromium 153.0.8010.12 tested 35 pages across five widths, including the 404 and both CV tracks. All 175 reflow checks passed. The browser reported zero script or console errors.
+- Axe-core 4.13.0 scanned each page at 390 and 1440 pixels. All 70 scans found zero violations under the WCAG 2.0, 2.1 and 2.2 A/AA rule tags.
 - The publication and project catalogues passed single and combined filter checks in both languages. The search test covered a matching query, no matches, visible empty-state feedback and recovery after clearing the input.
 - Keyboard checks covered the skip link, moving focus to main, opening the mobile menu with Space, tabbing into navigation, dismissing with Escape and restored focus. The language switch preserved a section fragment with JavaScript enabled. With JavaScript disabled, both catalogues exposed all entries, controls were hidden, the navigation was available, and language links opened the corresponding page.
-- All 29 HTML pages passed the check for links to CV PDFs. The four HTML CV pages passed the browser check for the absence of download controls. Existing direct PDF URLs returned the expected content type. Each academic CV has three pages and each engineering résumé has two. Text extraction found content on every page in both languages.
+- All 35 HTML pages passed the check for links to CV PDFs. The four HTML CV pages passed the browser check for the absence of download controls. Existing direct PDF URLs returned the expected content type. Each academic CV has three pages and each engineering résumé has two. Text extraction found content on every page in both languages.
 - The two finished homepage screenshots were visually inspected alongside the baseline captures. Eight active source images have checked-in WebP width variants with original JPEG/PNG fallbacks. To rebuild these derivatives with Pillow installed, run `python3 scripts/build_images.py`.
 
 The landing-page check follows all four section links from each language at mobile width and checks that old Projects bookmarks reach the matching catalogue. It checks the linked original portrait and the five contact and profile destinations on Home, the employer logo on Experience, and three event photographs on Teaching. Chromium decodes the images on each of those pages. The [earlier talk gallery](talk-photos.png) documents the previous homepage.

@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- Generated with scripts/build.py -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attention in English–Bangla translation | Md Shafi Ud Doula</title>
+<meta name="description" content="How does the attention mechanism affect an English–Bangla translation model on the same test set?">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="canonical" href="https://shaficse.github.io/case-machine-translation-en-bn.html">
+<link rel="alternate" hreflang="en" href="https://shaficse.github.io/case-machine-translation-en-bn.html">
+<link rel="alternate" hreflang="ja" href="https://shaficse.github.io/case-machine-translation-en-bn-ja.html">
+<link rel="alternate" hreflang="x-default" href="https://shaficse.github.io/case-machine-translation-en-bn.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Attention in English–Bangla translation | Md Shafi Ud Doula">
+<meta property="og:description" content="How does the attention mechanism affect an English–Bangla translation model on the same test set?">
+<meta property="og:url" content="https://shaficse.github.io/case-machine-translation-en-bn.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://shaficse.github.io/IMG_3086.jpeg">
+<meta property="og:image:alt" content="Md Shafi Ud Doula">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Attention in English–Bangla translation | Md Shafi Ud Doula">
+<meta name="twitter:description" content="How does the attention mechanism affect an English–Bangla translation model on the same test set?">
+<meta name="twitter:image" content="https://shaficse.github.io/IMG_3086.jpeg">
+
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body class="experience">
+<a class="skip" href="#main-content">Skip to content</a>
+<header class="masthead"><div class="wrap mast">
+<a href="index.html" class="brand">Md Shafi Ud Doula</a>
+<button class="menu-toggle" hidden aria-controls="primary-nav" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menu</button>
+<nav id="primary-nav" aria-label="Main navigation"><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="experience.html" aria-current="page">Experience</a><a href="teaching.html">Teaching</a></nav>
+<div class="mast-tools"><a href="case-machine-translation-en-bn-ja.html" class="lang-link" hreflang="ja" lang="ja"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>日本語</a></div>
+</div></header>
+<main id="main-content" tabindex="-1"><div class="page-top"><div class="wrap"><div class="crumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="experience.html">Experience</a></div><h1>Attention in English–Bangla translation</h1><p class="lede">How does the attention mechanism affect an English–Bangla translation model on the same test set?</p></div></div><div class="wrap engineering-case">
+  <section class="case-method" id="implementation"><h2>Implementation</h2><p>The experiment compares additive, multiplicative and general attention on 3,000 OPUS-100 sentence pairs. It reserves 2,100 pairs for training, 450 for validation and 450 for testing. Each model is evaluated at its lowest-validation-loss checkpoint.</p><p class="tech">PyTorch · OPUS-100 · Transformer · spaCy</p></section>
+  <div class="case-evidence"><figure class="project-preview"><figcaption>English–Bangla test perplexity</figcaption><p class="sample-size">450 test pairs · lower is better</p><table><thead><tr><th scope="col">Attention</th><th scope="col">Perplexity</th></tr></thead><tbody><tr><th scope="row">Additive</th><td>63.846</td></tr><tr><th scope="row">Multiplicative</th><td>64.807</td></tr><tr><th scope="row">General</th><td>67.662</td></tr></tbody></table></figure><p class="case-sources"><a href="https://github.com/shaficse/Machine-Translation-En-Bn/blob/0c182bbb2cac93ce7770d8ba8bf9057262e2ceaf/README.md#test-performance-selected-by-lowest-validation-loss">Results table</a> <a href="https://github.com/shaficse/Machine-Translation-En-Bn">GitHub repository</a></p></div>
+  <div class="case-discussion">
+    <section id="finding"><h2>What the result shows</h2><p>Additive attention had the lowest test perplexity in this run. The metric measures how much probability the model assigns to the reference translation, so all three values are compared on the same held-out sentence pairs.</p></section>
+    <section id="scope"><h2>Scope of the evidence</h2><p>Perplexity measures token prediction. Assessing whether a translation preserves meaning or sounds natural would also require examining the generated sentences.</p></section>
+  </div>
+  <p class="case-back"><a href="experience.html#engineering-cases">Open-source engineering case studies</a></p>
+</div>
+</main>
+<footer class="sitefoot"><div class="wrap foot"><strong>Md Shafi Ud Doula</strong><div class="footlinks"><a href="mailto:mdshafiud.doula@alumni.ait.asia">mdshafiud.doula@alumni.ait.asia</a></div></div></footer>
+</body>
+</html>

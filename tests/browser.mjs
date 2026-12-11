@@ -81,9 +81,23 @@ async function checkLanding(page, name) {
     await page.locator('#primary-nav a[href="' + route + '"]').click();
     assert.equal(new URL(page.url()).pathname, '/' + route);
     assert(await page.locator('main h1').isVisible());
-    if (section === 'research') assert(await page.locator('#news li').count() > 0);
+    if (section === 'research') {
+      assert(await page.locator('#news li').count() > 0);
+      assert(await page.locator('.fusion-figure').getByText('YOLOv7').isVisible());
+      assert.equal(await page.locator('.fusion-figure a').getAttribute('href'), 'Research-and-Collaboration/Debris.png');
+      assert.equal(await page.locator('.study-grid .study-art picture').count(), 3);
+    }
     if (section === 'teaching') assert.equal(await page.locator('#talks img[src^="photos/"]').count(), 3);
     if (section === 'experience') {
+      const cases = page.locator('#engineering-cases h3 a');
+      assert.equal(await cases.count(), 3);
+      for (const study of await cases.all()) {
+        await study.click();
+        assert(await page.locator('.case-evidence figure').isVisible());
+        assert(await page.locator('#scope p').isVisible());
+        assert(await page.locator('.case-sources a[href*="/blob/"]').isVisible());
+        await page.locator('.case-back a').click();
+      }
       assert.equal(await page.locator('#employment img[src="logos/dl.png"]').count(), 1);
       const roles = page.locator('#employment .timeline details');
       assert.equal(await roles.count(), 3);
@@ -219,7 +233,8 @@ async function checkNoScript(browser) {
         const method = page.locator('#selected details').first();
         await method.locator('summary').focus();
         await page.keyboard.press('Enter');
-        assert(await method.locator('a').isVisible());
+        assert(await method.locator('a[href^="https://github.com/"]').isVisible());
+        assert(await method.locator('a[href^="case-"]').isVisible());
       }
       const lang = await page.locator('html').getAttribute('lang');
       await page.locator('.lang-link:visible').first().click();
@@ -254,7 +269,7 @@ try {
   for (const name of ['publications.html', 'publications-ja.html', 'projects.html', 'projects-ja.html']) {
     await checkCatalog(page, name);
   }
-  for (const name of ['index.html', 'publications.html', 'projects.html']) await checkLanguage(page, name);
+  for (const name of ['index.html', 'publications.html', 'projects.html', 'case-langgraph-ollama-contract-review.html']) await checkLanguage(page, name);
   for (const stem of ['cv', 'cv-ja', 'resume', 'resume-ja']) {
     await page.goto(site.url + stem + '.html');
     assert.equal(await page.locator('a[download]').count(), 0, stem + ' offers a download');
