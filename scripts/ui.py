@@ -103,7 +103,6 @@ LABELS = {
     "awards": ("Awards & honors", "受賞歴"),
     "industry": ("Applied AI engineering", "企業でのAI開発"),
     "expertise": ("Technical experience", "技術・言語"),
-    "pdf": ("Download PDF", "PDFをダウンロード"),
     "fullcareer": ("Experience and education", "職歴・学歴"),
     "latest": ("Latest research", "最近の研究"),
     "allresearch": ("Research overview", "研究概要"),

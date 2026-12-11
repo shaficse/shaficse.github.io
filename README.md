@@ -36,10 +36,10 @@ The build uses the Python standard library. A small static generator provides sh
 
 | Document | English | Japanese |
 | --- | --- | --- |
-| Academic CV | [HTML](cv.html) · [PDF](cv.pdf) | [HTML](cv-ja.html) · [PDF](cv-ja.pdf) |
-| Engineering résumé | [HTML](resume.html) · [PDF](resume.pdf) | [HTML](resume-ja.html) · [PDF](resume-ja.pdf) |
+| Academic CV | [HTML](cv.html) | [HTML](cv-ja.html) |
+| Engineering résumé | [HTML](resume.html) | [HTML](resume-ja.html) |
 
-After updating data, templates or print styles, build both editions, run `npm run pdf` and inspect the four exports. Commit the resulting PDFs and the checksum manifest together. A stale HTML, CSS, exporter or PDF fails `npm run pdf:check`. The Git ignore exceptions cover the four named public exports.
+Visitors can read both CVs in the browser. The existing direct PDF addresses are retained for earlier bookmarks. After updating data, templates or print styles, build both editions, run `npm run pdf` and inspect the four exports. Commit the resulting PDFs and the checksum manifest together. A stale HTML, CSS, exporter or PDF fails `npm run pdf:check`. The Git ignore exceptions cover the four named public exports.
 
 ## Verification
 
@@ -61,7 +61,7 @@ The Python checks validate local paths and fragments, translation pairs, metadat
 
 ## Publishing and rollback
 
-The confirmed publishing repository is [shaficse/shaficse.github.io](https://github.com/shaficse/shaficse.github.io). GitHub Pages publishes **main at the repository root**. The checkout's configured `origin` points to **shafi-collab/shafi**. The two repositories shared baseline commit `656efea` at the time of the audit. The redesign is local to `feature/research-portfolio`. A merge to the publishing repository's main branch triggers its existing Pages build.
+The confirmed publishing repository is [shaficse/shaficse.github.io](https://github.com/shaficse/shaficse.github.io). GitHub Pages publishes **main at the repository root**. The checkout's configured `origin` points to **shafi-collab/shafi**. The two repositories shared baseline commit `656efea` at the time of the audit. The professional layout work branches from the published redesign at `b92a16a`. A merge to the publishing repository's main branch triggers its existing Pages build.
 
 1. Review the [content questions](CONTENT_REVIEW.md), four CVs, screenshots and the [proposed GitHub profile README](docs/github-profile-proposal.md). The profile proposal is a separate review artifact.
 2. After owner approval to submit the redesign, use a fresh checkout of the publishing repository, compare its current main with the baseline, transfer the reviewed local commits onto a feature branch and open a pull request targeting that repository. Preserve any independent upstream changes.

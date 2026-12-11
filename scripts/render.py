@@ -37,13 +37,8 @@ def link(url, label, cls="", attrs=""):
 
 # Small interface symbols are decorative. Every control has a visible text label.
 PATHS = {
-    "book": '<path d="M3 5q4-2 9 1 5-3 9-1v14q-5-2-9 1-5-3-9-1zM12 6v14"/>',
-    "doc": '<path d="M6 2h8l4 4v16H6zM13 2v5h5M9 12h6m-6 4h6"/>',
     "pin": '<path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0z"/><circle cx="12" cy="10" r="2"/>',
     "globe": '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
-    "layers": '<path d="m3 8 9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/>',
-    "network": '<rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M6 9v9h9M9 6h9v9"/>',
-    "chip": '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3m6-3v3m-6 12v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3"/><rect x="10" y="10" width="4" height="4"/>',
     "code": '<path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/>',
     "mail": '<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>',
     "menu": '<path d="M3 6h18M3 12h18M3 18h18"/>',
@@ -93,11 +88,8 @@ class Edition:
     def url(self, key):
         return route(key, self.lang)
 
-    def go(self, key, label=None, cls="text-link", symbol=None):
-        text = self.l(label or key)
-        if symbol:
-            text = icon(symbol) + text
-        return link(self.url(key), text, cls)
+    def go(self, key, label=None, cls="text-link"):
+        return link(self.url(key), self.l(label or key), cls)
 
     def day(self, value):
         if len(value) == 7:
@@ -144,7 +136,7 @@ class Edition:
         nav = "".join(
             link(self.url(k), self.l(k), attrs='aria-current="page"' if k == family else "") for k in NAV
         )
-        nav += self.go("cv", cls="mobile-cv")
+        nav += link(self.url("cv"), self.l("cv_short"), attrs='aria-current="page"' if key == "cv" else "")
         other = "ja" if self.lang == "en" else "en"
         langlink = link(
             route(key, other),
@@ -178,7 +170,6 @@ class Edition:
             navlabel=self.l("nav"),
             nav=nav,
             langlink=langlink,
-            cvlink=self.go("cv", "cv_short", "header-cv", "doc"),
             content=content,
             footerlinks="".join(footlinks),
         )
@@ -244,9 +235,8 @@ class Edition:
     def interests(self):
         cards = []
         for interest in self.profile["interests"]:
-            sym = interest.get("icon", "layers")
             cards.append(
-                f'<article><div class="topic-icon">{icon(sym)}</div><h3>{self.v(interest["title"])}</h3><p>{self.v(interest["summary"])}</p></article>'
+                f'<article><h3>{self.v(interest["title"])}</h3><p>{self.v(interest["summary"])}</p></article>'
             )
         return '<div class="interests">' + "".join(cards) + "</div>"
 

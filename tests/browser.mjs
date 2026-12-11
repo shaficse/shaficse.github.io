@@ -168,9 +168,8 @@ try {
   for (const name of ['index.html', 'publications.html', 'projects.html']) await checkLanguage(page, name);
   for (const stem of ['cv', 'cv-ja', 'resume', 'resume-ja']) {
     await page.goto(site.url + stem + '.html');
-    const pdf = page.locator('a[href="' + stem + '.pdf"]').first();
-    assert(await pdf.isVisible(), stem + ' PDF link');
-    const response = await page.request.get(new URL(await pdf.getAttribute('href'), page.url()).href);
+    assert.equal(await page.locator('a[download]').count(), 0, stem + ' offers a download');
+    const response = await page.request.get(site.url + stem + '.pdf');
     assert.equal(response.status(), 200);
     assert.equal(response.headers()['content-type'], 'application/pdf');
     assert.equal((await response.body()).subarray(0, 5).toString(), '%PDF-');

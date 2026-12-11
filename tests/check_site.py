@@ -62,8 +62,13 @@ class Document(HTMLParser):
 def local_checks():
     docs = {p.name: Document(p) for p in ROOT.glob("*.html")}
     papers = json.loads((ROOT / "src/data/papers.json").read_text())
+    public_exports = {stem + ".pdf" for stem in ("cv", "cv-ja", "resume", "resume-ja")}
     urls = set()
     for name, doc in docs.items():
+        for anchor in doc.anchors:
+            path = urlsplit(urljoin(BASE + name, anchor))
+            if path.netloc == urlsplit(BASE).netloc:
+                assert unquote(path.path).lstrip("/") not in public_exports, f"{name} offers a CV download"
         for url in doc.urls:
             resolved = urlsplit(urljoin(BASE + name, url))
             if resolved.scheme == "mailto" or resolved.netloc != urlsplit(BASE).netloc:
@@ -94,9 +99,8 @@ def local_checks():
             assert schema["@type"] == "ScholarlyArticle" and schema["headline"] == p["title"]
     locations = {e.text for e in ET.parse(ROOT / "sitemap.xml").findall(".//{*}loc")}
     assert locations == urls, "Sitemap drift"
-    for stem in ("cv", "cv-ja", "resume", "resume-ja"):
-        assert (ROOT / (stem + ".pdf")).read_bytes().startswith(b"%PDF-")
-        assert stem + ".pdf" in docs[stem + ".html"].anchors
+    for filename in public_exports:
+        assert (ROOT / filename).read_bytes().startswith(b"%PDF-")
     for name in ("index.html", "jp.html"):
         assert docs[name].schemata[0]["mainEntity"]["@type"] == "Person"
     print(
