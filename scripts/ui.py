@@ -39,16 +39,16 @@ LABELS = {
         "言語・画像処理と応用AIの公開実装や実験を紹介します。各項目からソースリポジトリを参照できます。",
     ),
     "experiencedesc": (
-        "From Japanese and English character recognition to enterprise document workflows and generative AI.",
-        "日英の文字認識から企業の文書処理、生成AIまで、研究開発と実装に携わってきました。",
+        "Shafi’s engineering work spans Japanese and English character recognition, enterprise document processing and generative AI.",
+        "Shafiは、日英の文字認識から企業の文書処理、生成AIまで、研究開発と実装に携わってきました。",
     ),
     "teachingdesc": (
         "Courses, guest lectures and conference presentations connecting AI research with engineering practice.",
         "AIの研究と開発の現場をつなぐ授業、招待講演、学会発表を紹介します。",
     ),
     "researchdesc": (
-        "I study how visual and textual evidence can help models recognize a scene, interpret a document and support a decision.",
-        "画像と言語の情報を組み合わせ、場面の認識、文書の解釈、人の意思決定を支援する方法を研究しています。",
+        "Shafi studies how models use images and text to recognize scenes, interpret documents and support decisions.",
+        "Shafiは、画像と文章を使って場面を認識し、文書を読み解き、人の意思決定を支援する手法を研究しています。",
     ),
     "cvsdesc": (
         "Qualifications, research experience, publications and academic teaching.",
@@ -126,8 +126,8 @@ LABELS = {
     "write": ("Get in touch", "メールで連絡"),
     "plant": ("Context-aware plant disease recognition", "文脈を考慮した植物病害認識"),
     "plantdesc": (
-        "My graduate thesis at AIT explored how leaf images and textual context can support disease classification and segmentation. The MMFN repository describes this research.",
-        "アジア工科大学での修士研究では、葉の画像とテキスト情報を使い、病害を分類して病変領域を抽出する手法を検討しました。MMFNのリポジトリに研究概要を掲載しています。",
+        "In his master’s thesis at the Asian Institute of Technology, Shafi investigated how leaf images and text can help classify plant diseases and identify affected areas on a leaf. The MMFN repository describes the research.",
+        "Shafiはアジア工科大学での修士研究で、葉の画像とテキスト情報を使い、病害を分類して病変領域を抽出する手法を検討しました。研究概要はMMFNのリポジトリに掲載されています。",
     ),
     "coauth": (
         "Institutions represented by the authors of each paper.",

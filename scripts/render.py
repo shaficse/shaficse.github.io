@@ -150,6 +150,10 @@ class Edition:
             "lang-link",
             f'hreflang="{other}" lang="{other}"',
         )
+        footer = ""
+        if key != "home":
+            email = link("mailto:" + profile["email"], profile["email"])
+            footer = template("footer.html", name=name, footerlink=email).rstrip()
         if key in ("cv", "resume"):
             extra += '<meta name="robots" content="noindex">'
         if structured:
@@ -177,7 +181,7 @@ class Edition:
             nav=nav,
             langlink=langlink,
             content=content,
-            footerlink=link("mailto:" + profile["email"], profile["email"]),
+            footer=footer,
         )
 
     def filters(self, fields, search=False):

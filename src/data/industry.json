@@ -17,7 +17,7 @@
       "ja": "決済業務の自動化"
     },
     "summary": {
-      "en": "Extract invoice fields, normalize values and route exceptions for review before handing validated data to payment workflows.",
+      "en": "The payment workflow extracts invoice fields, normalizes values and routes exceptions for review before passing validated data to the payment system.",
       "ja": "請求書から項目を抽出し、値を正規化します。例外を確認工程に振り分け、検証済みのデータを決済業務に渡します。"
     },
     "tech": "RPA · ERP",
@@ -29,7 +29,7 @@
       "ja": "法務文書の理解"
     },
     "summary": {
-      "en": "Identify clauses and obligations in contracts, then link potential risks to supporting passages for review.",
+      "en": "The system identifies contract clauses and obligations and links potential risks to passages reviewers can check.",
       "ja": "契約書の条項と義務を特定し、リスクの候補と根拠となる記述を対応付けてレビューを支援します。"
     },
     "tech": "LLM · NLP",
@@ -41,7 +41,7 @@
       "ja": "医療関連文書の検索"
     },
     "summary": {
-      "en": "Retrieve passages from policy and clinical documents to ground answers to document questions. This work concerns information retrieval and document review.",
+      "en": "The retrieval system finds passages in policy and clinical documents to support answers during document review.",
       "ja": "規程や臨床関連文書から質問の根拠となる箇所を検索し、文書の照会やレビューを支援します。"
     },
     "tech": "RAG",
@@ -53,7 +53,7 @@
       "ja": "推論処理の最適化"
     },
     "summary": {
-      "en": "Tune batching, numeric precision and input/output operations in document pipelines to reduce inference overhead.",
+      "en": "This work reduces inference overhead by tuning batch sizes, numeric precision and input/output operations in document pipelines.",
       "ja": "文書処理でバッチサイズ、数値精度、入出力を調整し、推論時の処理負荷を抑えます。"
     },
     "tech": "Batching · Mixed precision",
@@ -65,7 +65,7 @@
       "ja": "企業向け生成AI"
     },
     "summary": {
-      "en": "Integrate agent tools and connectors into low-code applications, with shared prompt management and controls on generated responses.",
+      "en": "These low-code applications integrate agent tools and connectors, share prompt management and apply controls to generated responses.",
       "ja": "エージェントのツールとコネクターをローコードアプリに統合し、プロンプトの一元管理と生成結果の制御を行います。"
     },
     "tech": "Low-code · Agent tools",

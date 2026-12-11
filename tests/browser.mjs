@@ -44,17 +44,53 @@ async function axeScan(page, name, width) {
   if (violations.length) errors.add(name + ' @ ' + width + ': ' + violations.join(' / '));
 }
 
-async function checkPortfolioImages(page, name) {
-  await page.goto(site.url + name);
-  assert.equal(await page.locator('.profile-photo img').getAttribute('src'), 'IMG_3086.jpeg');
-  assert.equal(await page.locator('#talks img[src^="photos/"]').count(), 3);
-  assert(await page.locator('#experience .entry-mark img[src="logos/dl.png"]').isVisible());
+async function checkImages(page, name) {
   for (const image of await page.locator('main img').all()) {
     await image.scrollIntoViewIfNeeded();
     assert(await image.isVisible(), name + ' image visibility');
     await image.evaluate(img => img.decode());
     assert(await image.evaluate(img => img.naturalWidth > 0), name + ' image decoding');
   }
+}
+
+async function checkLanding(page, name) {
+  const japanese = name === 'jp.html';
+  const suffix = japanese ? '-ja.html' : '.html';
+  const sections = ['research', 'publications', 'projects', 'experience', 'teaching'];
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(site.url + name);
+  assert.deepEqual(await page.locator('main > *').evaluateAll(els => els.map(el => el.id)), ['hero']);
+  assert.equal(await page.locator('h2, footer').count(), 0);
+  assert.equal(await page.locator('main h1').innerText(), 'Md Shafi Ud Doula');
+  assert.match(await page.locator('#about').innerText(), japanese ? /^Shafiは/ : /^Shafi builds/);
+  assert.equal(await page.locator('.profile-photo').getAttribute('href'), 'IMG_3086.jpeg');
+  assert.equal(await page.locator('.profile-photo img').getAttribute('src'), 'IMG_3086.jpeg');
+  assert.equal(await page.locator('main img').count(), 1);
+  await checkImages(page, name);
+  assert.deepEqual(await page.locator('#contact a').evaluateAll(els => els.map(el => el.href)), [
+    'mailto:mdshafiud.doula@alumni.ait.asia',
+    'https://github.com/shaficse',
+    'https://www.linkedin.com/in/shafi-doula-157063150',
+    'https://orcid.org/0009-0007-6948-7768',
+    'https://scholar.google.com/citations?user=0TuGmmcAAAAJ&hl=en',
+  ]);
+  assert.deepEqual(await page.locator('#primary-nav a:visible').evaluateAll(els => els.map(el => el.getAttribute('href'))),
+    sections.map(section => section + suffix));
+  for (const section of sections) {
+    const route = section + suffix;
+    await page.locator('#primary-nav a[href="' + route + '"]').click();
+    assert.equal(new URL(page.url()).pathname, '/' + route);
+    assert(await page.locator('main h1').isVisible());
+    if (section === 'research') assert(await page.locator('#news li').count() > 0);
+    if (section === 'teaching') assert.equal(await page.locator('#talks img[src^="photos/"]').count(), 3);
+    if (section === 'experience') assert(await page.locator('#employment img[src="logos/dl.png"]').first().isVisible());
+    if (section === 'teaching' || section === 'experience') await checkImages(page, route);
+    await page.locator('.brand').click();
+    assert.equal(new URL(page.url()).pathname, '/' + name);
+  }
+  await page.goto(site.url + name + '#education');
+  await page.waitForURL(site.url + 'experience' + suffix + '#education');
+  assert(await page.locator('#education h2').isVisible());
 }
 
 async function checkCatalog(page, name) {
@@ -121,6 +157,7 @@ async function checkKeyboard(page) {
   assert((await first.getAttribute('href'))?.startsWith('#'), 'First Tab should reach the skip link.');
   await page.keyboard.press('Enter');
   assert(await page.locator('main').evaluate(el => el.contains(document.activeElement)), 'Skip must move focus to main.');
+  await page.goto(site.url + 'research.html');
   const toggle = page.locator('.menu-toggle');
   await toggle.focus();
   await page.keyboard.press('Space');
@@ -187,7 +224,7 @@ try {
     assert.equal(response.headers()['content-type'], 'application/pdf');
     assert.equal((await response.body()).subarray(0, 5).toString(), '%PDF-');
   }
-  for (const name of ['index.html', 'jp.html']) await checkPortfolioImages(page, name);
+  for (const name of ['index.html', 'jp.html']) await checkLanding(page, name);
   await checkKeyboard(page);
   await checkNoScript(browser);
   assert.deepEqual([...errors], [], 'Console, response or automated accessibility failures');

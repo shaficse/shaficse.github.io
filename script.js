@@ -3,13 +3,14 @@
 const toggle = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#primary-nav');
 const narrow = window.matchMedia('(max-width: 980px)');
+const home = document.body.classList.contains('home');
 
 function setMenu(open) {
   navigation.classList.toggle('open', open);
   toggle.setAttribute('aria-expanded', String(open));
 }
 
-if (toggle && navigation) {
+if (toggle && navigation && !home) {
   document.documentElement.classList.add('enhanced');
   toggle.hidden = false;
   toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') === 'false'));
@@ -27,6 +28,27 @@ if (toggle && navigation) {
     setMenu(false);
     if (restore) toggle.focus();
   });
+}
+
+if (home) {
+  // Preserve bookmarks to sections that moved off the landing page.
+  const formerSections = new Map([
+    ['vision', 'research'], ['interests', 'research#interests'],
+    ['collaborations', 'research#collaborations'], ['news', 'research#news'],
+    ['publications', 'publications'], ['projects', 'projects'],
+    ['experience', 'experience#employment'], ['education', 'experience#education'],
+    ['skills', 'experience#skills'], ['talks', 'teaching#talks'],
+  ]);
+  function followFormerSection() {
+    const target = formerSections.get(location.hash.slice(1));
+    if (!target) return;
+    const [section, fragment] = target.split('#');
+    const destination = new URL(navigation.querySelector('a[href^="' + section + '"]').href);
+    destination.hash = fragment || '';
+    location.replace(destination);
+  }
+  window.addEventListener('hashchange', followFormerSection);
+  followFormerSection();
 }
 
 const languageLink = document.querySelector('.lang-link');

@@ -11,12 +11,12 @@
     "ja": "日本・東京"
   },
   "intro": {
-    "en": "I build AI systems that connect perception, reasoning and decision-making. My work spans vision-language research and document intelligence in industry.",
-    "ja": "視覚認識と推論を意思決定につなぐAIシステムを開発しています。視覚言語モデルの研究と、企業での文書理解システムの開発に取り組んでいます。"
+    "en": "Shafi builds AI systems that connect perception, reasoning and decision-making. His work spans vision-language research and document intelligence in industry.",
+    "ja": "Shafiは、視覚認識と推論を意思決定につなぐAIシステムを開発しています。視覚言語モデルを研究し、企業では文書を読み解くシステムの開発に取り組んでいます。"
   },
   "vision": {
-    "en": "How can a model use what it sees and reads to make a decision someone can check? I study how images and language complement each other, from identifying debris in water to finding evidence in a document.",
-    "ja": "モデルが画像や文章から導いた判断を、人が確かめられるようにするにはどうすればよいでしょうか。水面のごみの識別から文書の根拠箇所の検索まで、画像と言語が互いを補う仕組みを研究しています。"
+    "en": "How can people check a model’s decision against the images and text it used? Shafi studies this question through tasks such as identifying debris in water and finding the passages that support an answer in a document.",
+    "ja": "モデルの判断を、その根拠となる画像や文章に照らして人が確かめるには、どうすればよいか。Shafiは、水面のごみの識別や、文書から回答の根拠を探す課題を通じて、この問いを研究しています。"
   },
   "interests": [
     {
@@ -51,8 +51,8 @@
     }
   ],
   "future": {
-    "en": "A question for future work is how collaborating agents should share context and surface conflicting evidence before acting.",
-    "ja": "今後は、複数のエージェントが文脈を共有し、矛盾する根拠を明らかにしてから行動するための仕組みを検討したいと考えています。"
+    "en": "Shafi is interested in how collaborating agents can share context and flag conflicting evidence before they act.",
+    "ja": "Shafiは今後、複数のエージェントが情報を共有し、行動する前に根拠の食い違いを見つける仕組みを研究したいと考えています。"
   },
   "links": {
     "GitHub": "https://github.com/shaficse",
@@ -61,8 +61,8 @@
     "Google Scholar": "https://scholar.google.com/citations?user=0TuGmmcAAAAJ&hl=en"
   },
   "contact": {
-    "en": "For research collaborations, engineering projects or an invited talk, please get in touch by email.",
-    "ja": "共同研究、AI開発プロジェクト、講演のご相談はメールでお寄せください。"
+    "en": "Shafi welcomes email about research collaborations, engineering projects and invited talks.",
+    "ja": "Shafiは、共同研究やAI開発、講演に関する相談をメールで受け付けています。"
   },
   "service": {
     "title": {
@@ -70,8 +70,8 @@
       "ja": "BRUベンガル語ツリーバンク"
     },
     "summary": {
-      "en": "Contributed to the Bengali treebank developed at Semantics Lab, Begum Rokeya University, and released through Universal Dependencies. The project lists the contribution under Shafi Sourov.",
-      "ja": "ベグム・ロケヤ大学Semantics Labで開発されたベンガル語ツリーバンクの構築に参加しました。Universal Dependenciesで公開されており、Shafi Sourovの名で貢献者一覧に掲載されています。"
+      "en": "Shafi contributed to the Bengali treebank developed at Semantics Lab, Begum Rokeya University, and released through Universal Dependencies. The project credits him as Shafi Sourov.",
+      "ja": "Shafiは、ベグム・ロケヤ大学Semantics Labで開発されたベンガル語ツリーバンクの構築に参加しました。ツリーバンクはUniversal Dependenciesで公開されており、貢献者一覧にはShafi Sourovの名で掲載されています。"
     },
     "url": "https://universaldependencies.org/treebanks/bn_bru/index.html"
   },

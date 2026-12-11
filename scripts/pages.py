@@ -13,84 +13,13 @@ class Portfolio(Edition):
             identity=self.v(p["identity"]),
             intro=self.v(p["intro"]),
             name=escape(p["name"]),
-            email=link("mailto:" + p["email"], icon("mail") + self.l("email")),
+            email=link("mailto:" + p["email"], self.l("email")),
             profiles=social,
-            photo=self.img("portrait", escape(p["name"]), sizes="(max-width: 600px) 96px, 218px", priority=True),
+            photo=self.img("portrait", escape(p["name"]), sizes="(max-width: 600px) 132px, 218px", priority=True),
+            portrait_url=escape(self.images["portrait"]["fallback"]),
             location=icon("pin") + self.v(p["location"]),
             role=self.v(self.current_role["title"]),
             employer=escape(self.current_role["org"]),
-        )
-        body = hero + (
-            '<div class="research-summary"><div class="wrap research-columns">'
-            f'<section id="vision"><h2>{self.l("vision")}</h2>'
-            f'<p>{self.v(p["vision"])}</p>{self.go("research", "explore")}</section>'
-            f'<section id="interests"><h2>{self.l("research_area")}</h2>{self.interests()}</section>'
-            '</div></div>'
-        )
-        papers = "".join(self.paper_row(self.papers[key], thumb=True) for key in p["selectedPapers"])
-        body += self.section(
-            "publications", self.l("papers"), papers, "tinted", self.go("publications", "allpapers")
-        )
-        featured = "".join(self.project(proj) for proj in self.data["projects"] if proj["featured"])
-        body += self.section(
-            "projects",
-            self.l("selected"),
-            f'<div class="project-grid">{featured}</div>',
-            more=self.go("projects", "allprojects"),
-        )
-        career = self.role(self.current_role)
-        shortcuts = "".join(
-            link(self.url("experience") + "#" + key, self.l(label), "text-link", f'id="{key}"')
-            for key, label in [("education", "edu"), ("skills", "expertise")]
-        )
-        body += self.section(
-            "experience",
-            self.l("work"),
-            career + f'<div class="contact-links">{shortcuts}</div>',
-            "tinted",
-            self.go("experience", "fullcareer"),
-        )
-        news = []
-        for item in self.data["news"]:
-            if "paper" in item:
-                paper = self.papers[item["paper"]]
-                url, when = self.url("paper-" + paper["id"]), paper["date"]
-            elif "talk" in item:
-                when = item["talk"]
-                url = self.url("teaching") + "#talk-" + when
-            else:
-                when = item["date"]
-                url = self.url(item["page"])
-            news.append(
-                f'<li><time class="meta" datetime="{when}">{self.day(when)}</time>{link(url, self.v(item["title"]))}</li>'
-            )
-        body += self.section("news", self.l("news"), '<ul class="news-list">' + "".join(news) + "</ul>")
-        photos = []
-        for talk in self.data["talks"]:
-            if not talk.get("image"):
-                continue
-            photo = self.img(talk["image"], self.v(talk["photoAlt"]))
-            detail = link(self.url("teaching") + "#talk-" + talk["date"], self.v(talk["title"]))
-            photos.append(
-                f'<article>{photo}<time class="meta" datetime="{talk["date"]}">{self.day(talk["date"])}</time>'
-                f'<h3>{detail}</h3><p>{self.v(talk["audience"])}</p></article>'
-            )
-        body += self.section(
-            "talks",
-            self.l("talks"),
-            '<div class="talk-photos">' + "".join(photos) + "</div>",
-            "tinted",
-            self.go("teaching", "alltalks"),
-        )
-        contact = link("mailto:" + p["email"], icon("mail") + p["email"], "btn")
-        related = link(
-            self.url("research") + "#collaborations", self.l("collab"), "text-link", 'id="collaborations"'
-        )
-        body += self.section(
-            "contact",
-            self.l("contact"),
-            f'<p>{self.v(p["contact"])}</p><div class="contact-links">{contact}{related}</div>',
-            "contact-area",
         )
         entity = {
             "@context": "https://schema.org",
@@ -109,12 +38,12 @@ class Portfolio(Edition):
             },
         }
         return self.page(
-            "home", escape(p["name"]) + " | " + self.l("home_title"), self.v(p["intro"]), body, entity
+            "home", escape(p["name"]) + " | " + self.l("home_title"), self.v(p["intro"]), hero, entity
         )
 
     def research(self):
         p = self.profile
-        body = self.top(self.l("research"), self.l("researchdesc"))
+        body = self.top(self.l("research"), self.v(p["vision"]))
         body += self.section("interests", self.l("research_area"), self.interests())
         rows = "".join(
             self.paper_row(paper, thumb=True) for paper in self.papers.values() if "image" in paper
@@ -130,12 +59,29 @@ class Portfolio(Edition):
             )
             paper = link(self.url("paper-" + key), title)
             collaborations.append(f'<article><h3>{paper}</h3><ul>{institutions}</ul></article>')
+        email = link("mailto:" + p["email"], p["email"])
         body += self.section(
             "collaborations", self.l("collab"),
-            f'<p>{self.l("coauth")}</p><div class="collaboration-marks">{"".join(collaborations)}</div>',
+            f'<p>{self.l("coauth")}</p><div class="collaboration-marks">{"".join(collaborations)}</div>'
+            f'<p class="collaboration-contact">{self.v(p["contact"])} {email}</p>',
             "tinted",
         )
         body += self.section("future", self.l("future"), f"<p>{self.v(p['future'])}</p>")
+        news = []
+        for item in self.data["news"]:
+            if "paper" in item:
+                paper = self.papers[item["paper"]]
+                url, when = self.url("paper-" + paper["id"]), paper["date"]
+            elif "talk" in item:
+                when = item["talk"]
+                url = self.url("teaching") + "#talk-" + when
+            else:
+                when = item["date"]
+                url = self.url(item["page"])
+            news.append(
+                f'<li><time class="meta" datetime="{when}">{self.day(when)}</time>{link(url, self.v(item["title"]))}</li>'
+            )
+        body += self.section("news", self.l("news"), '<ul class="news-list">' + "".join(news) + "</ul>")
         return self.standard("research", "researchdesc", body)
 
     def publications(self):
