@@ -1,0 +1,101 @@
+[
+  {
+    "id": "senior",
+    "group": "industry",
+    "dates": {
+      "en": "2023–present",
+      "ja": "2023年–現在"
+    },
+    "title": {
+      "en": "Senior AI R&D Engineer",
+      "ja": "シニアAI研究開発エンジニア"
+    },
+    "org": "Deloitte Tohmatsu LLC",
+    "summary": {
+      "en": "Lead enterprise document-processing projects using generative AI, agentic systems and foundation models. Translate requirements into software specifications and coordinate engineering teams in Japan and overseas.",
+      "ja": "生成AI、エージェント、基盤モデルを使う企業向け文書処理の開発を主導。要件をソフトウェア仕様に落とし込み、国内外の開発チームを取りまとめています。"
+    },
+    "award": {
+      "en": "Best Employee Award 2024 (Culture & Inclusion)",
+      "ja": "Best Employee Award 2024（Culture & Inclusion部門）"
+    }
+  },
+  {
+    "id": "engineer",
+    "group": "industry",
+    "dates": {
+      "en": "2021–2023",
+      "ja": "2021–2023年"
+    },
+    "title": {
+      "en": "AI R&D Engineer",
+      "ja": "AI研究開発エンジニア"
+    },
+    "org": "Deloitte Touche Tohmatsu LLC",
+    "summary": {
+      "en": "Developed payment automation, legal document processing and low-code AI applications.",
+      "ja": "決済業務の自動化、法務文書処理、ローコードAIアプリケーションを開発しました。"
+    }
+  },
+  {
+    "id": "junior",
+    "group": "industry",
+    "dates": {
+      "en": "2019–2021",
+      "ja": "2019–2021年"
+    },
+    "title": {
+      "en": "Junior AI Engineer",
+      "ja": "ジュニアAIエンジニア"
+    },
+    "org": "Deloitte Touche Tohmatsu LLC",
+    "summary": {
+      "en": "Developed intelligent character recognition for Japanese and English documents.",
+      "ja": "日本語・英語文書向けの文字認識システムを開発しました。"
+    }
+  },
+  {
+    "id": "smart-data",
+    "group": "academic",
+    "title": {
+      "en": "Graduate research",
+      "ja": "大学院での研究"
+    },
+    "org": "Smart Data Lab, Asian Institute of Technology",
+    "summary": {
+      "en": "Worked on machine learning, image processing and deep learning in the course of graduate study. The lab lists Shafi in its master’s student directory.",
+      "ja": "大学院で機械学習、画像処理、深層学習を研究しました。研究室の修士課程学生一覧に掲載されています。"
+    },
+    "url": "https://smartdatalab.cs.ait.ac.th/people-2/"
+  },
+  {
+    "id": "semantics",
+    "group": "academic",
+    "dates": {
+      "en": "2016–2019",
+      "ja": "2016–2019年"
+    },
+    "title": {
+      "en": "AI Researcher & Developer",
+      "ja": "AI研究・開発"
+    },
+    "org": "Semantics Lab, Begum Rokeya University",
+    "summary": {
+      "en": "Worked on Bangla OCR and spelling correction, facial and emotion analysis, and a driving assistance application.",
+      "ja": "ベンガル語の文字認識・スペル訂正、顔・表情の解析、運転支援アプリケーションの研究開発に携わりました。"
+    }
+  },
+  {
+    "id": "lecturer",
+    "group": "teaching",
+    "title": {
+      "en": "Guest Lecturer",
+      "ja": "ゲスト講師"
+    },
+    "org": "Department of Computer Science and Engineering, Begum Rokeya University",
+    "summary": {
+      "en": "Taught the course “Soft Skill and Academic Writing” in Rangpur, Bangladesh.",
+      "ja": "バングラデシュのロングプールで「Soft Skill and Academic Writing」を担当しました。"
+    }
+  }
+]

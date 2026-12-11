@@ -1,0 +1,91 @@
+{
+  "name": "Md Shafi Ud Doula",
+  "baseUrl": "https://shaficse.github.io/",
+  "email": "mdshafiud.doula@alumni.ait.asia",
+  "identity": {
+    "en": "AI Engineer & Researcher",
+    "ja": "AIエンジニア・研究者"
+  },
+  "location": {
+    "en": "Tokyo, Japan",
+    "ja": "日本・東京"
+  },
+  "intro": {
+    "en": "I build AI systems that connect perception, reasoning and decision-making. My work spans vision-language research and document intelligence in industry.",
+    "ja": "視覚認識と推論を意思決定につなぐAIシステムを開発しています。視覚言語モデルの研究と、企業での文書理解システムの開発に取り組んでいます。"
+  },
+  "visionTitle": {
+    "en": "From perception to decisions",
+    "ja": "認識から意思決定へ"
+  },
+  "vision": {
+    "en": "How can a model use what it sees and reads to make a decision someone can check? I study how images and language complement each other, from identifying debris in water to finding evidence in a document.",
+    "ja": "モデルが画像や文章から導いた判断を、人が確かめられるようにするにはどうすればよいでしょうか。水面のごみの識別から文書の根拠箇所の検索まで、画像と言語が互いを補う仕組みを研究しています。"
+  },
+  "interests": [
+    {
+      "title": {
+        "en": "Multimodal perception",
+        "ja": "マルチモーダル認識"
+      },
+      "summary": {
+        "en": "Combining visual features with language to recognize objects and interpret their context.",
+        "ja": "画像特徴と言語を組み合わせ、物体とその周囲の文脈を捉えます。"
+      },
+      "icon": "layers"
+    },
+    {
+      "title": {
+        "en": "Evidence-driven reasoning",
+        "ja": "根拠に基づく推論"
+      },
+      "summary": {
+        "en": "Retrieving passages that let a reader trace a generated answer back to its source.",
+        "ja": "生成された回答の根拠となる箇所を検索し、読み手が原文を確認できるようにします。"
+      },
+      "icon": "network"
+    },
+    {
+      "title": {
+        "en": "Efficient learning",
+        "ja": "効率的な学習"
+      },
+      "summary": {
+        "en": "Studying model size, representation and the cost of running inference.",
+        "ja": "モデルの規模や表現と、推論にかかる計算コストの関係を調べます。"
+      },
+      "icon": "chip"
+    }
+  ],
+  "future": {
+    "en": "A question for future work is how collaborating agents should share context and surface conflicting evidence before acting.",
+    "ja": "今後は、複数のエージェントが文脈を共有し、矛盾する根拠を明らかにしてから行動するための仕組みを検討したいと考えています。"
+  },
+  "links": {
+    "GitHub": "https://github.com/shaficse",
+    "LinkedIn": "https://www.linkedin.com/in/shafi-doula-157063150",
+    "ORCID": "https://orcid.org/0009-0007-6948-7768",
+    "Google Scholar": "https://scholar.google.com/citations?user=0TuGmmcAAAAJ&hl=en"
+  },
+  "contact": {
+    "en": "For research collaborations, engineering projects or an invited talk, please get in touch by email.",
+    "ja": "共同研究、AI開発プロジェクト、講演のご相談はメールでお寄せください。"
+  },
+  "service": {
+    "title": {
+      "en": "BRU Bengali treebank",
+      "ja": "BRUベンガル語ツリーバンク"
+    },
+    "summary": {
+      "en": "Contributed to the Bengali treebank developed at Semantics Lab, Begum Rokeya University, and released through Universal Dependencies. The project lists the contribution under Shafi Sourov.",
+      "ja": "ベグム・ロケヤ大学Semantics Labで開発されたベンガル語ツリーバンクの構築に参加しました。Universal Dependenciesで公開されており、Shafi Sourovの名で貢献者一覧に掲載されています。"
+    },
+    "url": "https://universaldependencies.org/treebanks/bn_bru/index.html"
+  },
+  "currentRole": "senior",
+  "selectedPapers": [
+    "floating-debris",
+    "mmf-gait",
+    "mam-app"
+  ]
+}

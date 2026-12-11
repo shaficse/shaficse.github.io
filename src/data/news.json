@@ -1,0 +1,23 @@
+[
+  {
+    "paper": "coatnet-deepmoe",
+    "title": {
+      "en": "CoAtNet-DeepMoE preprint released on arXiv",
+      "ja": "CoAtNet-DeepMoEのプレプリントをarXivで公開"
+    }
+  },
+  {
+    "paper": "mam-app",
+    "title": {
+      "en": "Mam-App preprint released on apple leaf disease classification",
+      "ja": "リンゴの葉の病害を分類するMam-Appのプレプリントを公開"
+    }
+  },
+  {
+    "talk": "2025-10-07",
+    "title": {
+      "en": "Guest lecture on AI and cloud careers at Begum Rokeya University",
+      "ja": "ベグム・ロケヤ大学でAI・クラウド分野のキャリアについて招待講演"
+    }
+  }
+]

@@ -1,0 +1,29 @@
+# Publication evidence
+
+Reviewed 11 December 2026. The catalogue preserves titles as printed in the cited edition, author order, and the date precision supported by the record. Numbers in the case studies are attributed to the paper and bounded to the named dataset or experiment.
+
+| Work | Public evidence and editorial decision |
+| --- | --- |
+| MMF-Gait | Published 19 July 2025 in *Symmetry* 17(7), article 1155. The paper's contribution statement credits Shafi with data processing, software, visualization and manuscript revision. Its availability statement makes data and code available upon request. [Publisher record and full text](https://www.mdpi.com/2073-8994/17/7/1155) |
+| Floating debris | Published 1 August 2025 in *Proceedings of SPIE*, volume 13734, article 137340E. The June dates on the old homepage describe the conference. Crossref confirms four authors and their order. The JST record confirms affiliations. The local presentation slide documents the fusion weight. The publisher sometimes presents automated clients with a browser challenge. [DOI register](https://api.crossref.org/works/10.1117/12.3078506) · [JST](https://jglobal.jst.go.jp/en/detail?JGLOBAL_ID=202502226276679615) · [SPIE](https://doi.org/10.1117/12.3078506) |
+| YoLIP | Conference abstract, printed page 25 (PDF page 27). The proceedings list Md Shafi Ud Doula, Kamrul Hasan Rony and Md Ashraful Alam in that order. The organizer's program lists Alam as presenter. The case study uses the proceedings title, corrects the old journal label and distinguishes the object-detection metric from the scene-ranking task. [Organizer and official proceedings download](https://nbrj.jp/jbrp-2025/) · [Conference program](https://nbrj.jp/program/) |
+| Mam-App | arXiv v1, 29 January 2026. The preprint identifies six authors. Accuracy and F1 are from the PlantVillage apple test split. Photographs were collected in controlled conditions. Section 6 identifies field trials as future work. [Abstract and submission history](https://arxiv.org/abs/2601.21307) · [Methods and table 1](https://arxiv.org/html/2601.21307v1) |
+| CoAtNet-DeepMoE | arXiv v1, 16 September 2026. Four authors including Shafi. This additional record appeared in the verified Scholar profile and was checked against arXiv. The repository linked by the authors contained only a README on the review date. [Preprint](https://arxiv.org/abs/2609.18038) · [Methods](https://arxiv.org/html/2609.18038v1) · [Repository](https://github.com/nadimbrur/CoAt-MoE) |
+| POS tagging | The six-page author-uploaded manuscript names both authors and identifies iCATIS 2019 in Dhaka. Its title and byline differ slightly in punctuation from the old portfolio. Table 1 reports the scores used on the case page. Formal proceedings volume, identifier and independent publication record remain open. Classify as a conference manuscript. [Author copy](https://www.researchgate.net/publication/373108245_A_Language_Independent_Deep_Parts-of-Speech_Tagger) |
+| Crop Design and MMFN | No exact title/author match established a publication decision for the Crop Design entry. The M.Eng. thesis is documented in the prior public CV. The author's MMFN README describes related multimodal plant research and prospective code release. Keep the thesis and research description, omit the claimed editorial decision. Confirm how the working titles relate before combining the records. [Project README](https://github.com/shaficse/MMFN) |
+| Other Scholar entries | The 3D gait and autism manuscript on Scholar was withdrawn on 19 September 2026. Consult arXiv's version history before adding similar records. [Withdrawal record](https://arxiv.org/abs/2609.14159) |
+
+## Institutions and identity
+
+- On MMF-Gait, Shafi lists Begum Rokeya University and the Asian Institute of Technology. Md Ashraful Alam lists the University of Tokyo Hospital and Md Atiqur Rahman Ahad lists the University of East London. Lab Semantics provided computing resources. [Publisher byline and acknowledgments](https://www.mdpi.com/2073-8994/17/7/1155)
+- Mam-App lists Ausrukona Ray at Kumamoto University and Kamrul Hasan at Texas State University. CoAtNet-DeepMoE also lists two Texas State coauthors. These are paper-specific relationships. [Mam-App byline](https://arxiv.org/html/2601.21307v1) · [CoAtNet-DeepMoE byline](https://arxiv.org/html/2609.18038v1)
+- MDPI publishes *Symmetry*. SPIE publishes the ICMVA proceedings. NBRJ organized JBRP. [Symmetry](https://www.mdpi.com/2073-8994/17/7/1155) · [ICMVA proceedings record](https://api.crossref.org/works/10.1117/12.3078506) · [JBRP](https://nbrj.jp/jbrp-2025/)
+- The ORCID public person record and the MMF-Gait Crossref author deposit both identify Shafi with ORCID 0009-0007-6948-7768. His ORCID researcher URLs link the Scholar profile, which resolves to his name and includes the verified work. [ORCID](https://orcid.org/0009-0007-6948-7768) · [ORCID profile links API](https://pub.orcid.org/v3.0/0009-0007-6948-7768/researcher-urls) · [Scholar](https://scholar.google.com/citations?user=0TuGmmcAAAAJ&hl=en)
+
+## Items for owner review
+
+- Supply any approved public status or citation for the Crop Design manuscript and clarify its relationship to MMFN and the thesis.
+- For the POS paper, supply a proceedings record, archival identifier and any reusable architecture figure.
+- For the floating-debris study, supply an accessible full text with experiment splits, numeric results and limitations. The current case study uses the published abstract and existing slide.
+- For YoLIP, supply a dataset identifier or sample counts, split details and a separate evaluation of urgency ranking if available.
+- Supply verified implementation URLs and individual contribution statements where the papers do not provide them. Confirm any subsequent peer-reviewed versions of the preprints. The data supports new links when implementations become public.

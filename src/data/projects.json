@@ -1,0 +1,605 @@
+[
+  {
+    "id": "distilbert-student-layers-initialization",
+    "url": "https://github.com/shaficse/distilBERT-Student-Layers-Initialization",
+    "title": {
+      "en": "Which BERT layers should a student inherit?",
+      "ja": "生徒モデルにはBERTのどの層を引き継ぐべきか"
+    },
+    "summary": {
+      "en": "A controlled comparison initializes smaller student models from upper, lower or alternating teacher layers and evaluates them on a small GLUE subset.",
+      "ja": "教師モデルの上位層、下位層、奇数層、偶数層を使って層数を半分にした生徒モデルを初期化し、GLUEの小規模なサブセットで性能を比較した。"
+    },
+    "kind": {
+      "en": "Comparative experiment",
+      "ja": "比較実験"
+    },
+    "domain": {
+      "en": "Natural language processing",
+      "ja": "自然言語処理"
+    },
+    "technologies": [
+      "BERT",
+      "Knowledge distillation",
+      "GLUE"
+    ],
+    "fork": false,
+    "featured": true
+  },
+  {
+    "id": "machine-translation-en-bn",
+    "url": "https://github.com/shaficse/Machine-Translation-En-Bn",
+    "title": {
+      "en": "Attention in English–Bangla translation",
+      "ja": "英語・ベンガル語翻訳における注意機構"
+    },
+    "summary": {
+      "en": "Experiments on OPUS-100 compare three attention mechanisms using loss, perplexity and training time. A web interface exposes the translation models.",
+      "ja": "OPUS-100の対訳データを用い、3種類の注意機構を損失、パープレキシティ、学習時間で比較した。翻訳モデルを試せるウェブ画面も実装した。"
+    },
+    "kind": {
+      "en": "Comparative experiment",
+      "ja": "比較実験"
+    },
+    "domain": {
+      "en": "Natural language processing",
+      "ja": "自然言語処理"
+    },
+    "technologies": [
+      "PyTorch",
+      "OPUS-100",
+      "Transformer",
+      "spaCy"
+    ],
+    "fork": false,
+    "featured": true
+  },
+  {
+    "id": "langgraph-ollama-contract-review",
+    "url": "https://github.com/shaficse/langgraph-ollama-contract-review",
+    "title": {
+      "en": "A graph for contract review",
+      "ja": "契約書レビューのためのグラフ"
+    },
+    "summary": {
+      "en": "A notebook passes plain-text contracts through four steps to extract clauses, classify intent, flag potential risks and produce a summary.",
+      "ja": "契約書のテキストから条項を抽出し、趣旨を分類してリスクの候補を示し、要約を生成する4段階の処理をノートブックに実装した。"
+    },
+    "kind": {
+      "en": "Prototype",
+      "ja": "プロトタイプ"
+    },
+    "domain": {
+      "en": "Generative AI",
+      "ja": "生成AI"
+    },
+    "technologies": [
+      "LangGraph",
+      "Ollama",
+      "Llama 3",
+      "Jupyter"
+    ],
+    "fork": false,
+    "featured": true
+  },
+  {
+    "id": "imagesimilaritysearch",
+    "url": "https://github.com/shaficse/ImageSimilaritySearch",
+    "title": {
+      "en": "Retrieving images by visual similarity",
+      "ja": "視覚的な類似度による画像検索"
+    },
+    "summary": {
+      "en": "A pretrained VGG16 encodes the image collection once. At query time the implementation ranks saved embeddings by cosine similarity.",
+      "ja": "学習済みVGG16で画像群の特徴量をあらかじめ抽出して保存し、検索時にはクエリ画像とのコサイン類似度で順位を付ける。"
+    },
+    "kind": {
+      "en": "Implementation",
+      "ja": "実装"
+    },
+    "domain": {
+      "en": "Computer vision",
+      "ja": "コンピュータビジョン"
+    },
+    "technologies": [
+      "PyTorch",
+      "VGG16",
+      "HDF5",
+      "scikit-learn"
+    ],
+    "fork": false,
+    "featured": true
+  },
+  {
+    "id": "react-agent-langgraph",
+    "url": "https://github.com/shaficse/react-agent-langgraph",
+    "title": {
+      "en": "Building a ReAct agent",
+      "ja": "ReActエージェントの実装"
+    },
+    "summary": {
+      "en": "A worked tutorial shows how shared state, tool calls and conditional edges let a LangGraph agent alternate between generating a response and looking up information.",
+      "ja": "状態の共有、ツール呼び出し、条件分岐を組み合わせ、応答の生成と情報検索を行き来するLangGraphエージェントを段階的に解説した教材。"
+    },
+    "kind": {
+      "en": "Educational implementation",
+      "ja": "学習用実装"
+    },
+    "domain": {
+      "en": "Generative AI",
+      "ja": "生成AI"
+    },
+    "technologies": [
+      "LangGraph",
+      "ReAct",
+      "Ollama",
+      "Tavily"
+    ],
+    "fork": false,
+    "featured": false
+  },
+  {
+    "id": "rag-ollama-langchain-chat",
+    "url": "https://github.com/shaficse/RAG-Ollama-LangChain-Chat",
+    "title": {
+      "en": "Retrieval over a document collection",
+      "ja": "文書コレクションを用いた検索拡張生成"
+    },
+    "summary": {
+      "en": "A Streamlit assistant embeds documents with Ollama, writes a local Chroma index and queries Pinecone for passages to include in its answers.",
+      "ja": "Ollamaで文書をベクトル化し、Chromaにローカル保存する。回答時にはPineconeから関連箇所を取得するStreamlitアプリ。"
+    },
+    "kind": {
+      "en": "Prototype",
+      "ja": "プロトタイプ"
+    },
+    "domain": {
+      "en": "Generative AI",
+      "ja": "生成AI"
+    },
+    "technologies": [
+      "LangChain",
+      "Ollama",
+      "Pinecone",
+      "Chroma",
+      "Streamlit"
+    ],
+    "fork": false,
+    "featured": false
+  },
+  {
+    "id": "customized-gpt",
+    "url": "https://github.com/shaficse/Customized-GPT",
+    "title": {
+      "en": "Questions about the AIT campus",
+      "ja": "AITのキャンパス情報に関する質問応答"
+    },
+    "summary": {
+      "en": "A campus-information prototype retrieves passages from collected AIT material and supplies them as context to a conversational model.",
+      "ja": "収集したAITの資料から質問に関連する箇所を検索し、対話モデルに参照情報として渡すキャンパス案内の試作。"
+    },
+    "kind": {
+      "en": "Prototype",
+      "ja": "プロトタイプ"
+    },
+    "domain": {
+      "en": "Generative AI",
+      "ja": "生成AI"
+    },
+    "technologies": [
+      "Retrieval-augmented generation",
+      "Flask",
+      "LangChain"
+    ],
+    "fork": false,
+    "featured": false
+  },
+  {
+    "id": "instruction-tuning",
+    "url": "https://github.com/shaficse/Instruction-Tuning",
+    "title": {
+      "en": "Instruction tuning on a small corpus",
+      "ja": "小規模コーパスでの指示チューニング"
+    },
+    "summary": {
+      "en": "An exercise in fine-tuning DistilGPT-2 on Alpaca instructions, evaluating the generated text and exposing the model through a Flask interface.",
+      "ja": "Alpacaの指示データでDistilGPT-2を微調整し、生成文の評価からFlask画面への組み込みまでを扱った実習。"
+    },
+    "kind": {
+      "en": "Educational implementation",
+      "ja": "学習用実装"
+    },
+    "domain": {
+      "en": "Natural language processing",
+      "ja": "自然言語処理"
+    },
+    "technologies": [
+      "DistilGPT-2",
+      "Alpaca",
+      "Flask"
+    ],
+    "fork": false,
+    "featured": false
+  },
+  {
+    "id": "medicalchatbot",
+    "url": "https://github.com/shaficse/medicalChatBot",
+    "title": {
+      "en": "Medical question answering",
+      "ja": "医療分野の質問応答"
+    },
+    "summary": {
+      "en": "An educational team project comparing Seq2Seq and GPT-2 on MedQuAD. Shafi contributed to data cleaning, model experiments and integration. Clinical use has not been validated.",
+      "ja": "MedQuADでSeq2SeqとGPT-2を比較したチーム実習。Shafiはデータ整形、モデルの比較実験、システム統合を分担した。臨床利用に向けた妥当性は検証していない。"
+    },
+    "kind": {
+      "en": "Prototype",
+      "ja": "プロトタイプ"
+    },
+    "domain": {
+      "en": "Natural language processing",
+      "ja": "自然言語処理"
+    },
+    "technologies": [
+      "GPT-2",
+      "Seq2Seq",
+      "MedQuAD",
+      "Flask"
+    ],
+    "fork": false,
+    "featured": false
+  },
+  {
+    "id": "image-captioning-with-attention-mechanism",
+    "url": "https://github.com/shaficse/Image-Captioning-with-Attention-Mechanism",
+    "title": {
+      "en": "Image captioning with attention",
+      "ja": "注意機構による画像キャプション生成"
+    },
+    "summary": {
+      "en": "An image-captioning exercise following TensorFlow’s tutorial on generating text conditioned on image features.",
+      "ja": "画像特徴に基づいて説明文を生成するTensorFlowのチュートリアルに沿った実習。"
+    },
+    "kind": {
+      "en": "Educational implementation",
+      "ja": "学習用実装"
+    },
+    "domain": {
+      "en": "Multimodal learning",
+      "ja": "マルチモーダル学習"
+    },
+    "technologies": [
+      "TensorFlow",
+      "Attention",
+      "Image captioning"
+    ],
+    "fork": false,
+    "featured": false
+  },
+  {
+    "id": "langchain-rag-with-ollama",
+    "url": "https://github.com/shaficse/langchain-rag-with-ollama",
+    "title": {
+      "en": "Local retrieval with Ollama",
+      "ja": "Ollamaを用いたローカル文書検索"
+    },
+    "summary": {
+      "en": "A local retrieval workflow combines Hugging Face embeddings, a FAISS index and an Ollama model. Companion examples accept images as input.",
+      "ja": "Hugging Faceの埋め込みモデル、FAISSのインデックス、Ollamaを組み合わせたローカル検索。画像入力を扱う例も収録している。"
+    },
+    "kind": {
+      "en": "Implementation",
+      "ja": "実装"
+    },
+    "domain": {
+      "en": "Generative AI",
+      "ja": "生成AI"
+    },
+    "technologies": [
+      "LangChain",
+      "Ollama",
+      "FAISS",
+      "LLaVA"
+    ],
+    "fork": false,
+    "featured": false
+  },
+  {
+    "id": "sentence-embedding-with-bert",
+    "url": "https://github.com/shaficse/Sentence-Embedding-with-BERT",
+    "title": {
+      "en": "Learning sentence representations",
+      "ja": "文表現の学習"
+    },
+    "summary": {
+      "en": "A sentence-similarity assignment compares BERT-based representations, including experiments with sentence pairs from SNLI and MNLI.",
+      "ja": "文の類似度を扱う課題でBERTによる文表現を比較した。SNLIとMNLIの文ペアを用いた実験を含む。"
+    },
+    "kind": {
+      "en": "Comparative experiment",
+      "ja": "比較実験"
+    },
+    "domain": {
+      "en": "Natural language processing",
+      "ja": "自然言語処理"
+    },
+    "technologies": [
+      "BERT",
+      "SNLI",
+      "MNLI",
+      "Sentence embeddings"
+    ],
+    "fork": false,
+    "featured": false
+  },
+  {
+    "id": "language-model",
+    "url": "https://github.com/shaficse/Language-Model",
+    "title": {
+      "en": "An LSTM language model",
+      "ja": "LSTM言語モデル"
+    },
+    "summary": {
+      "en": "An LSTM trained on book text predicts subsequent tokens. A Flask interface allows interactive text generation.",
+      "ja": "書籍テキストを用いて次のトークンを予測するLSTMを学習し、Flask上で対話的に文章を生成する実習。"
+    },
+    "kind": {
+      "en": "Educational implementation",
+      "ja": "学習用実装"
+    },
+    "domain": {
+      "en": "Natural language processing",
+      "ja": "自然言語処理"
+    },
+    "technologies": [
+      "PyTorch",
+      "LSTM",
+      "Flask"
+    ],
+    "fork": false,
+    "featured": false
+  },
+  {
+    "id": "debiasing-variational-autoencoder",
+    "url": "https://github.com/shaficse/Debiasing_Variational_Autoencoder",
+    "title": {
+      "en": "Sampling bias in face detection",
+      "ja": "顔検出におけるサンプリングバイアス"
+    },
+    "summary": {
+      "en": "An implementation of a published face-detection exercise uses learned latent features to adapt the sampling distribution during training.",
+      "ja": "顔検出に関する既存の実習をもとに、学習した潜在特徴に応じて訓練データのサンプリング分布を調整する手法を実装した。"
+    },
+    "kind": {
+      "en": "Educational implementation",
+      "ja": "学習用実装"
+    },
+    "domain": {
+      "en": "Computer vision",
+      "ja": "コンピュータビジョン"
+    },
+    "technologies": [
+      "Variational autoencoder",
+      "Adaptive resampling"
+    ],
+    "fork": false,
+    "featured": false
+  },
+  {
+    "id": "cloudplusnetwork",
+    "url": "https://github.com/shaficse/CloudPlusNetwork",
+    "title": {
+      "en": "Serverless web architecture on AWS",
+      "ja": "AWSによるサーバーレスのウェブ構成"
+    },
+    "summary": {
+      "en": "An architecture exercise connects Cognito authentication, API Gateway and Lambda with DynamoDB storage and CloudFront delivery.",
+      "ja": "Cognitoによる認証、API GatewayとLambda、DynamoDBによる保存、CloudFrontでの配信を組み合わせた設計実習。"
+    },
+    "kind": {
+      "en": "Educational implementation",
+      "ja": "学習用実装"
+    },
+    "domain": {
+      "en": "Cloud engineering",
+      "ja": "クラウド技術"
+    },
+    "technologies": [
+      "AWS",
+      "Lambda",
+      "DynamoDB",
+      "Cognito"
+    ],
+    "fork": false,
+    "featured": false
+  },
+  {
+    "id": "salaryprediction",
+    "url": "https://github.com/shaficse/SalaryPrediction",
+    "title": {
+      "en": "Salary regression",
+      "ja": "給与の回帰予測"
+    },
+    "summary": {
+      "en": "A random forest predicts salaries from job attributes. The exercise packages a Flask interface and the model in Docker.",
+      "ja": "職種などの属性から給与を推定するランダムフォレストを学習し、Flaskの画面とモデルをDockerにまとめた実習。"
+    },
+    "kind": {
+      "en": "Educational implementation",
+      "ja": "学習用実装"
+    },
+    "domain": {
+      "en": "Machine learning",
+      "ja": "機械学習"
+    },
+    "technologies": [
+      "Random forest",
+      "Flask",
+      "Docker"
+    ],
+    "fork": false,
+    "featured": false
+  },
+  {
+    "id": "heartdiseaseprediction",
+    "url": "https://github.com/shaficse/HeartDiseasePrediction",
+    "title": {
+      "en": "Heart disease classification",
+      "ja": "心疾患の分類"
+    },
+    "summary": {
+      "en": "An educational group project serves a scikit-learn classification model through Flask. The demonstration has no established clinical validation.",
+      "ja": "scikit-learnの分類モデルをFlaskで試せるようにしたグループ実習。臨床で使うための妥当性は確認されていない。"
+    },
+    "kind": {
+      "en": "Prototype",
+      "ja": "プロトタイプ"
+    },
+    "domain": {
+      "en": "Machine learning",
+      "ja": "機械学習"
+    },
+    "technologies": [
+      "scikit-learn",
+      "Flask",
+      "Classification"
+    ],
+    "fork": false,
+    "featured": false
+  },
+  {
+    "id": "ml-car-pricing-classification",
+    "url": "https://github.com/shaficse/ML-Car-Pricing-Classification",
+    "title": {
+      "en": "Vehicle price bands",
+      "ja": "自動車価格帯の分類"
+    },
+    "summary": {
+      "en": "A classification assignment tracks training runs with MLflow and connects a selected model to a Dash application.",
+      "ja": "学習履歴をMLflowで記録し、選定した自動車価格帯の分類モデルをDashアプリに組み込む実習。"
+    },
+    "kind": {
+      "en": "Educational implementation",
+      "ja": "学習用実装"
+    },
+    "domain": {
+      "en": "Machine learning",
+      "ja": "機械学習"
+    },
+    "technologies": [
+      "MLflow",
+      "Docker",
+      "Dash"
+    ],
+    "fork": false,
+    "featured": false
+  },
+  {
+    "id": "resume-parser",
+    "url": "https://github.com/shaficse/Resume-Parser",
+    "title": {
+      "en": "Extracting information from résumés",
+      "ja": "履歴書からの情報抽出"
+    },
+    "summary": {
+      "en": "A web application extracts skills, education and other fields from an uploaded PDF résumé using spaCy.",
+      "ja": "アップロードしたPDF形式の履歴書からスキルや学歴などをspaCyで抽出するウェブアプリ。"
+    },
+    "kind": {
+      "en": "Implementation",
+      "ja": "実装"
+    },
+    "domain": {
+      "en": "Natural language processing",
+      "ja": "自然言語処理"
+    },
+    "technologies": [
+      "spaCy",
+      "Python",
+      "PDF"
+    ],
+    "fork": false,
+    "featured": false
+  },
+  {
+    "id": "search-engine",
+    "url": "https://github.com/shaficse/Search-Engine",
+    "title": {
+      "en": "Word embeddings for document retrieval",
+      "ja": "単語埋め込みを用いた文書検索"
+    },
+    "summary": {
+      "en": "An information retrieval assignment uses the Reuters-21578 collection to study word representations and query-document similarity.",
+      "ja": "Reuters-21578を用い、単語の表現とクエリ・文書間の類似度を調べた情報検索の実習。"
+    },
+    "kind": {
+      "en": "Educational implementation",
+      "ja": "学習用実装"
+    },
+    "domain": {
+      "en": "Natural language processing",
+      "ja": "自然言語処理"
+    },
+    "technologies": [
+      "Word2Vec",
+      "GloVe",
+      "NLTK",
+      "Reuters-21578"
+    ],
+    "fork": false,
+    "featured": false
+  },
+  {
+    "id": "meme-analysis",
+    "url": "https://github.com/shaficse/Meme_Analysis",
+    "title": {
+      "en": "Classifying image–text memes",
+      "ja": "画像とテキストを含むミームの分類"
+    },
+    "summary": {
+      "en": "The project captions images and uses a Transformer language model to classify potentially offensive memes. Its report describes human review of automatically proposed labels.",
+      "ja": "画像を説明文に変換し、Transformer言語モデルでミームの攻撃性を分類する。自動生成したラベルを人手で確認する手順を報告書にまとめた。"
+    },
+    "kind": {
+      "en": "Research project",
+      "ja": "研究プロジェクト"
+    },
+    "domain": {
+      "en": "Multimodal learning",
+      "ja": "マルチモーダル学習"
+    },
+    "technologies": [
+      "Transformer",
+      "Image captioning",
+      "Multimodal classification"
+    ],
+    "fork": false,
+    "featured": false
+  },
+  {
+    "id": "langgraph-course",
+    "url": "https://github.com/shaficse/langgraph-course",
+    "title": {
+      "en": "LangGraph course materials",
+      "ja": "LangGraphの講座教材"
+    },
+    "summary": {
+      "en": "A fork of emarco177’s LangGraph course, retained as a learning resource. The upstream course covers ReAct, reflection and retrieval workflows.",
+      "ja": "emarco177によるLangGraph講座のフォーク。原著者の教材ではReAct、自己評価、検索を組み合わせたワークフローを扱う。"
+    },
+    "kind": {
+      "en": "Course fork",
+      "ja": "教材のフォーク"
+    },
+    "domain": {
+      "en": "Generative AI",
+      "ja": "生成AI"
+    },
+    "technologies": [
+      "LangGraph",
+      "Course materials"
+    ],
+    "fork": true,
+    "featured": false
+  }
+]
