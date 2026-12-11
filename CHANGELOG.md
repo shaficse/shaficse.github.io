@@ -1,0 +1,13 @@
+# Changelog
+
+## 2026-12-11 · Research portfolio redesign
+
+- Reorganized the English and Japanese portfolios into a research overview, scholarly catalogue, six individual work records, public project catalogue, industry experience, teaching and two CV tracks.
+- Reconciled six scholarly records against their sources. Corrected YoLIP to a conference abstract, classified the POS author copy separately, added the CoAtNet-DeepMoE preprint and removed the unverified Crop Design approval claim.
+- Reviewed 44 public GitHub repositories and 42 available READMEs. Corrected outdated repository links and descriptions, curated 22 projects and selected four for the homepage. Prepared a separate profile README and six pin recommendations.
+- Introduced shared bilingual records, Python templates, page-specific metadata, citation metadata, BibTeX and generated sitemap entries. Replaced the fragile text-substitution translation workflow. The old Japanese build command remains supported.
+- Added distinct HTML and tagged PDF academic CVs and engineering résumés in both languages. Protected the private PDF ignore rule.
+- Replaced external font and icon requests with local presentation, responsive photos and research figures. Added progressive catalogue controls and retained native HTML navigation, skip links and keyboard focus.
+- Added checks for generated content, links, translations, HTML, responsive layout, JavaScript-disabled use, keyboard interaction and PDF freshness. Added a verification-only Actions workflow, deployment notes, screenshots and measured browser results.
+
+The public baseline is commit `656efea`. See [audit](AUDIT.md), [outstanding content decisions](CONTENT_REVIEW.md) and [QA report](docs/qa/README.md).

@@ -1,0 +1,52 @@
+[
+  {
+    "title": {
+      "en": "Language & retrieval",
+      "ja": "自然言語処理・検索"
+    },
+    "items": {
+      "en": "LLMs, RAG, machine translation, summarization, sentiment analysis and information extraction",
+      "ja": "大規模言語モデル、RAG、機械翻訳、要約、感情分析、情報抽出"
+    }
+  },
+  {
+    "title": {
+      "en": "Vision & learning",
+      "ja": "視覚認識・機械学習"
+    },
+    "items": {
+      "en": "OCR, segmentation, object detection, vision-language models, classification, forecasting and anomaly detection",
+      "ja": "文字認識、領域分割、物体検出、視覚言語モデル、分類、予測、異常検知"
+    }
+  },
+  {
+    "title": {
+      "en": "Engineering",
+      "ja": "開発技術"
+    },
+    "items": {
+      "en": "PyTorch, TensorFlow, Hugging Face, LangChain, LangGraph, Dify, FastAPI, Docker, Git, AWS and GCP",
+      "ja": "PyTorch、TensorFlow、Hugging Face、LangChain、LangGraph、Dify、FastAPI、Docker、Git、AWS、GCP"
+    }
+  },
+  {
+    "title": {
+      "en": "Project management",
+      "ja": "プロジェクト管理"
+    },
+    "items": {
+      "en": "Distributed engineering teams, Jira and MS Project",
+      "ja": "分散開発チームの運営、Jira、MS Project"
+    }
+  },
+  {
+    "title": {
+      "en": "Languages",
+      "ja": "使用言語"
+    },
+    "items": {
+      "en": "Bangla (native), English (business), Japanese (conversational)",
+      "ja": "ベンガル語（母語）、英語（ビジネス）、日本語（日常会話）"
+    }
+  }
+]

@@ -1,0 +1,122 @@
+{
+  "portrait-campus": {
+    "fallback": "profile-photo.jpg",
+    "width": 600,
+    "height": 600,
+    "sources": [
+      {
+        "src": "assets/images/portrait-campus-480.webp",
+        "width": 480
+      },
+      {
+        "src": "assets/images/portrait-campus-600.webp",
+        "width": 600
+      }
+    ]
+  },
+  "mmf-gait": {
+    "fallback": "Research-and-Collaboration/MMF-Gait.png",
+    "width": 1378,
+    "height": 1238,
+    "sources": [
+      {
+        "src": "assets/images/mmf-gait-480.webp",
+        "width": 480
+      },
+      {
+        "src": "assets/images/mmf-gait-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "mam-app": {
+    "fallback": "Research-and-Collaboration/Mam-App.png",
+    "width": 1534,
+    "height": 918,
+    "sources": [
+      {
+        "src": "assets/images/mam-app-480.webp",
+        "width": 480
+      },
+      {
+        "src": "assets/images/mam-app-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "yolip": {
+    "fallback": "Research-and-Collaboration/YOLIP.png",
+    "width": 1802,
+    "height": 954,
+    "sources": [
+      {
+        "src": "assets/images/yolip-480.webp",
+        "width": 480
+      },
+      {
+        "src": "assets/images/yolip-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "debris": {
+    "fallback": "Research-and-Collaboration/Debris.png",
+    "width": 1826,
+    "height": 928,
+    "sources": [
+      {
+        "src": "assets/images/debris-480.webp",
+        "width": 480
+      },
+      {
+        "src": "assets/images/debris-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "ait-talk": {
+    "fallback": "photos/AIT-Thailand-August-22.jpg",
+    "width": 2048,
+    "height": 1536,
+    "sources": [
+      {
+        "src": "assets/images/ait-talk-480.webp",
+        "width": 480
+      },
+      {
+        "src": "assets/images/ait-talk-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "brur-talk": {
+    "fallback": "photos/Talk_BRUR_Oct7-2025.jpg",
+    "width": 2048,
+    "height": 1542,
+    "sources": [
+      {
+        "src": "assets/images/brur-talk-480.webp",
+        "width": 480
+      },
+      {
+        "src": "assets/images/brur-talk-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "icatis-talk": {
+    "fallback": "photos/iCST.jpg",
+    "width": 2048,
+    "height": 1536,
+    "sources": [
+      {
+        "src": "assets/images/icatis-talk-480.webp",
+        "width": 480
+      },
+      {
+        "src": "assets/images/icatis-talk-960.webp",
+        "width": 960
+      }
+    ]
+  }
+}

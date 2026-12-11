@@ -1,0 +1,186 @@
+import assert from 'node:assert/strict';
+import { readdir } from 'node:fs/promises';
+import { join } from 'node:path';
+import { createRequire } from 'node:module';
+import { chromium } from 'playwright';
+import { root, serveSite } from '../scripts/qa-site.mjs';
+
+const require = createRequire(import.meta.url);
+const widths = [320, 390, 768, 1024, 1440];
+const pages = (await readdir(root)).filter(name => name.endsWith('.html')).sort();
+const takeScreenshots = process.argv.includes('--screenshots');
+const errors = new Set();
+const site = await serveSite();
+let browser;
+
+async function checkLayout(page, name, width) {
+  await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+  const response = await page.goto(site.url + name);
+  assert.equal(response.status(), 200, name);
+  assert.equal(await page.locator('main h1').count(), 1, name);
+  const layout = await page.evaluate(() => {
+    const clipped = [...document.querySelectorAll('main *')].filter(el => {
+      const box = el.getBoundingClientRect();
+      return box.width && (box.right > innerWidth + 1 || box.left < -1);
+    });
+    return {
+      overflow: document.documentElement.scrollWidth > innerWidth,
+      elements: clipped.slice(0, 5).map(el => el.tagName + '.' + el.className),
+    };
+  });
+  assert.equal(layout.overflow, false, name + ' overflows at ' + width + 'px: ' + layout.elements.join(', '));
+  if (takeScreenshots && name === 'index.html' && [390, 1440].includes(width)) {
+    await page.screenshot({ path: join(root, 'docs', 'qa', 'after-' + width + '.png'), animations: 'disabled' });
+  }
+}
+
+async function axeScan(page, name, width) {
+  await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
+  const violations = await page.evaluate(async () => {
+    const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'];
+    const { violations } = await axe.run(document, { runOnly: { type: 'tag', values: tags } });
+    return violations.map(v => v.id + ' ' + v.nodes.map(node => node.target.join(' ')).join(', '));
+  });
+  if (violations.length) errors.add(name + ' @ ' + width + ': ' + violations.join(' / '));
+}
+
+async function checkCatalog(page, name) {
+  await page.goto(site.url + name);
+  const form = page.locator('form[data-filters]');
+  assert(await form.isVisible(), name + ' controls');
+  const all = await page.locator('[data-entry]').count();
+  assert(all > 1);
+  for (const select of await form.locator('select').all()) {
+    const options = await select.locator('option').allTextContents();
+    assert(options.length > 1);
+    let narrowed = false;
+    for (let i = 1; i < options.length; i++) {
+      await select.selectOption({ index: i });
+      const visible = await page.locator('[data-entry]:visible').count();
+      if (visible > 0 && visible < all) {
+        narrowed = true;
+        break;
+      }
+    }
+    assert(narrowed, name + ' filter ' + await select.getAttribute('name'));
+    await select.selectOption({ index: 0 });
+  }
+  // Pick a real record so the combined facet test always has a valid match.
+  const records = await page.locator('[data-entry]').evaluateAll(entries => entries.map(entry => ({ ...entry.dataset })));
+  const facets = await form.locator('select').evaluateAll(selects => selects.map(select => select.name));
+  for (const field of facets) await form.locator('select[name="' + field + '"]').selectOption(records[0][field]);
+  const expected = records.filter(record => facets.every(key => record[key] === records[0][key])).length;
+  assert.equal(await page.locator('[data-entry]:visible').count(), expected, name + ' combined facets');
+  await form.locator('button[type="reset"]').click();
+  await page.waitForFunction(() => [...document.querySelectorAll('[data-entry]')].every(entry => !entry.hidden));
+  const query = form.locator('input[type="search"]');
+  if (name.startsWith('projects')) {
+    assert.equal(await query.count(), 1);
+    await query.fill('zznonexistentzz');
+    assert.equal(await page.locator('[data-entry]:visible').count(), 0);
+    assert(await page.locator('[data-empty]').isVisible());
+    await query.fill('Ollama');
+    const count = await page.locator('[data-entry]:visible').count();
+    assert(count > 0 && count < all, name + ' search');
+    await query.fill('');
+  }
+  assert.equal(await page.locator('[data-entry]:visible').count(), all, name + ' reset');
+}
+
+async function checkLanguage(page, name) {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(site.url + name);
+  const section = page.locator('main section[id]').first();
+  const id = await (await section.count() ? section : page.locator('main[id]')).getAttribute('id');
+  await page.goto(site.url + name + '#' + id);
+  const alternate = page.locator('a.lang-link').filter({ visible: true }).first();
+  await alternate.click();
+  assert(new URL(page.url()).pathname.endsWith(name === 'index.html' ? '/jp.html' : '-ja.html'));
+  assert.equal(new URL(page.url()).hash, '#' + id);
+  assert.equal(await page.locator('html').getAttribute('lang'), 'ja');
+}
+
+async function checkKeyboard(page) {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(site.url);
+  await page.keyboard.press('Tab');
+  const first = page.locator(':focus');
+  assert((await first.getAttribute('href'))?.startsWith('#'), 'First Tab should reach the skip link.');
+  await page.keyboard.press('Enter');
+  assert(await page.locator('main').evaluate(el => el.contains(document.activeElement)), 'Skip must move focus to main.');
+  const toggle = page.locator('.menu-toggle');
+  await toggle.focus();
+  await page.keyboard.press('Space');
+  assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+  await page.keyboard.press('Tab');
+  assert(await page.locator('#primary-nav').evaluate(el => el.contains(document.activeElement)));
+  await page.keyboard.press('Escape');
+  assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+  assert(await toggle.evaluate(el => el === document.activeElement));
+}
+
+async function checkNoScript(browser) {
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 320, height: 800 } });
+  try {
+    const page = await context.newPage();
+    for (const route of ['index.html', 'jp.html', 'projects.html', 'publications-ja.html']) {
+      await page.goto(site.url + route);
+      assert(await page.locator('main h1').isVisible());
+      assert(await page.locator('#primary-nav a').first().isVisible(), route + ' static nav');
+      const controls = page.locator('form[data-filters]');
+      if (await controls.count()) {
+        assert.equal(await controls.isVisible(), false, 'Inactive filter controls should be hidden');
+        assert.equal(await page.locator('[data-entry]:visible').count(), await page.locator('[data-entry]').count());
+      }
+      const lang = await page.locator('html').getAttribute('lang');
+      await page.locator('.lang-link:visible').first().click();
+      assert.equal(await page.locator('html').getAttribute('lang'), lang === 'en' ? 'ja' : 'en');
+      const english = route.replace('-ja', '');
+      const expected = lang === 'en' ? (route === 'index.html' ? 'jp.html' : route.replace('.html', '-ja.html')) : (route === 'jp.html' ? 'index.html' : english);
+      assert.equal(new URL(page.url()).pathname, '/' + expected);
+    }
+  } finally {
+    await context.close();
+  }
+}
+
+try {
+  browser = await chromium.launch();
+  const page = await browser.newPage();
+  page.on('pageerror', error => errors.add(error.message));
+  page.on('console', msg => { if (msg.type() === 'error') errors.add(msg.text()); });
+  page.on('response', response => {
+    if (response.status() >= 400 && response.url().startsWith(site.url)) errors.add(response.status() + ' ' + response.url());
+  });
+  let scans = 0;
+  for (const width of widths) {
+    for (const name of pages) {
+      await checkLayout(page, name, width);
+      if ([390, 1440].includes(width)) {
+        await axeScan(page, name, width);
+        scans++;
+      }
+    }
+  }
+  for (const name of ['publications.html', 'publications-ja.html', 'projects.html', 'projects-ja.html']) {
+    await checkCatalog(page, name);
+  }
+  for (const name of ['index.html', 'publications.html', 'projects.html']) await checkLanguage(page, name);
+  for (const stem of ['cv', 'cv-ja', 'resume', 'resume-ja']) {
+    await page.goto(site.url + stem + '.html');
+    const pdf = page.locator('a[href="' + stem + '.pdf"]').first();
+    assert(await pdf.isVisible(), stem + ' PDF link');
+    const response = await page.request.get(new URL(await pdf.getAttribute('href'), page.url()).href);
+    assert.equal(response.status(), 200);
+    assert.equal(response.headers()['content-type'], 'application/pdf');
+    assert.equal((await response.body()).subarray(0, 5).toString(), '%PDF-');
+  }
+  await checkKeyboard(page);
+  await checkNoScript(browser);
+  assert.deepEqual([...errors], [], 'Console, response or automated accessibility failures');
+  console.log(pages.length + ' routes passed at ' + widths.join(', ') + 'px; ' + scans + ' axe scans passed.');
+  console.log('Bilingual filters, searches, language links, keyboard menu and no-script checks passed.');
+} finally {
+  await browser?.close();
+  await site.close();
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "degree": {
+      "en": "M.Eng. in Data Science & AI",
+      "ja": "工学修士（データサイエンス・AI）"
+    },
+    "institution": {
+      "en": "Asian Institute of Technology, Thailand",
+      "ja": "アジア工科大学（タイ）"
+    },
+    "thesis": "A multi-modal framework for context-aware plant disease classification and segmentation integrating visual and textual features",
+    "award": {
+      "en": "Best Thesis Award",
+      "ja": "最優秀学位論文賞"
+    }
+  },
+  {
+    "degree": {
+      "en": "B.Sc. in Computer Science & Engineering",
+      "ja": "理学士（コンピュータ科学・工学）"
+    },
+    "institution": {
+      "en": "Begum Rokeya University, Bangladesh",
+      "ja": "ベグム・ロケヤ大学（バングラデシュ）"
+    },
+    "thesis": "A Language-Independent Deep Parts-of-Speech Tagger"
+  }
+]

@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- Generated with scripts/build.py -->
+<html lang="$lang">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title</title>
+<meta name="description" content="$description">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="canonical" href="$canonical">
+<link rel="alternate" hreflang="en" href="$english">
+<link rel="alternate" hreflang="ja" href="$japanese">
+<link rel="alternate" hreflang="x-default" href="$english">
+<meta property="og:type" content="$ogtype">
+<meta property="og:title" content="$title">
+<meta property="og:description" content="$description">
+<meta property="og:url" content="$canonical">
+<meta property="og:locale" content="$locale">
+<meta property="og:image" content="$share_image">
+<meta property="og:image:alt" content="$image_alt">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="$title">
+<meta name="twitter:description" content="$description">
+<meta name="twitter:image" content="$share_image">
+$metadata
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body class="$pageclass">
+<a class="skip" href="#main-content">$skip</a>
+<header class="masthead"><div class="wrap mast">
+<a href="$home" class="brand"><span class="monogram" aria-hidden="true">SD</span><span>$name</span></a>
+<button class="menu-toggle" hidden aria-controls="primary-nav" aria-expanded="false">$menu</button>
+<nav id="primary-nav" aria-label="$navlabel">$nav</nav>
+<div class="mast-tools">$langlink $cvlink</div>
+</div></header>
+<main id="main-content" tabindex="-1">$content</main>
+<footer class="sitefoot"><div class="wrap foot"><div><strong>$name</strong><span>$identity</span></div><div class="footlinks">$footerlinks</div></div></footer>
+</body>
+</html>

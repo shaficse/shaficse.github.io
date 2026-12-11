@@ -14,3 +14,11 @@ Thumbs.db
 # IDE
 .vscode/
 .idea/
+
+# Local QA dependencies
+node_modules/
+
+# Reviewed public CV exports
+!cv-ja.pdf
+!resume.pdf
+!resume-ja.pdf

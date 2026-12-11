@@ -1,87 +1,75 @@
-# Md Shafi Ud Doula
+# Md Shafi Ud Doula · AI Engineer & Researcher
 
-**Senior AI R&D Engineer** at Deloitte Tohmatsu LLC, Tokyo, Japan 🇯🇵
+A static English and Japanese portfolio of vision-language research, academic publications, teaching and enterprise AI engineering. The site serves checked-in HTML, CSS, JavaScript, images and PDFs directly from the repository root.
 
-🌐 **[Visit Shafi’s Website →](https://shaficse.github.io/)**
+## Preview
 
----
-
-## 🧑‍💻 About Shafi
-
-- 🔬 8+ years of experience in **Document Intelligence, GenAI, NLP, Computer Vision & Vision-Language Models**
-- 🎓 **M.Eng. in Data Science & AI** — Asian Institute of Technology, Thailand (🏆 Best Thesis Award)
-- 🎓 **B.Sc. in Computer Science & Engineering** — Begum Rokeya University, Bangladesh
-- 🏆 **Best Employee Award 2024** (Culture & Inclusion) — Deloitte
-- 📝 Open-source contributor to **Bangla Treebank** (Universal Dependencies)
-
-## 🔭 Current Roles
-
-- **Senior AI R&D Engineer** @ Deloitte Tohmatsu LLC (2023–Present)
-- **Guest Lecturer** @ Dept. of CSE, Begum Rokeya University
-- **Researcher** @ Smart Data Lab, Asian Institute of Technology
-
-## 🛠️ Tech Stack
-
-![Python](https://img.shields.io/badge/-Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![PyTorch](https://img.shields.io/badge/-PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
-![TensorFlow](https://img.shields.io/badge/-TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white)
-![HuggingFace](https://img.shields.io/badge/-HuggingFace-FFD21E?style=flat-square&logo=huggingface&logoColor=black)
-![LangChain](https://img.shields.io/badge/-LangChain-1C3C3C?style=flat-square&logo=langchain&logoColor=white)
-![Docker](https://img.shields.io/badge/-Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![AWS](https://img.shields.io/badge/-AWS-232F3E?style=flat-square&logo=amazonaws&logoColor=white)
-![GCP](https://img.shields.io/badge/-GCP-4285F4?style=flat-square&logo=googlecloud&logoColor=white)
-
-## � Areas of Expertise
-
-`GenAI` `LLMs` `RAG` `Agentic AI` `NLP` `Computer Vision` `OCR/ICR` `Vision-Language Models` `Document AI` `Cloud (AWS/GCP)`
-
-## 📫 Connect with Shafi
-
-[![Website](https://img.shields.io/badge/-Website-6366f1?style=for-the-badge&logo=googlechrome&logoColor=white)](https://shaficse.github.io/)
-[![LinkedIn](https://img.shields.io/badge/-LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/shafi-doula-157063150)
-[![ORCID](https://img.shields.io/badge/-ORCID-A6CE39?style=for-the-badge&logo=orcid&logoColor=white)](https://orcid.org/0009-0007-6948-7768)
-[![Email](https://img.shields.io/badge/-Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:mdshafiud.doula@alumni.ait.asia)
-
----
-
-⭐ **[View Shafi’s full portfolio →](https://shaficse.github.io/)**
-
-
-## Website development
-
-This is a static portfolio hosted at **https://shaficse.github.io/**. It needs no build step.
+From this checkout, use Python 3.9 or later.
 
 ```sh
+python3 scripts/build.py
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open http://127.0.0.1:8000. Edit `index.html` for portfolio content, `style.css` for layout, and `script.js` for navigation and project search. `style-elegant.css` is an unused legacy stylesheet.
+Open [the local portfolio](http://127.0.0.1:8000/). The Japanese homepage is `jp.html`. Stop the preview with Ctrl+C. The published site loads its core content, navigation, research figures and CV links with JavaScript disabled.
 
-- Keep project/research counts in the About section aligned with the entries shown. Research works include preprints and pending work; preserve their explicit status labels.
-- The public CV is `cv.html`, with a downloadable `cv.pdf`. Update both when changing career details. To regenerate the PDF, open `cv.html` in Chrome, print to PDF using A4 with approximately 16 mm margins, and disable browser headers and footers. The original private PDF remains ignored.
-- `favicon.svg`, social-sharing metadata, and ProfilePage/Person structured data provide site identity. `robots.txt` and `sitemap.xml` support crawling; they do not guarantee indexing or rankings.
-- If the public domain changes, update canonical URLs, Open Graph/Twitter image URLs, structured data, the CV, `sitemap.xml`, `robots.txt`, and the home link in `404.html` together.
-- All content and navigation remain available without JavaScript. Search and filters are progressively enabled. The menu supports keyboard use and Escape; motion follows the visitor’s preference.
+## Content and templates
 
-### Deployment and version checkpoint
+| Source | Edit here for |
+| --- | --- |
+| `src/data/profile.json`, `education.json`, `experience.json` | Identity, research vision, contacts, degrees, awards, work and lab history |
+| `src/data/papers.json` | Original published titles, ordered authors, status, venue, date, case-study sections, references and citation fields |
+| `src/data/projects.json`, `industry.json`, `skills.json` | Public repository catalogue, featured selections, industrial work and professional skills |
+| `src/data/talks.json`, `news.json` | Teaching events and announcements referring to dated talks or publication records |
+| `src/templates/` | Shared page shell, homepage composition, academic CV and engineering résumé structure |
+| `scripts/render.py`, `pages.py`, `ui.py` | Components, page layouts and bilingual interface copy |
+| `style.css`, `script.js` | Screen and print presentation, progressive filtering, mobile navigation and language switching |
+| `assets/images/index.json`, `scripts/build_images.py` | Image sources, intrinsic dimensions and WebP variants generated from the original photos and figures |
 
-`v1.8-before-professional-refresh` marks commit `7d27fce`, the version before this refresh. Inspect it with `git show v1.8-before-professional-refresh:index.html` or create a separate checkout with `git worktree add ../website-before-refresh v1.8-before-professional-refresh`.
+Use paired `en` and `ja` values for descriptive content. Keep stable IDs, author order and original paper titles. Record provenance and any uncertainty in the [evidence notes](docs/publication-evidence.md) and [content review](CONTENT_REVIEW.md). Missing locale values fail the build. `python3 scripts/build_japanese.py` is a compatibility entry point that regenerates both editions.
 
-The configured remote is `shafi-collab/shafi`, while the verified public website is `shaficse.github.io`. Confirm the publishing repository and GitHub Pages source before deploying. Local changes and the checkpoint tag do not update the live site until published.
+New publications generate both detail pages, citation metadata and sitemap entries. The catalogue groups by the recorded type. Add a new status label to both locales and the explicit type list when introducing a new type, with approval for any nonpublic editorial status. Set the ordered homepage selection in `profile.json` under `selectedPapers`. Mark individual public projects with `featured` for the homepage. Future research and doctoral updates can be added to profile, roles or news once confirmed. A general news entry accepts a bilingual `title`, ISO `date` and internal `page` key. Keep original photographs and diagrams with their license or attribution information.
 
-### Verification
+The build uses the Python standard library. A small static generator provides shared records and repeatable HTML across both languages. Prebuilt pages also work with the existing root-based GitHub Pages configuration. Browser tooling is development-only. Pillow is optional for rebuilding image derivatives. System fonts keep rendering independent of external font services. The visual system has one light palette and print styles.
 
-The refresh was checked in Chrome at widths of 320, 390, 768, 1024, and 1440 pixels. Browser checks covered project categories and search, empty results, mobile menu state, Escape/focus behavior, anchor targets, local assets, reduced motion, and JavaScript-disabled navigation. Axe scans at desktop and mobile sizes reported no WCAG 2.0/2.1 A/AA violations; automated scans do not replace a complete manual accessibility review.
+## CVs
 
+| Document | English | Japanese |
+| --- | --- | --- |
+| Academic CV | [HTML](cv.html) · [PDF](cv.pdf) | [HTML](cv-ja.html) · [PDF](cv-ja.pdf) |
+| Engineering résumé | [HTML](resume.html) · [PDF](resume.pdf) | [HTML](resume-ja.html) · [PDF](resume-ja.pdf) |
 
-### English and Japanese
+After updating data, templates or print styles, build both editions, run `npm run pdf` and inspect the four exports. Commit the resulting PDFs and the checksum manifest together. A stale HTML, CSS, exporter or PDF fails `npm run pdf:check`. The Git ignore exceptions cover the four named public exports.
 
-The header provides EN / JP links on desktop and mobile. English is `index.html`; Japanese is `jp.html` (`lang="ja"`). Both pages work without JavaScript, and the shared script preserves the current section when switching languages. The CV is currently provided in English and is labeled accordingly on the Japanese page. Published paper titles retain their original English wording.
+## Verification
 
-After editing English content or Japanese translations, rebuild the Japanese page:
+Install Node.js 24.8+ and run the following from the repository root.
 
 ```sh
-python3 scripts/build_japanese.py
+npm ci
+npx playwright install chromium
+python3 scripts/build.py --check
+python3 -m unittest discover -s tests
+python3 tests/check_site.py --external
+npm run test:html
+npm run pdf:check
+npm run test:browser
+npm run lighthouse
 ```
 
-`translations/ja.json` contains translations of visible text, metadata, and accessibility labels, plus the Japanese About paragraph. Update its English keys when changing source wording. Do not edit generated `jp.html` directly. Language-specific search counts and menu labels are in `script.js`.
+The Python checks validate local paths and fragments, translation pairs, metadata, image variants, PDF links and sitemap coverage. External checking uses curl and reports blocked or inconclusive responses separately from confirmed missing URLs. The browser suite exercises five widths, keyboard interaction, filters, language switching, downloads and no-script behavior. The pull-request workflow repeats the checks on Ubuntu with read-only repository access. Local scores, limitations and before/after screenshots are in the [QA report](docs/qa/README.md).
+
+## Publishing and rollback
+
+The confirmed publishing repository is [shaficse/shaficse.github.io](https://github.com/shaficse/shaficse.github.io). GitHub Pages publishes **main at the repository root**. The checkout's configured `origin` points to **shafi-collab/shafi**. The two repositories shared baseline commit `656efea` at the time of the audit. The redesign is local to `feature/research-portfolio`. A merge to the publishing repository's main branch triggers its existing Pages build.
+
+1. Review the [content questions](CONTENT_REVIEW.md), four CVs, screenshots and the [proposed GitHub profile README](docs/github-profile-proposal.md). The profile proposal is a separate review artifact.
+2. After owner approval to submit the redesign, use a fresh checkout of the publishing repository, compare its current main with the baseline, transfer the reviewed local commits onto a feature branch and open a pull request targeting that repository. Preserve any independent upstream changes.
+3. Review the verification workflow and patch, including generated pages and public PDFs. Obtain production approval before merging. The repository's Pages build then serves the checked-in root. Verify the live homepages, a research record and each PDF.
+4. For an approved rollback, revert the redesign merge in the publishing repository using a reviewed change. The original pages and assets remain recoverable at the baseline commit.
+
+The redesign adds a verification workflow. Publishing continues to use the existing Pages configuration. The remote review and API evidence are recorded in [GitHub evidence](docs/github-evidence.md).
+
+## Review files
+
+[Pre-implementation audit](AUDIT.md) · [Change history](CHANGELOG.md) · [Publication evidence](docs/publication-evidence.md) · [Profile proposal](docs/github-profile-proposal.md) · [Quality report](docs/qa/README.md)

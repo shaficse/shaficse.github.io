@@ -1,0 +1,68 @@
+[
+  {
+    "title": {
+      "en": "Multilingual document intelligence",
+      "ja": "多言語文書理解"
+    },
+    "summary": {
+      "en": "Japanese and English scans vary in layout and character form. Object detection and layout analysis locate fields for OCR, character recognition and named entity extraction.",
+      "ja": "書式や文字の形が異なる日本語・英語のスキャン文書を対象に、物体検出とレイアウト解析で項目を特定し、文字認識と固有表現抽出を行います。"
+    },
+    "tech": "OCR · ICR · NER"
+  },
+  {
+    "title": {
+      "en": "Payment automation",
+      "ja": "決済業務の自動化"
+    },
+    "summary": {
+      "en": "Extract invoice fields, normalize values and route exceptions for review before handing validated data to payment workflows.",
+      "ja": "請求書から項目を抽出し、値を正規化します。例外を確認工程に振り分け、検証済みのデータを決済業務に渡します。"
+    },
+    "tech": "RPA · ERP"
+  },
+  {
+    "title": {
+      "en": "Legal document intelligence",
+      "ja": "法務文書の理解"
+    },
+    "summary": {
+      "en": "Identify clauses and obligations in contracts, then link potential risks to supporting passages for review.",
+      "ja": "契約書の条項と義務を特定し、リスクの候補と根拠となる記述を対応付けてレビューを支援します。"
+    },
+    "tech": "LLM · NLP"
+  },
+  {
+    "title": {
+      "en": "Healthcare document retrieval",
+      "ja": "医療関連文書の検索"
+    },
+    "summary": {
+      "en": "Retrieve passages from policy and clinical documents to ground answers to document questions. This work concerns information retrieval and document review.",
+      "ja": "規程や臨床関連文書から質問の根拠となる箇所を検索し、文書の照会やレビューを支援します。"
+    },
+    "tech": "RAG"
+  },
+  {
+    "title": {
+      "en": "Inference and runtime optimization",
+      "ja": "推論処理の最適化"
+    },
+    "summary": {
+      "en": "Tune batching, numeric precision and input/output operations in document pipelines to reduce inference overhead.",
+      "ja": "文書処理でバッチサイズ、数値精度、入出力を調整し、推論時の処理負荷を抑えます。"
+    },
+    "tech": "Batching · Mixed precision"
+  },
+  {
+    "title": {
+      "en": "Enterprise generative AI",
+      "ja": "企業向け生成AI"
+    },
+    "summary": {
+      "en": "Integrate agent tools and connectors into low-code applications, with shared prompt management and controls on generated responses.",
+      "ja": "エージェントのツールとコネクターをローコードアプリに統合し、プロンプトの一元管理と生成結果の制御を行います。"
+    },
+    "tech": "Low-code · Agent tools"
+  }
+]

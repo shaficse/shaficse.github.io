@@ -1,0 +1,346 @@
+[
+  {
+    "id": "coatnet-deepmoe",
+    "title": "CoAtNet-DeepMoE: A Convolution-Attention Hybrid with DeepSeek Mixture-of-Experts for Parameter-Efficient Tomato Disease Classification",
+    "authors": [
+      "Md Nadim Mahamood",
+      "Md Arif Shahriar",
+      "Md Shafi Ud Doula",
+      "Kamrul Hasan"
+    ],
+    "year": 2026,
+    "date": "2026-09-16",
+    "type": "preprint",
+    "venue": "arXiv:2609.18038",
+    "domain": {
+      "en": "Plant phenotyping",
+      "ja": "植物の表現型解析"
+    },
+    "doi": "10.48550/arXiv.2609.18038",
+    "url": "https://arxiv.org/abs/2609.18038",
+    "summary": {
+      "en": "How small can a tomato leaf classifier be? This preprint compares a mixture-of-experts model with convolutional and transformer baselines, measuring recognition quality and inference cost.",
+      "ja": "トマトの葉の病害を識別するモデルをどこまで小型化できるかを検討した。専門家混合モデルを畳み込みモデルやTransformerと比較し、分類性能と推論コストを評価している。"
+    },
+    "sections": {
+      "approach": {
+        "en": "Convolutional blocks extract local patterns. Relative attention captures wider spatial relationships, and a mixture of experts processes the resulting features.",
+        "ja": "畳み込み層で局所的な模様を捉え、相対位置を考慮した注意機構でより広い範囲の特徴を抽出する。得られた特徴を複数のエキスパートで処理する。"
+      },
+      "dataset": {
+        "en": "The experiments use two public tomato leaf image collections with the same ten classes, one balanced Kaggle set and one imbalanced PlantVillage set.",
+        "ja": "同じ10クラスを持つ公開トマト葉画像を使用した。Kaggleのデータでは各クラスの画像数が均等で、PlantVillageのデータでは偏りがある。"
+      },
+      "evaluation": {
+        "en": "The study tests within each collection and across collections in both directions. A separate experiment compares parameter count, compute and per-image latency on the same hardware.",
+        "ja": "各データセット内での評価に加え、一方で学習したモデルを他方で評価した。また、同一のハードウェアでパラメータ数、計算量、画像1枚当たりの推論時間を比較した。"
+      },
+      "results": {
+        "en": "The authors report 2.47 million parameters and within-dataset accuracies of 99.80% on Kaggle and 99.83% on PlantVillage. These figures describe the preprint’s benchmark experiments.",
+        "ja": "著者らの報告では、パラメータ数は247万で、各データセット内の正解率はKaggleで99.80%、PlantVillageで99.83%だった。いずれもプレプリントに記載されたベンチマーク実験の値である。"
+      }
+    },
+    "citation": {
+      "eprint": "2609.18038",
+      "archivePrefix": "arXiv",
+      "primaryClass": "cs.CV"
+    },
+    "repository": "https://github.com/nadimbrur/CoAt-MoE",
+    "code_availability": {
+      "en": "The authors link a public project repository. At the time of review it contained the project README only.",
+      "ja": "著者が公開したプロジェクトのリポジトリには、確認時点ではREADMEのみが掲載されていました。"
+    },
+    "related": [
+      "mam-app"
+    ]
+  },
+  {
+    "id": "mam-app",
+    "title": "Mam-App: A Novel Parameter-Efficient Mamba Model for Apple Leaf Disease Classification",
+    "authors": [
+      "Md Nadim Mahamood",
+      "Md Imran Hasan",
+      "Md Rasheduzzaman",
+      "Ausrukona Ray",
+      "Md Shafi Ud Doula",
+      "Kamrul Hasan"
+    ],
+    "year": 2026,
+    "date": "2026-01-29",
+    "type": "preprint",
+    "venue": "arXiv:2601.21307",
+    "domain": {
+      "en": "Plant phenotyping",
+      "ja": "植物の表現型解析"
+    },
+    "doi": "10.48550/arXiv.2601.21307",
+    "url": "https://arxiv.org/abs/2601.21307",
+    "image": "Research-and-Collaboration/Mam-App.png",
+    "alt": {
+      "en": "A leaf image passes through a convolutional stem, five VisionMamba blocks and pooling before classification.",
+      "ja": "葉の画像を畳み込み層と5段のVisionMambaブロックに通し、プーリングを経て分類する構成図。"
+    },
+    "summary": {
+      "en": "A compact state-space model classifies apple leaf images. Experiments on corn and potato leaves examine how the same architecture behaves across three crops.",
+      "ja": "小規模な状態空間モデルでリンゴの葉の病害を分類した。トウモロコシとジャガイモでも実験し、同じ構成が異なる作物でどのように機能するかを調べた。"
+    },
+    "sections": {
+      "problem": {
+        "en": "Large image classifiers can be difficult to run on devices with limited memory. This study asks how much predictive information a small network can retain from a leaf photograph.",
+        "ja": "メモリの小さい端末では大型の画像分類モデルを動かしにくい。葉の写真から病害を識別するために必要な情報を、小さなモデルでどれだけ捉えられるかを調べた。"
+      },
+      "approach": {
+        "en": "Convolutions encode texture and spots. Five VisionMamba blocks combine information across the image before pooling and classification. The authors also tested the features with random forest and XGBoost classifiers.",
+        "ja": "畳み込み層で葉の質感や斑点を捉え、5段のVisionMambaで画像全体の情報を統合してからプーリングと分類を行う。抽出した特徴をランダムフォレストとXGBoostでも評価した。"
+      },
+      "dataset": {
+        "en": "The PlantVillage apple subset contains 3,171 photographs of healthy leaves and three disease classes. The corn and potato subsets supply additional four-class and three-class tasks.",
+        "ja": "PlantVillageのリンゴのサブセットには、健全な葉と3種類の病害を写した計3,171枚が含まれる。追加の実験ではトウモロコシを4クラス、ジャガイモを3クラスに分類した。"
+      },
+      "evaluation": {
+        "en": "The authors held out 479 apple images for testing and measured accuracy, precision, recall and F1. They compared the classification scores alongside the number of model parameters.",
+        "ja": "リンゴの画像479枚をテスト用に取り分け、正解率、適合率、再現率、F1スコアを測定した。分類性能と併せてモデルのパラメータ数も比較した。"
+      },
+      "results": {
+        "en": "On the apple test set, the preprint reports 99.58% accuracy and a 99.22% F1 score with about 51,000 parameters.",
+        "ja": "プレプリントによると、約5万1千のパラメータで、リンゴのテストデータに対する正解率は99.58%、F1スコアは99.22%だった。"
+      },
+      "limitations": {
+        "en": "PlantVillage images were collected under controlled conditions. The authors identify changing outdoor light, complex backgrounds and field testing as open questions.",
+        "ja": "PlantVillageの画像は管理された環境で撮影されている。屋外の照明変化や複雑な背景の影響、実際の圃場での評価は今後の課題である。"
+      }
+    },
+    "citation": {
+      "eprint": "2601.21307",
+      "archivePrefix": "arXiv",
+      "primaryClass": "cs.CV"
+    },
+    "related": [
+      "coatnet-deepmoe"
+    ]
+  },
+  {
+    "id": "yolip",
+    "title": "YOLIP: Revolutionizing Flood Detection and Response in Bangladesh Using Zero-Shot Learning with YOLO and CLIP",
+    "authors": [
+      "Md Shafi Ud Doula",
+      "Kamrul Hasan Rony",
+      "Md Ashraful Alam"
+    ],
+    "year": 2025,
+    "date": "2025-12-13",
+    "type": "abstract",
+    "venue": "4th International Conference on Japan–Bangladesh Research and Practice (JBRP 2025)",
+    "domain": {
+      "en": "Vision-language models",
+      "ja": "視覚言語モデル"
+    },
+    "url": "https://www.dropbox.com/scl/fi/w03jnnmrg6uv0r3grv4pf/Final-JBRP2025-Proceedings_20251213_V7.pdf?rlkey=4mbe5j9ske06rzm3bvzz0crcd&dl=0",
+    "image": "Research-and-Collaboration/YOLIP.png",
+    "alt": {
+      "en": "Lab slide showing a flood video frame, its scene description and the priority score returned by YoLIP.",
+      "ja": "洪水の映像フレームと、YoLIPによる場面の説明・優先度を示した研究室のスライド。"
+    },
+    "summary": {
+      "en": "Which flood images should a reviewer inspect first? This conference abstract describes a zero-shot approach to prioritizing scenes from Bangladesh.",
+      "ja": "多数の洪水画像のうち、どれを先に確認すべきか。バングラデシュの洪水を対象に、ゼロショットで場面の優先度を推定する手法を報告した学会要旨。"
+    },
+    "sections": {
+      "approach": {
+        "en": "YOLOv7 locates objects in a frame. CLIP scores the frame and detected objects against flood-related prompts. Weighted scores place the scene in one of three priority levels.",
+        "ja": "YOLOv7でフレーム内の物体を検出し、CLIPで画像全体と各物体を洪水に関するプロンプトと照合する。重み付きスコアに基づいて場面を3段階の優先度に分類する。"
+      },
+      "dataset": {
+        "en": "The abstract describes imagery from floods in Bangladesh and more than 100 prompts covering scenes such as urban flooding and rescue operations.",
+        "ja": "要旨によると、バングラデシュの洪水画像を使い、市街地の浸水や救助活動などの場面を表す100種類以上のプロンプトを用意した。"
+      },
+      "results": {
+        "en": "The authors report 92% precision for flood-relevant object detection. The abstract does not give a separate measure of scene-ranking accuracy.",
+        "ja": "洪水に関連する物体の検出について、適合率92%と報告している。場面の優先順位付けに対する精度は、要旨には記載されていない。"
+      },
+      "contributions": {
+        "en": "Shafi is first author of the abstract. The program identifies coauthor Md Ashraful Alam as the presenter in Kawasaki.",
+        "ja": "Shafiは要旨の筆頭著者で、川崎での発表は共著者のMd Ashraful Alamが担当した。"
+      }
+    },
+    "citation": {
+      "pages": "25",
+      "note": "Conference abstract"
+    },
+    "related": [
+      "floating-debris"
+    ]
+  },
+  {
+    "id": "floating-debris",
+    "title": "A vision-language approach for detecting and classifying floating debris on aquatic surfaces",
+    "authors": [
+      "Md Shafi Ud Doula",
+      "Kamrul Hasan",
+      "Chutiporn Anutariya",
+      "Md Ashraful Alam"
+    ],
+    "year": 2025,
+    "date": "2025-08-01",
+    "type": "conference",
+    "venue": "Eighth International Conference on Machine Vision and Applications (ICMVA 2025)",
+    "domain": {
+      "en": "Vision-language models",
+      "ja": "視覚言語モデル"
+    },
+    "doi": "10.1117/12.3078506",
+    "url": "https://www.spiedigitallibrary.org/conference-proceedings-of-spie/13734/3078506/A-vision-language-approach-for-detecting-and-classifying-floating-debris/10.1117/12.3078506.full",
+    "image": "Research-and-Collaboration/Debris.png",
+    "alt": {
+      "en": "Conference slide showing a YOLOv7 detector and CLIP text and image encoders feeding a combined classifier.",
+      "ja": "YOLOv7の検出器とCLIPのテキスト・画像エンコーダーの出力を組み合わせる構成を示した発表スライド。"
+    },
+    "summary": {
+      "en": "A detector trained on familiar waste categories meets debris it has never seen. This first-author paper uses text prompts to extend recognition to additional objects on the water.",
+      "ja": "既知のごみで学習した検出器は、水面に浮かぶ未知の物体をどう識別できるか。筆頭著者として、テキストプロンプトによって識別対象を広げる手法を検討した。"
+    },
+    "sections": {
+      "problem": {
+        "en": "Monitoring water pollution requires finding debris and identifying what it is made of. A detector trained with a fixed set of labels has limited coverage when different objects appear.",
+        "ja": "水質汚染の監視には、ごみの位置と種類の特定が必要になる。決められたラベルだけで学習した検出器では、新たな種類のごみに対応しにくい。"
+      },
+      "approach": {
+        "en": "YOLOv7 detects familiar material categories. CLIP compares visual features with descriptions of candidate objects, and a learned weight balances the two predictions.",
+        "ja": "YOLOv7が既知の材質を検出し、CLIPが画像の特徴と物体候補を表すテキストを照合する。二つの予測を、学習した重みで統合する。"
+      },
+      "dataset": {
+        "en": "The study uses the Ocean Waste dataset for classes including plastic, glass and metal. The paper also examines bottles and aluminum cans as unseen object categories.",
+        "ja": "Ocean Wasteデータセットを使い、プラスチック、ガラス、金属などを対象とした。ボトルやアルミ缶は、学習時に扱わなかった物体の例として調べている。"
+      },
+      "evaluation": {
+        "en": "The authors evaluated precision on familiar classes and tested prompt-based classification on unseen examples. The published abstract reports successful recognition in both settings.",
+        "ja": "既知クラスについて適合率を評価し、未見の物体ではプロンプトを使った分類を試した。公表された要旨では、どちらの条件でも識別できたと報告している。"
+      },
+      "contributions": {
+        "en": "The paper links a supervised detector to a zero-shot classifier so that additional object names can be tested through language. Shafi is the first of four authors.",
+        "ja": "教師ありの検出器とゼロショット分類器を接続し、新たな物体名をテキストで指定して識別を試せるようにした。Shafiは共著者4名のうち筆頭著者である。"
+      }
+    },
+    "citation": {
+      "volume": "13734",
+      "publisher": "SPIE",
+      "eid": "137340E"
+    },
+    "related": [
+      "yolip"
+    ]
+  },
+  {
+    "id": "mmf-gait",
+    "title": "MMF-Gait: A Multi-Model Fusion-Enhanced Gait Recognition Framework Integrating Convolutional and Attention Networks",
+    "authors": [
+      "Kamrul Hasan",
+      "Khandokar Alisha Tuhin",
+      "Md Rasul Islam Bapary",
+      "Md Shafi Ud Doula",
+      "Md Ashraful Alam",
+      "Md Atiqur Rahman Ahad",
+      "Md. Zasim Uddin"
+    ],
+    "year": 2025,
+    "date": "2025-07-19",
+    "type": "journal",
+    "venue": "Symmetry",
+    "domain": {
+      "en": "Gait recognition",
+      "ja": "歩容認識"
+    },
+    "doi": "10.3390/sym17071155",
+    "url": "https://www.mdpi.com/2073-8994/17/7/1155",
+    "image": "Research-and-Collaboration/MMF-Gait.png",
+    "alt": {
+      "en": "Gait silhouettes enter five networks whose outputs are combined by voting, feature addition or hybrid fusion.",
+      "ja": "歩行シルエットを5種類のネットワークで処理し、投票、特徴量の加算、または両者の併用で出力を統合する構成図。"
+    },
+    "summary": {
+      "en": "Walking silhouettes change with the camera angle, clothing and carried objects. MMF-Gait tests whether combining convolutional and attention-based models makes recognition more reliable.",
+      "ja": "歩行時のシルエットはカメラの角度や服装、持ち物によって変わる。MMF-Gaitでは、畳み込みモデルと注意機構を組み合わせて歩容認識の安定性を検証した。"
+    },
+    "sections": {
+      "problem": {
+        "en": "An individual model may miss details of a walking pattern as viewing or carrying conditions change. The study asks which information should be combined across different networks.",
+        "ja": "撮影方向や荷物の有無が変わると、一つのモデルでは歩き方の特徴を捉えきれないことがある。複数のモデルのどの情報を統合すべきかを調べた。"
+      },
+      "approach": {
+        "en": "Silhouettes from a walking cycle are averaged into one gait energy image. Four convolutional networks and a vision transformer process it. The study compares voting on predictions, adding features and a hybrid of both.",
+        "ja": "1歩行周期のシルエットを平均して歩容エネルギー画像を作る。4種類の畳み込みネットワークとVision Transformerで処理し、予測の多数決、特徴量の加算、両者の併用を比較した。"
+      },
+      "dataset": {
+        "en": "CASIA-B contains walking sequences from multiple views. Further experiments used OU-LP and the low- and high-fluctuation subsets of OU-ISIR.",
+        "ja": "複数方向から歩行を撮影したCASIA-Bを使用した。さらにOU-LPと、歩行の変動が小さい群・大きい群を含むOU-ISIRでも実験した。"
+      },
+      "evaluation": {
+        "en": "The comparison includes rank-1 identification and equal error rate. An ablation study varies which networks participate in each fusion stage.",
+        "ja": "第1候補が正解となる割合（Rank-1）と等誤り率を比較した。さらに、統合の各段階に使うネットワークの組み合わせを変えて評価した。"
+      },
+      "results": {
+        "en": "On CASIA-B, the paper reports 90.67% rank-1 identification and a 2.73% equal error rate for hybrid fusion.",
+        "ja": "CASIA-Bでの統合方式の評価では、Rank-1認識率90.67%、等誤り率2.73%と報告されている。"
+      },
+      "limitations": {
+        "en": "The reported rates describe the paper’s benchmark protocols. Performance with new cameras and independently gathered walking sequences requires further evaluation.",
+        "ja": "報告値は論文のベンチマーク条件で得られた。別のカメラや独自に収集した歩行映像での性能は、別途検証する必要がある。"
+      },
+      "contributions": {
+        "en": "The journal credits Shafi with preparing data, implementing software, creating visualizations and revising the manuscript.",
+        "ja": "論文の著者貢献欄には、Shafiの担当としてデータ処理、ソフトウェア、可視化、原稿のレビューと編集が記載されている。"
+      }
+    },
+    "code_availability": {
+      "en": "The authors make data and source code available on request.",
+      "ja": "データとソースコードは著者への問い合わせにより提供される。"
+    },
+    "citation": {
+      "volume": "17",
+      "number": "7",
+      "pages": "1155"
+    }
+  },
+  {
+    "id": "pos-tagger",
+    "title": "A Language Independent Deep Parts-of-Speech Tagger",
+    "authors": [
+      "Md. Shafi-Ud-Doula",
+      "Md-Mizanur Rahoman"
+    ],
+    "year": 2019,
+    "date": "2019-01",
+    "type": "conference-manuscript",
+    "venue": "International Conference on Applications and Techniques on Information Science (iCATIS 2019)",
+    "domain": {
+      "en": "Natural language processing",
+      "ja": "自然言語処理"
+    },
+    "url": "https://www.researchgate.net/publication/373108245_A_Language_Independent_Deep_Parts-of-Speech_Tagger",
+    "summary": {
+      "en": "An LSTM tagger uses grammatical dependencies shared across English, Bangla and Hindi. The authors’ public manuscript documents the experiments presented at iCATIS 2019.",
+      "ja": "英語・ベンガル語・ヒンディー語に共通する文法的な依存関係を用いて、LSTMで品詞を推定した。著者公開版にiCATIS 2019での実験内容が記載されている。"
+    },
+    "sections": {
+      "approach": {
+        "en": "Word information and 37 grammatical relations feed a model that predicts one of 17 universal part-of-speech tags.",
+        "ja": "単語の情報と37種類の文法関係を入力し、17種類の共通品詞タグのいずれかを予測する。"
+      },
+      "dataset": {
+        "en": "The experiments use English and Hindi Universal Dependencies resources and the BRU Bengali treebank.",
+        "ja": "実験にはUniversal Dependenciesの英語・ヒンディー語の資料と、ベンガル語のBRUツリーバンクを使った。"
+      },
+      "results": {
+        "en": "Table 1 reports test accuracy of 91.60% for English, 91.43% for Bangla and 91.30% for Hindi.",
+        "ja": "表1のテスト正解率は英語で91.60%、ベンガル語で91.43%、ヒンディー語で91.30%だった。"
+      },
+      "limitations": {
+        "en": "The evaluated languages share the selected relations. The authors identify language-specific features and word meaning as areas for further work.",
+        "ja": "評価は選定した文法関係を共有する3言語に限られる。言語固有の特徴や単語の意味を取り入れることが今後の課題である。"
+      }
+    },
+    "citation": {
+      "note": "Author manuscript, iCATIS 2019"
+    }
+  }
+]

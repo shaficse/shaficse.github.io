@@ -1,0 +1,66 @@
+[
+  {
+    "date": "2025-10-07",
+    "title": {
+      "en": "Bridging Classroom Learning with Industry Needs: Preparing for the AI and Cloud Era",
+      "ja": "大学の学びと産業界のニーズをつなぐ：AI・クラウド時代に向けて"
+    },
+    "audience": {
+      "en": "Department of Computer Science and Engineering, Begum Rokeya University, Rangpur",
+      "ja": "ベグム・ロケヤ大学コンピュータ科学・工学科（ロングプール）"
+    },
+    "kind": {
+      "en": "Guest lecture",
+      "ja": "招待講演"
+    },
+    "image": "brur-talk"
+  },
+  {
+    "date": "2025-08-22",
+    "title": {
+      "en": "Cloud Computing and Industrial Research Trends",
+      "ja": "クラウドコンピューティングと産業研究の動向"
+    },
+    "audience": {
+      "en": "Doctoral students, Asian Institute of Technology, Thailand",
+      "ja": "アジア工科大学博士課程学生（タイ）"
+    },
+    "kind": {
+      "en": "Guest lecture",
+      "ja": "招待講演"
+    },
+    "image": "ait-talk"
+  },
+  {
+    "date": "2025-07-06",
+    "title": {
+      "en": "Vision-Language Models in Research",
+      "ja": "視覚言語モデルの研究応用"
+    },
+    "audience": {
+      "en": "Data Science & AI graduate students, Asian Institute of Technology, Vietnam",
+      "ja": "アジア工科大学データサイエンス・AI大学院生（ベトナム）"
+    },
+    "kind": {
+      "en": "Guest lecture",
+      "ja": "招待講演"
+    },
+    "image": null
+  },
+  {
+    "date": "2019-01-21",
+    "title": {
+      "en": "NLP in Research",
+      "ja": "研究における自然言語処理"
+    },
+    "audience": {
+      "en": "iCATIS, Daffodil International University, Dhaka",
+      "ja": "iCATIS、ダフォディル国際大学（ダッカ）"
+    },
+    "kind": {
+      "en": "Conference presentation",
+      "ja": "学会発表"
+    },
+    "image": "icatis-talk"
+  }
+]

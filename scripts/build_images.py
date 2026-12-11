@@ -1,0 +1,44 @@
+"""Rebuild checked-in responsive images with Pillow (optional authoring dependency)."""
+import json
+from pathlib import Path
+
+from PIL import Image, ImageOps
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "assets" / "images"
+ORIGINALS = {
+    "portrait-campus": "profile-photo.jpg",
+    "mmf-gait": "Research-and-Collaboration/MMF-Gait.png",
+    "mam-app": "Research-and-Collaboration/Mam-App.png",
+    "yolip": "Research-and-Collaboration/YOLIP.png",
+    "debris": "Research-and-Collaboration/Debris.png",
+    "ait-talk": "photos/AIT-Thailand-August-22.jpg",
+    "brur-talk": "photos/Talk_BRUR_Oct7-2025.jpg",
+    "icatis-talk": "photos/iCST.jpg",
+}
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    manifest = {}
+    for key, original in ORIGINALS.items():
+        with Image.open(ROOT / original) as opened:
+            image = ImageOps.exif_transpose(opened).convert("RGB")
+        width, height = image.size
+        sources = []
+        for target_width in sorted({min(width, size) for size in (480, 960)}):
+            target = OUT / f"{key}-{target_width}.webp"
+            resized = image.resize(
+                (target_width, round(height * target_width / width)),
+                Image.Resampling.LANCZOS,
+            )
+            # Preserve lettering in the authors' figures. Originals remain linked at full size.
+            quality = 90 if original.endswith(".png") else 82
+            resized.save(target, "WEBP", quality=quality, method=6)
+            sources.append({"src": target.relative_to(ROOT).as_posix(), "width": target_width})
+        manifest[key] = {"fallback": original, "width": width, "height": height, "sources": sources}
+    (OUT / "index.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

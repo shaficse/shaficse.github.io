@@ -1,0 +1,18 @@
+{
+  "name": "shafi-research-portfolio",
+  "private": true,
+  "description": "Development checks and CV export for the static portfolio",
+  "scripts": {
+    "test:html": "html-validate --preset standard \"*.html\"",
+    "test:browser": "node tests/browser.mjs",
+    "pdf": "node scripts/print-cvs.mjs",
+    "pdf:check": "node scripts/print-cvs.mjs --check",
+    "lighthouse": "node scripts/measure.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.13.0",
+    "html-validate": "11.28.0",
+    "lighthouse": "13.8.0",
+    "playwright": "1.63.0"
+  }
+}
