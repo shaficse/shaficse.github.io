@@ -1,0 +1,32 @@
+# Portfolio audit and implementation plan
+
+Review date 2026-12-11. Baseline commit `656efea`. The local working tree was clean on main. Inventory covered the tracked site, both stylesheets, client script, translation generator and dictionary, metadata files, CV HTML and extracted public PDF, five research graphics, three event photos, two portraits, institution logos and project icons. The ignored private CV is outside the public content source.
+
+## Findings before implementation
+
+| Area | Observation | Action |
+| --- | --- | --- |
+| Production | The checkout tracks `shafi-collab/shafi`. The intended public repository is `shaficse/shaficse.github.io`. GitHub Pages reports branch publishing from `main`, path `/`, build type `legacy`. Its successful deployment matches the local baseline SHA. | Work on a local feature branch, keep remotes intact, and document a reviewed transfer. |
+| Information architecture | A single long page presents 18 public projects, six industrial themes, six research entries, talks, logo grids and skills. Teaching and indexed publication detail have no dedicated destinations. | Prioritize research questions, publications and selected work. Link to full catalogues and two CVs. |
+| Qualifications and roles | The public CV and site give an M.Eng. and a B.Sc. Dates for the teaching and AIT lab roles are absent. The lab people page lists Shafi under master's students. The site uses different legal employer spellings for successive roles. | Keep degree terminology, role-specific supplied names and dates. Describe lab activity in its academic context. Confirm appointment dates, legal names and award documentation with the owner. |
+| Bibliography | Crop Design is marked pending final approval. The journal label for YoLIP conflicts with evidence of a conference abstract. POS tagging has evidence of presentation and an author manuscript, with formal proceedings publication unresolved. The existing six-item count combines different kinds of work. | Reconcile titles, dates, authors and status paper by paper. Remove unsupported editorial claims across all outputs. Use original titles and label the evidence. |
+| Attribution | Institutional logos mix Shafi's institutions, coauthors' affiliations, a publisher and proceedings organizer. Brief project descriptions give little indication of authorship, experiment versus prototype, or healthcare evaluation scope. | Attribute relationships to specific works. Classify public repositories using their READMEs and GitHub fork metadata. Preserve industry confidentiality. |
+| Language and authoring | Two ~55 kB homepages plus separately maintained CV HTML/PDF. Japanese generation matches English text nodes, silently keeps unmatched strings and replaces one entire About block by regex. CV is English only. | Generate paired pages and CVs from bilingual records and shared templates. Check language completeness and generated output drift. |
+| Performance and assets | The 373 kB hero JPEG renders at 168 px on desktop. Original research PNGs reach about 1.1 MB and event photos about 650 kB. Font Awesome and Google Fonts add external requests. The second stylesheet (33,798 bytes), alternate portrait and ICMVA graphic have no active homepage reference. | Use local fonts or system fallbacks, responsive photo/figure assets and measured browser tests. Preserve original research assets. |
+| Interaction and accessibility | Baseline includes skip navigation, focus styles, reduced motion, JS-free content and Escape support. Main JS assumes matching DOM controls on every page. Some regular text is 11–13 px. Some logo images lack explicit dimensions. | Retain native navigation, use progressive controls only on relevant pages, measure contrast, touch layout and keyboard behavior. |
+| Discovery | The homepages already have canonical, social and profile metadata. Sitemap has three URLs. Papers have no individual metadata, canonical pages, citations or language alternates. The standalone 404 links to production. | Generate page metadata, scholarly records and sitemap from the same routes. Retain existing public entry points and section bookmarks. |
+| Verification | The repository contains prose describing earlier browser checks but no repeatable suite, CI checks, or attached reports. Project URLs and renamed GitHub repositories require individual inspection. External services may refuse automated access. | Record redirects and unresolved links separately from confirmed failures. Add repeatable build, link, layout, no-script and accessibility checks. |
+
+## Implementation sequence
+
+1. Capture the baseline and establish this audit on the feature branch.
+2. Verify publications and repositories. Model profile, talks, roles, research and projects as bilingual data; keep unresolved facts in CONTENT_REVIEW.md.
+3. Generate static root-level HTML, including research case studies, filterable catalogues and both CV tracks. Use a small Python builder so branch-based Pages can serve the checked-in files.
+4. Replace the visual system, use the existing portrait and research illustrations, and progressively enhance filtering and language switching.
+5. Generate printable PDFs, capture the redesigned pages, run automated checks and document measured results, preview and approval-based deployment.
+
+Sources: [live baseline](https://shaficse.github.io/), [publishing repository](https://github.com/shaficse/shaficse.github.io), [GitHub profile](https://github.com/shaficse), [Smart Data Lab people](https://smartdatalab.cs.ait.ac.th/people-2/), [MMF-Gait publisher record](https://doi.org/10.3390/sym17071155). Detailed repository and publication evidence accompanies the redesign.
+
+## Resolved during source verification
+
+The organizer's JBRP proceedings, printed page 25, subsequently established Shafi as first author of the YoLIP abstract. The program names coauthor Md Ashraful Alam as presenter. The final catalogue includes the abstract. The GitHub review found one dead project link, corrected retrieval and image-search technology descriptions, and confirmed the publishing settings. The original Google Scholar omission has been resolved through the public ORCID profile. Baseline browser checks found no horizontal overflow at the five requested widths and no axe violations. HTML validation found three unsupported generic-element labels per homepage. See [publication evidence](docs/publication-evidence.md), [GitHub evidence](docs/github-evidence.md) and [browser measurements](docs/qa/README.md).
