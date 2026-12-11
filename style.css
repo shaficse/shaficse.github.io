@@ -102,9 +102,49 @@ nav a[aria-current] {text-decoration:underline;text-underline-offset:.4em}
 .authors,.venue,.tech,.org {font-size:.9rem}
 .venue,.tech {color:var(--muted)}
 .authors+.venue {margin-top:3px}
-.project-card {display:flex;flex-direction:column;align-items:start;border:1px solid var(--line);border-radius:4px;background:white;padding:22px;min-width:0}
-.project-card>.entry-header {margin-bottom:12px}
-.project-card .tech {margin-top:auto;padding-top:15px;font-size:.8rem}
+.first-author {font-weight:650;color:var(--blue)}
+.paper-takeaway {margin-top:8px}
+.publications .catalogue .paper-row {padding-block:15px}
+.project-card {display:flex;flex-direction:column;border:1px solid var(--line);border-radius:5px;background:white;padding:20px;min-width:0}
+.project-card>.tech {font-size:.8rem;margin:8px 0 16px}
+.project-preview {flex:1;background:var(--paper);border-radius:3px;padding:16px}
+.project-preview figcaption {font-weight:650;color:var(--navy);line-height:1.35}
+.project-preview .sample-size {color:var(--muted);font-size:.8rem;margin:4px 0 9px}
+.project-preview table {border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums}
+.project-preview th,.project-preview td {text-align:start;padding:5px 0;border-bottom:1px solid var(--line)}
+.project-preview thead th {font-size:.8rem;color:var(--muted)}
+.project-preview tbody th {font-weight:500}
+.project-preview th:last-child,.project-preview td {text-align:end}
+.score-track {display:inline-block;vertical-align:middle;width:clamp(24px,4vw,65px);height:5px;margin-right:8px;background:#d8e2eb}
+.score-track i {display:block;background:var(--blue);height:100%}
+.clause-review dt {font-size:.79rem;font-weight:650;color:var(--muted);margin:14px 0 3px}
+.clause-review dd {font-size:.94rem;line-height:1.5}
+.clause-review mark {color:var(--navy);background:#fce1a6;padding-inline:2px}
+.preview-links {display:grid;grid-template-columns:1fr auto;align-items:start;gap:6px 12px;margin-top:14px;font-size:.86rem}
+.preview-links summary {padding:0;font-weight:500}
+.preview-links details[open] {grid-column:1 / -1}
+.preview-links details p {margin:6px 0}
+@media(min-width:721px) {
+ .project-card>.entry-header {min-height:3.25rem}
+}
+.project-item,.degree-compact {border-top:1px solid var(--line)}
+details>.disclosure-row {display:grid;grid-template-columns:minmax(0,1fr) auto 8px;align-items:center;gap:12px;padding:12px 2px;color:var(--navy);font-weight:500;list-style:none}
+.disclosure-row::-webkit-details-marker {display:none}
+.disclosure-row::after {content:"";width:6px;height:6px;border-right:1.5px solid var(--blue);border-bottom:1.5px solid var(--blue);transform:rotate(-45deg)}
+details[open]>.disclosure-row::after {transform:rotate(45deg)}
+.disclosure-row:hover {background:var(--paper)}
+.project-name {display:flex;align-items:center;gap:10px;font-weight:600}
+.project-name .record-logo {width:24px;height:24px}
+.row-meta,.item-detail .tech {color:var(--muted);font-size:.85rem}
+.item-detail {padding:0 2px 14px;max-width:78ch}
+.item-detail a {font-size:.9rem}
+.item-detail p+p {margin-top:4px}
+.timeline {list-style:none;margin:12px 0 0 24px;padding:0 0 0 25px;border-left:2px solid var(--line);max-width:780px}
+.timeline li {position:relative;border-top:1px solid var(--line)}
+.timeline li::before {content:"";position:absolute;top:22px;left:-31px;width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.degree-compact .disclosure-row {grid-template-columns:36px minmax(0,1fr) 8px}
+.degree-compact .record-logo {width:36px;height:32px}
+.degree-compact .item-detail {margin-left:50px;font-size:.92rem}
 .industry-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
 .talk-row,.news-list li,.skillrow {display:grid;grid-template-columns:minmax(125px,.33fr) 1fr;gap:22px;border-top:1px solid var(--line);padding:19px 0}
 .org {color:var(--blue);margin:4px 0 7px}
@@ -184,6 +224,11 @@ details summary {cursor:pointer;color:var(--blue);font-weight:600;padding:9px 0}
   .footlinks {gap:12px}
 }
 @media(max-width:600px) {
+  .project-item .disclosure-row,.timeline .disclosure-row {grid-template-columns:minmax(0,1fr) 8px;gap:2px 8px}
+  .project-item .row-meta,.timeline .row-meta {grid-column:1}
+  .project-item .disclosure-row::after,.timeline .disclosure-row::after {grid-column:2;grid-row:1 / 3}
+  .timeline {margin-left:14px;padding-left:19px}
+  .timeline li::before {left:-25px}
   .hero-layout {grid-template-columns:1fr;gap:20px;padding-block:clamp(28px,5vh,48px)}
   .profile-photo {width:132px;grid-row:auto}
   .hero h1 {font-size:clamp(1.85rem,7.5vw,2.25rem);letter-spacing:-.032em}

@@ -11,8 +11,8 @@
     "ja": "日本・東京"
   },
   "intro": {
-    "en": "Shafi builds AI systems that connect perception, reasoning and decision-making. His work spans vision-language research and document intelligence in industry.",
-    "ja": "Shafiは、視覚認識と推論を意思決定につなぐAIシステムを開発しています。視覚言語モデルを研究し、企業では文書を読み解くシステムの開発に取り組んでいます。"
+    "en": "Shafi researches vision-language models and builds AI systems for Japanese and English documents.",
+    "ja": "Shafiは視覚言語モデルを研究し、日本語・英語の文書を扱うAIシステムを開発しています。"
   },
   "vision": {
     "en": "How can people check a model’s decision against the images and text it used? Shafi studies this question through tasks such as identifying debris in water and finding the passages that support an answer in a document.",

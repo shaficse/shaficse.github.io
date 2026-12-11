@@ -19,7 +19,8 @@
       "en": "Best Employee Award 2024 (Culture & Inclusion)",
       "ja": "Best Employee Award 2024（Culture & Inclusion部門）"
     },
-    "logo": "logos/dl.png"
+    "logo": "logos/dl.png",
+    "employerGroup": "Deloitte"
   },
   {
     "id": "engineer",
@@ -37,7 +38,8 @@
       "en": "He developed applications for payment automation and legal document processing, as well as low-code AI applications.",
       "ja": "この職務では、決済業務の自動化、法務文書処理、ローコードAIアプリケーションの開発を担当しました。"
     },
-    "logo": "logos/dl.png"
+    "logo": "logos/dl.png",
+    "employerGroup": "Deloitte"
   },
   {
     "id": "junior",
@@ -55,7 +57,8 @@
       "en": "He developed character recognition systems for Japanese and English documents.",
       "ja": "この職務では、日本語・英語の文書向けに文字認識システムを開発しました。"
     },
-    "logo": "logos/dl.png"
+    "logo": "logos/dl.png",
+    "employerGroup": "Deloitte"
   },
   {
     "id": "smart-data",

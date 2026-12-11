@@ -62,7 +62,7 @@ async function checkLanding(page, name) {
   assert.deepEqual(await page.locator('main > *').evaluateAll(els => els.map(el => el.id)), ['hero']);
   assert.equal(await page.locator('h2, footer').count(), 0);
   assert.equal(await page.locator('main h1').innerText(), 'Md Shafi Ud Doula');
-  assert.match(await page.locator('#about').innerText(), japanese ? /^Shafiは/ : /^Shafi builds/);
+  assert.match(await page.locator('#about').innerText(), japanese ? /^Shafiは[^。]+。$/ : /^Shafi researches[^.]+\.$/);
   assert.equal(await page.locator('.profile-photo').getAttribute('href'), 'IMG_3086.jpeg');
   assert.equal(await page.locator('.profile-photo img').getAttribute('src'), 'IMG_3086.jpeg');
   assert.equal(await page.locator('main img').count(), 1);
@@ -83,7 +83,19 @@ async function checkLanding(page, name) {
     assert(await page.locator('main h1').isVisible());
     if (section === 'research') assert(await page.locator('#news li').count() > 0);
     if (section === 'teaching') assert.equal(await page.locator('#talks img[src^="photos/"]').count(), 3);
-    if (section === 'experience') assert(await page.locator('#employment img[src="logos/dl.png"]').first().isVisible());
+    if (section === 'experience') {
+      assert.equal(await page.locator('#employment img[src="logos/dl.png"]').count(), 1);
+      const roles = page.locator('#employment .timeline details');
+      assert.equal(await roles.count(), 3);
+      await roles.first().locator('summary').click();
+      assert(await roles.first().getByText('Deloitte Tohmatsu LLC').isVisible());
+      const degrees = page.locator('#education details');
+      assert.equal(await degrees.count(), 2);
+      assert.equal(await page.locator('#education h2').innerText(), japanese ? '学歴' : 'Education');
+      assert.match(await degrees.first().locator('summary').innerText(), japanese ? /最優秀学位論文賞/ : /Best Thesis Award/);
+      await degrees.first().locator('summary').click();
+      assert(await degrees.first().locator('em').isVisible());
+    }
     if (section === 'teaching' || section === 'experience') await checkImages(page, route);
     await page.locator('.brand').click();
     assert.equal(new URL(page.url()).pathname, '/' + name);
@@ -124,6 +136,13 @@ async function checkCatalog(page, name) {
   await page.waitForFunction(() => [...document.querySelectorAll('[data-entry]')].every(entry => !entry.hidden));
   const query = form.locator('input[type="search"]');
   if (name.startsWith('projects')) {
+    assert.equal(await page.locator('#selected .project-preview').count(), 3);
+    assert.equal(await page.locator('#selected mark').innerText(), 'quarterly');
+    assert.equal(await page.locator('#selected table').count(), 2);
+    const remaining = page.locator('#more-projects details');
+    assert.equal(await remaining.count(), all - 3);
+    await remaining.first().locator('summary').click();
+    assert(await remaining.first().locator('a[href^="https://github.com/"]').isVisible());
     assert.equal(await query.count(), 1);
     await query.fill('zznonexistentzz');
     assert.equal(await page.locator('[data-entry]:visible').count(), 0);
@@ -132,6 +151,17 @@ async function checkCatalog(page, name) {
     const count = await page.locator('[data-entry]:visible').count();
     assert(count > 0 && count < all, name + ' search');
     await query.fill('');
+  } else {
+    const firstAuthor = page.locator('.first-author');
+    assert.equal(await firstAuthor.count(), 3);
+    assert.equal(await page.locator('.paper-row .authors').count(), 0);
+    const debris = page.locator('.paper-row').filter({ has: page.locator('a[href^="paper-floating-debris"]') });
+    assert(await debris.locator('.first-author').isVisible());
+    assert(await debris.locator('.paper-takeaway').isVisible());
+    await debris.locator('h3 a').click();
+    assert(await page.locator('.byline').isVisible());
+    assert(await page.locator('#citation summary').isVisible());
+    await page.goBack();
   }
   assert.equal(await page.locator('[data-entry]:visible').count(), all, name + ' reset');
 }
@@ -181,6 +211,12 @@ async function checkNoScript(browser) {
       if (await controls.count()) {
         assert.equal(await controls.isVisible(), false, 'Inactive filter controls should be hidden');
         assert.equal(await page.locator('[data-entry]:visible').count(), await page.locator('[data-entry]').count());
+      }
+      if (route === 'projects.html') {
+        const method = page.locator('#selected details').first();
+        await method.locator('summary').focus();
+        await page.keyboard.press('Enter');
+        assert(await method.locator('a').isVisible());
       }
       const lang = await page.locator('html').getAttribute('lang');
       await page.locator('.lang-link:visible').first().click();
