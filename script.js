@@ -43,7 +43,8 @@ if (home) {
     const target = formerSections.get(location.hash.slice(1));
     if (!target) return;
     const [section, fragment] = target.split('#');
-    const destination = new URL(navigation.querySelector('a[href^="' + section + '"]').href);
+    const suffix = document.documentElement.lang === 'ja' ? '-ja.html' : '.html';
+    const destination = new URL(section + suffix, window.location.href);
     destination.hash = fragment || '';
     location.replace(destination);
   }

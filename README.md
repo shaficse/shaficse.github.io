@@ -11,7 +11,7 @@ python3 scripts/build.py
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [the local portfolio](http://127.0.0.1:8000/). The Japanese homepage is `jp.html`. Both landing pages show the linked portrait, third-person biography and contact links. The five navigation links open the detailed sections. Stop the preview with Ctrl+C. The published site loads its core content, navigation, research figures and contact links with JavaScript disabled.
+Open [the local portfolio](http://127.0.0.1:8000/). The Japanese homepage is `jp.html`. Both landing pages show the linked portrait, third-person biography and contact links. The header links to Research, Publications, Experience and Teaching. The English and Japanese project catalogues remain available at their existing URLs. Stop the preview with Ctrl+C. The published site loads its core content, navigation, research figures and contact links with JavaScript disabled.
 
 ## Content and templates
 

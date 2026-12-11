@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-11 · Portfolio navigation
+
+- Removed Projects from the English and Japanese headers. Direct catalogue URLs and earlier homepage bookmarks still work.
+
 ## 2026-12-11 · Compact portfolio sections
 
 - Reduced the homepage biography to one sentence in each language.
