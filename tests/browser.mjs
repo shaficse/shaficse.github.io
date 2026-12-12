@@ -63,8 +63,12 @@ async function checkLanding(page, name) {
   assert.equal(await page.locator('h2, footer').count(), 0);
   assert.equal(await page.locator('main h1').innerText(), 'Md Shafi Ud Doula');
   assert.match(await page.locator('#about').innerText(), japanese ? /^Shafiは[^。]+。$/ : /^Shafi researches[^.]+\.$/);
-  assert.equal(await page.locator('.profile-photo').getAttribute('href'), 'IMG_3086.jpeg');
-  assert.equal(await page.locator('.profile-photo img').getAttribute('src'), 'IMG_3086.jpeg');
+  const portrait = 'assets/images/shafi-fy27.png';
+  assert.equal(await page.locator('.profile-photo').getAttribute('href'), portrait);
+  assert.equal(await page.locator('.profile-photo img').getAttribute('src'), portrait);
+  assert.match(await page.locator('.profile-photo img').evaluate(img => new URL(img.currentSrc).pathname),
+    /\/shafi-fy27-(480|960)\.webp$/);
+  assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'), 'https://shaficse.github.io/' + portrait);
   assert.equal(await page.locator('main img').count(), 1);
   await checkImages(page, name);
   assert.deepEqual(await page.locator('#contact a').evaluateAll(els => els.map(el => el.href)), [

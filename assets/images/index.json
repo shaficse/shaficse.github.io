@@ -1,15 +1,15 @@
 {
   "portrait": {
-    "fallback": "IMG_3086.jpeg",
-    "width": 1398,
-    "height": 1594,
+    "fallback": "assets/images/shafi-fy27.png",
+    "width": 1155,
+    "height": 1362,
     "sources": [
       {
-        "src": "assets/images/portrait-480.webp",
+        "src": "assets/images/shafi-fy27-480.webp",
         "width": 480
       },
       {
-        "src": "assets/images/portrait-960.webp",
+        "src": "assets/images/shafi-fy27-960.webp",
         "width": 960
       }
     ]
