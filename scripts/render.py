@@ -170,6 +170,7 @@ class Edition:
             english=self.canonical(key, "en"),
             japanese=self.canonical(key, "ja"),
             home=self.url("home"),
+            home_label=self.l("home"),
             ogtype="profile" if key == "home" else "article" if key.startswith(("paper-", "case-")) else "website",
             locale="en_US" if self.lang == "en" else "ja_JP",
             share_image=self.base + (share or self.images["portrait"]["fallback"]),
