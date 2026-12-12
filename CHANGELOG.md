@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-12 · Site logo
+
+- Added the supplied SHAFI wordmark to the English and Japanese headers. The browser tab uses the wordmark’s A.
+
 ## 2026-12-12 · Profile headshot
 
 - Updated both homepages and their link previews with the supplied studio portrait. The portrait opens the full-resolution image.

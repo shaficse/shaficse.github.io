@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="6" fill="#872d38"/><text x="32" y="42" text-anchor="middle" font-family="Georgia,serif" font-weight="500" font-size="29" fill="#fff">SD</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="blue" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#00d9ec"/>
+      <stop offset="1" stop-color="#0067fa"/>
+    </linearGradient>
+    <clipPath id="letter"><path d="M2 55 25 13Q28 8 32 8t7 5l23 42Z"/></clipPath>
+  </defs>
+  <rect width="64" height="64" rx="9" fill="#fff"/>
+  <path fill="#081d46" d="M2 55 25 13Q28 8 32 8t7 5l23 42H49L34 27q-2-4-4 0L15 55Z"/>
+  <path fill="url(#blue)" d="m32 36 11 19H21Z"/>
+  <path d="M1 51Q21 43 32 34t28-17" clip-path="url(#letter)" stroke="#009df2" stroke-width="3" fill="none"/>
+  <circle cx="32" cy="33" r="4" fill="white" stroke="#00a9f4" stroke-width="2.8"/>
+</svg>
