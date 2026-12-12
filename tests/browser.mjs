@@ -63,14 +63,25 @@ async function checkLanding(page, name) {
   assert.equal(await page.locator('h2, footer').count(), 0);
   assert.equal(await page.locator('main h1').innerText(), 'Md Shafi Ud Doula');
   assert.match(await page.locator('#about').innerText(), japanese ? /^Shafiは[^。]+。$/ : /^Shafi researches[^.]+\.$/);
-  const portrait = 'assets/images/shafi-fy27.png';
+  const portrait = 'assets/images/shafi-fy27-cutout.png';
   assert.equal(await page.locator('.profile-photo').getAttribute('href'), portrait);
   assert.equal(await page.locator('.profile-photo img').getAttribute('src'), portrait);
   assert.match(await page.locator('.profile-photo img').evaluate(img => new URL(img.currentSrc).pathname),
-    /\/shafi-fy27-(480|960)\.webp$/);
+    /\/shafi-fy27-cutout-(480|960)\.webp$/);
   assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'), 'https://shaficse.github.io/' + portrait);
   assert.equal(await page.locator('main img').count(), 1);
   await checkImages(page, name);
+  const frame = await page.locator('.profile-photo').evaluate(el => {
+    const style = getComputedStyle(el);
+    return [style.borderWidth, style.padding];
+  });
+  assert.deepEqual(frame, ['0px', '0px']);
+  const cornerAlpha = await page.locator('.profile-photo img').evaluate(img => {
+    const context = document.createElement('canvas').getContext('2d');
+    context.drawImage(img, 0, 0);
+    return context.getImageData(0, 0, 1, 1).data[3];
+  });
+  assert.equal(cornerAlpha, 0, 'Responsive portrait should expose the homepage background.');
   assert.deepEqual(await page.locator('#contact a').evaluateAll(els => els.map(el => el.href)), [
     'mailto:mdshafiud.doula@alumni.ait.asia',
     'https://github.com/shaficse',

@@ -3,6 +3,7 @@
 ## 2026-12-12 · Profile headshot
 
 - Updated both homepages and their link previews with the supplied studio portrait. The portrait opens the full-resolution image.
+- Removed the gray studio background and the portrait frame. The full-size and responsive images use transparency.
 
 ## 2026-12-11 · Academic layout and engineering studies
 
