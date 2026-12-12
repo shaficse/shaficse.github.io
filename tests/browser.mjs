@@ -29,6 +29,14 @@ async function checkLayout(page, name, width) {
     };
   });
   assert.equal(layout.overflow, false, name + ' overflows at ' + width + 'px: ' + layout.elements.join(', '));
+  if (name === 'index.html' || name === 'jp.html') {
+    const crop = await page.locator('.profile-photo img').evaluate(img => {
+      const box = img.getBoundingClientRect();
+      const style = getComputedStyle(img);
+      return [Math.round(box.width), Math.round(box.height), style.objectFit, style.objectPosition];
+    });
+    assert.deepEqual(crop, [crop[0], crop[0], 'cover', '50% 0%'], name + ' portrait crop at ' + width + 'px');
+  }
   if (takeScreenshots && name === 'index.html' && [390, 1440].includes(width)) {
     await page.screenshot({ path: join(root, 'docs', 'qa', 'after-' + width + '.png'), animations: 'disabled' });
   }
