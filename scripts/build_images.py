@@ -7,7 +7,7 @@ from PIL import Image, ImageOps
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets" / "images"
 ORIGINALS = {
-    "portrait": "assets/images/shafi-fy27.png",
+    "portrait": "assets/images/shafi-fy27-cutout.png",
     "mmf-gait": "Research-and-Collaboration/MMF-Gait.png",
     "mam-app": "Research-and-Collaboration/Mam-App.png",
     "yolip": "Research-and-Collaboration/YOLIP.png",
@@ -23,7 +23,9 @@ def main():
     manifest = {}
     for key, original in ORIGINALS.items():
         with Image.open(ROOT / original) as opened:
-            image = ImageOps.exif_transpose(opened).convert("RGB")
+            image = ImageOps.exif_transpose(opened)
+            has_alpha = "A" in image.getbands() or "transparency" in image.info
+            image = image.convert("RGBA" if has_alpha else "RGB")
         width, height = image.size
         sources = []
         basename = Path(original).stem if key == "portrait" else key
