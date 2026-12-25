@@ -26,19 +26,22 @@ class Portfolio(Edition):
             "@type": "ProfilePage",
             "url": self.canonical("home", self.lang),
             "inLanguage": self.lang,
+            "headline": p["identity"][self.lang],
+            "description": p["intro"][self.lang],
             "mainEntity": {
                 "@type": "Person",
                 "@id": self.base + "#person",
                 "name": p["name"],
                 "url": self.base,
                 "jobTitle": self.current_role["title"][self.lang],
+                "worksFor": {"@type": "Organization", "name": self.current_role["org"]},
                 "image": self.base + self.images["portrait"]["fallback"],
                 "sameAs": list(p["links"].values()),
                 "knowsAbout": [i["title"][self.lang] for i in p["interests"]],
             },
         }
         return self.page(
-            "home", escape(p["name"]) + " | " + self.l("home_title"), self.v(p["intro"]), hero, entity
+            "home", escape(p["name"]) + " | " + self.v(p["identity"]), self.v(p["intro"]), hero, entity
         )
 
     def research_studies(self):
@@ -72,7 +75,7 @@ class Portfolio(Edition):
         p = self.profile
         body = self.top(self.l("research"), self.v(p["vision"]))
         body += self.research_studies()
-        body += self.section("interests", self.l("research_area"), self.interests())
+        body += self.section("interests", self.l("research_area"), self.interests(p["interests"]))
         plant = link("https://github.com/shaficse/MMFN", self.l("repo_note"))
         body += self.section("plant-research", self.l("plant"), f"<p>{self.l('plantdesc')}</p><p>{plant}</p>")
         collaborations = []
@@ -224,13 +227,18 @@ class Portfolio(Edition):
         return self.page("case-" + project["id"], title + " | " + escape(self.profile["name"]), intro, body)
 
     def teaching(self):
-        body = self.top(self.l("talks"), self.l("teachingdesc"))
+        body = self.top(self.l("talks"), self.l("teaching_interests"))
+        inquiries = link("mailto:" + self.profile["email"], self.l("workshop_contact"), "text-link")
+        body += self.section(
+            "workshops", self.l("workshops"), self.interests(self.data["workshops"]), more=inquiries
+        )
         body += self.section("course", self.l("course"), self.roles("teaching"))
         talks = "".join(
             f'<div id="talk-{t["date"]}">{self.talk(t, photo=True)}</div>' for t in self.data["talks"]
         )
         body += self.section("talks", self.l("lecture"), talks, "tinted")
-        return self.standard("teaching", "teachingdesc", body)
+        title = self.l("teaching_title") + " | " + escape(self.profile["name"])
+        return self.page("teaching", title, self.l("teachingdesc"), body)
 
     def cv(self, key):
         academic = key == "cv"

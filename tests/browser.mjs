@@ -70,7 +70,15 @@ async function checkLanding(page, name) {
   assert.deepEqual(await page.locator('main > *').evaluateAll(els => els.map(el => el.id)), ['hero']);
   assert.equal(await page.locator('h2, footer').count(), 0);
   assert.equal(await page.locator('main h1').innerText(), 'Md Shafi Ud Doula');
-  assert.match(await page.locator('#about').innerText(), japanese ? /^Shafiは[^。]+。$/ : /^Shafi researches[^.]+\.$/);
+  const headline = japanese ? 'AI研究者｜デジタルフォレンジックとAIの教育者' : 'AI Researcher | Digital Forensics & AI Educator';
+  const role = japanese ? 'シニアAI研究開発エンジニア' : 'Senior AI R&D Engineer';
+  assert.equal(await page.locator('.identity').innerText(), headline);
+  assert.equal(await page.locator('.affiliation').innerText(), role + ' · Deloitte Tohmatsu LLC');
+  assert.match(await page.locator('#about').innerText(), japanese ? /^Shafiは.+デジタル証拠/ : /^Shafi .+teaching interests/);
+  const profile = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+  assert.equal(profile.headline, headline);
+  assert.equal(profile.mainEntity.jobTitle, role);
+  assert.equal(profile.mainEntity.worksFor.name, 'Deloitte Tohmatsu LLC');
   const portrait = 'assets/images/shafi-fy27-cutout.png';
   assert.equal(await page.locator('.profile-photo').getAttribute('href'), portrait);
   assert.equal(await page.locator('.profile-photo img').getAttribute('src'), portrait);
@@ -110,7 +118,13 @@ async function checkLanding(page, name) {
       assert.equal(await page.locator('.fusion-figure a').getAttribute('href'), 'Research-and-Collaboration/Debris.png');
       assert.equal(await page.locator('.study-grid .study-art picture').count(), 3);
     }
-    if (section === 'teaching') assert.equal(await page.locator('#talks img[src^="photos/"]').count(), 3);
+    if (section === 'teaching') {
+      assert.equal(await page.locator('main > #workshops h2').innerText(), japanese ? '実務家向けワークショップ案' : 'Proposed workshops');
+      assert.equal(await page.locator('#workshops article').count(), 3);
+      assert.equal(await page.locator('#workshops a').getAttribute('href'), 'mailto:mdshafiud.doula@alumni.ait.asia');
+      assert.equal(await page.locator('#workshops time').count(), 0);
+      assert.equal(await page.locator('#talks img[src^="photos/"]').count(), 3);
+    }
     if (section === 'experience') {
       const cases = page.locator('#engineering-cases h3 a');
       assert.equal(await cases.count(), 3);
