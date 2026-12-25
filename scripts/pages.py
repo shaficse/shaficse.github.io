@@ -229,8 +229,12 @@ class Portfolio(Edition):
     def teaching(self):
         body = self.top(self.l("talks"), self.l("teaching_interests"))
         inquiries = link("mailto:" + self.profile["email"], self.l("workshop_contact"), "text-link")
+        workshops = []
+        for workshop in self.data["workshops"]:
+            image = self.img(workshop["image"], self.v(workshop["alt"]), sizes="(max-width: 720px) 90vw, 342px")
+            workshops.append(f'<article>{image}<h3>{self.v(workshop["title"])}</h3></article>')
         body += self.section(
-            "workshops", self.l("workshops"), self.interests(self.data["workshops"]), more=inquiries
+            "workshops", self.l("workshops"), '<div class="interests">' + "".join(workshops) + "</div>", more=inquiries
         )
         body += self.section("course", self.l("course"), self.roles("teaching"))
         talks = "".join(

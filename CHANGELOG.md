@@ -3,7 +3,7 @@
 ## 2026-12-25 · Teaching interests and workshops
 
 - Updated both homepage introductions and search previews to reflect Shafi’s teaching interests alongside his AI research and Deloitte role.
-- Added three proposed workshops to both Teaching pages, with case questions and an inquiry link.
+- Illustrated three proposed workshops with AI-generated images, localized alt text and a workshop inquiry link.
 
 ## 2026-12-12 · Site logo
 

@@ -118,5 +118,50 @@
         "width": 960
       }
     ]
+  },
+  "workshop-evidence": {
+    "fallback": "assets/images/workshop-evidence.jpg",
+    "width": 1536,
+    "height": 1024,
+    "sources": [
+      {
+        "src": "assets/images/workshop-evidence-480.webp",
+        "width": 480
+      },
+      {
+        "src": "assets/images/workshop-evidence-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "workshop-cybercrime": {
+    "fallback": "assets/images/workshop-cybercrime.jpg",
+    "width": 1536,
+    "height": 1024,
+    "sources": [
+      {
+        "src": "assets/images/workshop-cybercrime-480.webp",
+        "width": 480
+      },
+      {
+        "src": "assets/images/workshop-cybercrime-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "workshop-deepfakes": {
+    "fallback": "assets/images/workshop-deepfakes.jpg",
+    "width": 1536,
+    "height": 1024,
+    "sources": [
+      {
+        "src": "assets/images/workshop-deepfakes-480.webp",
+        "width": 480
+      },
+      {
+        "src": "assets/images/workshop-deepfakes-960.webp",
+        "width": 960
+      }
+    ]
   }
 }

@@ -4,9 +4,10 @@
       "en": "Digital forensics and evidence",
       "ja": "デジタルフォレンジックと証拠の評価"
     },
-    "summary": {
-      "en": "A screenshot and a chat export show different times for the same message. How could a reviewer check each record’s origin and chain of custody?",
-      "ja": "同じメッセージでも、スクリーンショットとチャットの書き出しデータで時刻が異なります。それぞれの記録の出所や保管の経緯をどう確認できるでしょうか。"
+    "image": "workshop-evidence",
+    "alt": {
+      "en": "Gloved hands place a phone displaying a chat into an evidence bag.",
+      "ja": "手袋をした人がチャット画面を表示したスマートフォンを証拠品袋に入れる様子。"
     }
   },
   {
@@ -14,9 +15,10 @@
       "en": "Cybercrime fundamentals",
       "ja": "サイバー犯罪の基礎"
     },
-    "summary": {
-      "en": "A company pays a fraudulent invoice. How much of the timeline can investigators reconstruct from emails and sign-in records?",
-      "ja": "企業が偽の請求書に従って送金したとします。メールとログイン履歴から、送金に至る経緯をどこまでたどれるでしょうか。"
+    "image": "workshop-cybercrime",
+    "alt": {
+      "en": "A reviewer compares highlighted bank details on two invoices beside a laptop showing an email inbox.",
+      "ja": "メールの受信箱を開いたパソコンの横で、2枚の請求書の振込先を照合する様子。"
     }
   },
   {
@@ -24,9 +26,10 @@
       "en": "Deepfakes and responsible AI",
       "ja": "ディープフェイクと責任あるAIの活用"
     },
-    "summary": {
-      "en": "An AI detector flags a voice recording as synthetic. How should a reviewer assess the risk of a false positive and explain the uncertainty in court?",
-      "ja": "AI検出ツールが録音を合成音声と判定しました。誤検出の可能性をどう評価し、判定の不確かさを法廷でどう説明すればよいでしょうか。"
+    "image": "workshop-deepfakes",
+    "alt": {
+      "en": "Headphones beside a monitor displaying two audio waveforms and a spectrogram.",
+      "ja": "2つの音声波形とスペクトログラムを表示したモニターとヘッドホン。"
     }
   }
 ]

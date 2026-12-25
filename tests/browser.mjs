@@ -120,7 +120,8 @@ async function checkLanding(page, name) {
     }
     if (section === 'teaching') {
       assert.equal(await page.locator('main > #workshops h2').innerText(), japanese ? '実務家向けワークショップ案' : 'Proposed workshops');
-      assert.equal(await page.locator('#workshops article').count(), 3);
+      assert.equal(await page.locator('#workshops article picture img[alt]:not([alt=""])').count(), 3);
+      assert.equal(await page.locator('#workshops article p').count(), 0);
       assert.equal(await page.locator('#workshops a').getAttribute('href'), 'mailto:mdshafiud.doula@alumni.ait.asia');
       assert.equal(await page.locator('#workshops time').count(), 0);
       assert.equal(await page.locator('#talks img[src^="photos/"]').count(), 3);
