@@ -15,6 +15,9 @@ ORIGINALS = {
     "ait-talk": "photos/AIT-Thailand-August-22.jpg",
     "brur-talk": "photos/Talk_BRUR_Oct7-2025.jpg",
     "icatis-talk": "photos/iCST.jpg",
+    "workshop-evidence": "assets/images/workshop-evidence.jpg",
+    "workshop-cybercrime": "assets/images/workshop-cybercrime.jpg",
+    "workshop-deepfakes": "assets/images/workshop-deepfakes.jpg",
 }
 
 
