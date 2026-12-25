@@ -50,10 +50,17 @@ LABELS = {
         "Shafi’s engineering work spans Japanese and English character recognition, enterprise document processing and generative AI.",
         "Shafiは、日英の文字認識から企業の文書処理、生成AIまで、研究開発と実装に携わってきました。",
     ),
+    "teaching_title": ("Teaching & Workshop Proposals", "教育・ワークショップ案"),
     "teachingdesc": (
-        "Courses, guest lectures and conference presentations connecting AI research with engineering practice.",
-        "AIの研究と開発の現場をつなぐ授業、招待講演、学会発表を紹介します。",
+        "Proposed workshops on digital forensics, digital evidence, deepfakes, cybercrime and responsible AI for law enforcement officers, judges and lawyers.",
+        "捜査官、裁判官、弁護士などの実務家を対象とした、デジタルフォレンジック、デジタル証拠、ディープフェイク、サイバー犯罪の基礎、責任あるAIの活用に関するワークショップ案を紹介します。",
     ),
+    "teaching_interests": (
+        "Shafi’s teaching interests center on how law enforcement, judicial and legal professionals assess digital evidence and use AI responsibly.",
+        "Shafiは、捜査官や裁判官、弁護士などの実務家がデジタル証拠を評価し、AIによる分析結果を読み解くための教育に関心を寄せています。",
+    ),
+    "workshops": ("Proposed workshops", "実務家向けワークショップ案"),
+    "workshop_contact": ("Workshop inquiries", "ワークショップのご相談"),
     "researchdesc": (
         "Shafi studies how models use images and text to recognize scenes, interpret documents and support decisions.",
         "Shafiは、画像と文章を使って場面を認識し、文書を読み解き、人の意思決定を支援する手法を研究しています。",
@@ -136,7 +143,6 @@ LABELS = {
     "topic": ("Research focus", "研究分野"),
     "careerlink": ("Industry projects", "企業での開発事例"),
     "lablink": ("Lab directory", "研究室のメンバー一覧"),
-    "home_title": ("AI Engineer & Researcher", "AIエンジニア・研究者"),
     "source": ("Source", "出典"),
     "publicwork": ("Open-source work", "公開プロジェクト"),
     "otherpapers": ("All publications", "すべての論文"),

@@ -1,0 +1,32 @@
+[
+  {
+    "title": {
+      "en": "Digital forensics and evidence",
+      "ja": "デジタルフォレンジックと証拠の評価"
+    },
+    "summary": {
+      "en": "A screenshot and a chat export show different times for the same message. How could a reviewer check each record’s origin and chain of custody?",
+      "ja": "同じメッセージでも、スクリーンショットとチャットの書き出しデータで時刻が異なります。それぞれの記録の出所や保管の経緯をどう確認できるでしょうか。"
+    }
+  },
+  {
+    "title": {
+      "en": "Cybercrime fundamentals",
+      "ja": "サイバー犯罪の基礎"
+    },
+    "summary": {
+      "en": "A company pays a fraudulent invoice. How much of the timeline can investigators reconstruct from emails and sign-in records?",
+      "ja": "企業が偽の請求書に従って送金したとします。メールとログイン履歴から、送金に至る経緯をどこまでたどれるでしょうか。"
+    }
+  },
+  {
+    "title": {
+      "en": "Deepfakes and responsible AI",
+      "ja": "ディープフェイクと責任あるAIの活用"
+    },
+    "summary": {
+      "en": "An AI detector flags a voice recording as synthetic. How should a reviewer assess the risk of a false positive and explain the uncertainty in court?",
+      "ja": "AI検出ツールが録音を合成音声と判定しました。誤検出の可能性をどう評価し、判定の不確かさを法廷でどう説明すればよいでしょうか。"
+    }
+  }
+]

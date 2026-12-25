@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-25 · Teaching interests and workshops
+
+- Updated both homepage introductions and search previews to reflect Shafi’s teaching interests alongside his AI research and Deloitte role.
+- Added three proposed workshops to both Teaching pages, with case questions and an inquiry link.
+
 ## 2026-12-12 · Site logo
 
 - Added the supplied SHAFI wordmark to the English and Japanese headers. The browser tab uses the wordmark’s A.

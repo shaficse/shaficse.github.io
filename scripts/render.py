@@ -308,9 +308,9 @@ class Edition:
             f'<p>{self.v(r["summary"])}{source}</p></article>'
         )
 
-    def interests(self):
+    def interests(self, interests):
         cards = []
-        for interest in self.profile["interests"]:
+        for interest in interests:
             cards.append(
                 f'<article><h3>{self.v(interest["title"])}</h3><p>{self.v(interest["summary"])}</p></article>'
             )

@@ -1,4 +1,4 @@
-# Md Shafi Ud Doula · AI Engineer & Researcher
+# Md Shafi Ud Doula · AI Researcher | Digital Forensics & AI Educator
 
 A static English and Japanese portfolio of vision-language research, academic publications, teaching and enterprise AI engineering. The site serves checked-in HTML, CSS, JavaScript, images and PDFs directly from the repository root.
 
@@ -21,6 +21,7 @@ Open [the local portfolio](http://127.0.0.1:8000/). The Japanese homepage is `jp
 | `src/data/papers.json` | Original published titles, ordered authors, status, venue, date, case-study sections, references and citation fields |
 | `src/data/projects.json`, `industry.json`, `skills.json` | Public repository catalogue, featured selections, industrial work and professional skills |
 | `src/data/talks.json`, `news.json` | Teaching events and announcements referring to dated talks or publication records |
+| `src/data/workshops.json` | Proposed workshops for law enforcement, judicial and legal professionals |
 | `src/templates/` | Shared page shell, homepage composition, academic CV and engineering résumé structure |
 | `scripts/render.py`, `pages.py`, `ui.py` | Components, page layouts and bilingual interface copy |
 | `style.css`, `script.js` | Screen and print presentation, progressive filtering, mobile navigation and language switching |

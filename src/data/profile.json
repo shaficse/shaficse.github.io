@@ -3,16 +3,16 @@
   "baseUrl": "https://shaficse.github.io/",
   "email": "mdshafiud.doula@alumni.ait.asia",
   "identity": {
-    "en": "AI Engineer & Researcher",
-    "ja": "AIエンジニア・研究者"
+    "en": "AI Researcher | Digital Forensics & AI Educator",
+    "ja": "AI研究者｜デジタルフォレンジックとAIの教育者"
   },
   "location": {
     "en": "Tokyo, Japan",
     "ja": "日本・東京"
   },
   "intro": {
-    "en": "Shafi researches vision-language models and builds AI systems for Japanese and English documents.",
-    "ja": "Shafiは視覚言語モデルを研究し、日本語・英語の文書を扱うAIシステムを開発しています。"
+    "en": "Shafi studies vision-language models and develops AI to analyze Japanese and English documents. His teaching interests include digital evidence and responsible AI.",
+    "ja": "Shafiは視覚言語モデルを研究し、日本語と英語の文書を解析するAIを開発しています。教育面では、デジタル証拠の評価と責任あるAIの活用に関心を寄せています。"
   },
   "vision": {
     "en": "How can people check a model’s decision against the images and text it used? Shafi studies this question through tasks such as identifying debris in water and finding the passages that support an answer in a document.",
