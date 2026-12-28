@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28 · Homepage portrait
+
+- Framed the portrait in a borderless 4:5 oval on both homepages. The portrait links to the full-size photo.
+
 ## 2026-12-25 · Teaching interests and workshops
 
 - Updated both homepage introductions and search previews to reflect Shafi’s teaching interests alongside his AI research and Deloitte role.
