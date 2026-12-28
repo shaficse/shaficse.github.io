@@ -61,7 +61,7 @@ The Python checks validate local paths and fragments, translation pairs, metadat
 
 ## Publishing and rollback
 
-The confirmed publishing repository is [shaficse/shaficse.github.io](https://github.com/shaficse/shaficse.github.io). GitHub Pages publishes **main at the repository root**. The checkout's configured `origin` points to **shafi-collab/shafi**. The two repositories shared baseline commit `656efea` at the time of the audit. The professional layout work branches from the published redesign at `b92a16a`. A merge to the publishing repository's main branch triggers its existing Pages build.
+GitHub Pages publishes [shafidoula.github.io](https://shafidoula.github.io/) from the root of `main` in [shafidoula/shafidoula.github.io](https://github.com/shafidoula/shafidoula.github.io). This checkout uses the `portfolio` remote for publishing. Its `origin` points to `shafi-collab/shafi`.
 
 For owner-requested changes to this portfolio, the default delivery workflow includes pushing and merging. Follow any task-specific request to keep work local or stop at a pull request.
 

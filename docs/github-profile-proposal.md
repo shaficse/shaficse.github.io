@@ -4,7 +4,7 @@
 
 I hold an M.Eng. in Data Science and AI from the Asian Institute of Technology and a B.Sc. in Computer Science and Engineering from Begum Rokeya University, Rangpur.
 
-[Research portfolio](https://shaficse.github.io/) · [Google Scholar](https://scholar.google.com/citations?user=0TuGmmcAAAAJ&hl=en) · [ORCID](https://orcid.org/0009-0007-6948-7768) · [LinkedIn](https://www.linkedin.com/in/shafi-doula-157063150)
+[Research portfolio](https://shafidoula.github.io/) · [Google Scholar](https://scholar.google.com/citations?user=0TuGmmcAAAAJ&hl=en) · [ORCID](https://orcid.org/0009-0007-6948-7768) · [LinkedIn](https://www.linkedin.com/in/shafi-doula-157063150)
 
 ## Research interests
 
@@ -28,4 +28,4 @@ I hold an M.Eng. in Data Science and AI from the Asian Institute of Technology a
 | [LangChain RAG assistant](https://github.com/shaficse/RAG-Ollama-LangChain-Chat) | Trace document chunks from ingestion through retrieval to a Streamlit answer. |
 | [ReAct with LangGraph](https://github.com/shaficse/react-agent-langgraph) | Build a tool-using agent step by step in a worked tutorial. |
 
-I welcome conversations about multimodal learning, document intelligence and research collaborations. [Contact](https://shaficse.github.io/#contact)
+I welcome conversations about multimodal learning, document intelligence and research collaborations. [Contact](https://shafidoula.github.io/#contact)
