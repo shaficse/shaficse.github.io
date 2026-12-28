@@ -30,12 +30,16 @@ async function checkLayout(page, name, width) {
   });
   assert.equal(layout.overflow, false, name + ' overflows at ' + width + 'px: ' + layout.elements.join(', '));
   if (name === 'index.html' || name === 'jp.html') {
-    const crop = await page.locator('.profile-photo img').evaluate(img => {
-      const box = img.getBoundingClientRect();
-      const style = getComputedStyle(img);
-      return [Math.round(box.width), Math.round(box.height), style.objectFit, style.objectPosition];
+    const crop = await page.locator('.profile-photo').evaluate(link => {
+      const box = link.getBoundingClientRect();
+      const style = getComputedStyle(link);
+      const image = getComputedStyle(link.querySelector('img'));
+      return { ratio: box.width / box.height, radius: style.borderRadius, overflow: style.overflow, fit: image.objectFit };
     });
-    assert.deepEqual(crop, [crop[0], crop[0], 'cover', '50% 0%'], name + ' portrait crop at ' + width + 'px');
+    assert(Math.abs(crop.ratio - 0.8) < 0.001, name + ' portrait ratio at ' + width + 'px');
+    assert.equal(crop.radius, '50%');
+    assert.equal(crop.overflow, 'hidden');
+    assert.equal(crop.fit, 'cover');
   }
   if (takeScreenshots && name === 'index.html' && [390, 1440].includes(width)) {
     await page.screenshot({ path: join(root, 'docs', 'qa', 'after-' + width + '.png'), animations: 'disabled' });
@@ -97,7 +101,7 @@ async function checkLanding(page, name) {
     context.drawImage(img, 0, 0);
     return context.getImageData(0, 0, 1, 1).data[3];
   });
-  assert.equal(cornerAlpha, 0, 'Responsive portrait should expose the homepage background.');
+  assert.equal(cornerAlpha, 0, 'The portrait should be transparent over the oval background.');
   assert.deepEqual(await page.locator('#contact a').evaluateAll(els => els.map(el => el.href)), [
     'mailto:mdshafiud.doula@alumni.ait.asia',
     'https://github.com/shaficse',
