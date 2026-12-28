@@ -61,6 +61,8 @@ The Python checks validate local paths and fragments, translation pairs, metadat
 
 ## Publishing and rollback
 
+This repository forwards visits to the matching pages on [shafidoula.github.io](https://shafidoula.github.io/). The original HTML also serves as a fallback for browsers with JavaScript disabled.
+
 GitHub Pages publishes [shafidoula.github.io](https://shafidoula.github.io/) from the root of `main` in [shafidoula/shafidoula.github.io](https://github.com/shafidoula/shafidoula.github.io). This checkout uses the `portfolio` remote for publishing. Its `origin` points to `shafi-collab/shafi`.
 
 For owner-requested changes to this portfolio, the default delivery workflow includes pushing and merging. Follow any task-specific request to keep work local or stop at a pull request.
