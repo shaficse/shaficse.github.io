@@ -1,6 +1,8 @@
 """Content layouts used by the static site builder."""
 
 from html import escape
+from urllib.parse import urlsplit
+
 from render import Edition, TYPES, icon, link, template
 
 
@@ -256,7 +258,7 @@ class Portfolio(Edition):
         identity = self.v(self.current_role["title"]) + " · " + self.v(p["location"])
         body += (
             f'<div class="cv-identity"><strong>{escape(p["name"])}</strong><div>{identity}</div>'
-            f"<div>{contact} · {link(p['baseUrl'], 'shaficse.github.io')}</div><div>{socials}</div></div>"
+            f"<div>{contact} · {link(self.base, urlsplit(self.base).hostname)}</div><div>{socials}</div></div>"
         )
         sections = {
             "education": self.section("education", self.l("edu"), self.degrees()),

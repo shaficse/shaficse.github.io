@@ -30,7 +30,12 @@ if (toggle && navigation && !home) {
   });
 }
 
-if (home) {
+if (location.hostname === 'shaficse.github.io') {
+  const destination = new URL(location.href);
+  destination.hostname = 'shafidoula.github.io';
+  if (destination.pathname === '/index.html') destination.pathname = '/';
+  location.replace(destination.href);
+} else if (home) {
   // Preserve bookmarks to sections that moved off the landing page.
   const formerSections = new Map([
     ['vision', 'research'], ['interests', 'research#interests'],

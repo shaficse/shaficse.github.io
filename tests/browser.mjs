@@ -88,7 +88,7 @@ async function checkLanding(page, name) {
   assert.equal(await page.locator('.profile-photo img').getAttribute('src'), portrait);
   assert.match(await page.locator('.profile-photo img').evaluate(img => new URL(img.currentSrc).pathname),
     /\/shafi-fy27-cutout-(480|960)\.webp$/);
-  assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'), 'https://shaficse.github.io/' + portrait);
+  assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'), 'https://shafidoula.github.io/' + portrait);
   assert.equal(await page.locator('main img').count(), 1);
   await checkImages(page, name);
   const frame = await page.locator('.profile-photo').evaluate(el => {

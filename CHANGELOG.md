@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28 · Portfolio address
+
+- Moved the English and Japanese editions to [shafidoula.github.io](https://shafidoula.github.io/) and updated canonical links, search metadata and the sitemap.
+
 ## 2026-12-28 · Homepage portrait
 
 - Framed the portrait in a borderless 4:5 oval on both homepages. The portrait links to the full-size photo.
